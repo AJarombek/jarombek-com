@@ -7,9 +7,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {createUseStyles} from 'react-jss';
-import classnames from 'classnames';
 
 import styles from './styles';
+import AJBaseButton from '../AJBaseButton/AJBaseButton';
 
 const useStyles = createUseStyles(styles);
 
@@ -23,18 +23,27 @@ const useStyles = createUseStyles(styles);
 const AJTextButton = ({children, onClick, disabled=false}) => {
   const classes = useStyles();
 
-  const className = disabled ?
-    classnames(classes.ajTextButton, classes.ajTextButtonDisabled) :
-    classnames(classes.ajTextButton, classes.ajTextButtonEnabled);
+  const enabledClasses = [
+    'aj-text-button',
+    classes.ajTextButton,
+    classes.ajTextButtonEnabled
+  ];
 
-  const onClickAction = disabled ? null : onClick;
+  const disabledClasses = [
+    'aj-text-button',
+    classes.ajTextButton,
+    classes.ajTextButtonDisabled
+  ];
 
   return (
-    <div className={className} onClick={onClickAction}>
-      <button type="button" disabled={disabled}>
-        {children}
-      </button>
-    </div>
+    <AJBaseButton
+      onClick={onClick}
+      disabled={disabled}
+      enabledClasses={enabledClasses}
+      disabledClasses={disabledClasses}>
+
+      {children}
+    </AJBaseButton>
   );
 };
 
