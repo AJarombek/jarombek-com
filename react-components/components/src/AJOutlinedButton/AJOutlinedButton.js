@@ -14,11 +14,11 @@ import AJBaseButton from '../AJBaseButton/AJBaseButton';
 const useStyles = createUseStyles(styles);
 
 /**
- * Component for a button that displays text.
- * @param children The contents of the text button.
+ * Component for a button that displays text and has an outline.
+ * @param children The contents of the button.
  * @param onClick An action that occurs when the button is clicked.
  * @param disabled Whether the button is clickable or not.
- * @return {*} React elements representing a text button.
+ * @return {*} React elements representing a contained button.
  */
 const AJOutlinedButton = ({children, onClick, disabled=false}) => {
   const classes = useStyles();
