@@ -59,7 +59,9 @@ const Statistics = () => {
       };
 
       stats?.forEach((item) => {
-        if (languages.has(item.name)) yearData[item.name] = item.lines[index];
+        const v = item.lines[index];
+        // The chart has a logarithmic scale, which can't display zero
+        if (languages.has(item.name)) yearData[item.name] = v === 0 ? 1 : v;
       });
 
       return yearData;
