@@ -11,7 +11,7 @@ Node.js module that converts HTML to a tokenized JSON representation.  Utilized 
 **Initial Setup**
 
 ```bash
-nvm use 18.16.1
+nvm use 24
 npm install -g
 ```
 

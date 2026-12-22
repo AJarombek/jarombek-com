@@ -7,19 +7,22 @@ on:
 
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   format_commit:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    container: node:20.11.0
+    container: node:24.24.0
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Initialize Yarn
         working-directory: react-components
-        run: yarn
+        run: yarn --frozen-lockfile --ignore-scripts
 
       - name: Format JavaScript Code
         working-directory: react-components
