@@ -487,7 +487,7 @@ content = [
         "attributes":{
             "language":"JavaScript"
         },
-        "value":"import {default as https} from 'https';\n\nexport function search(query = 'cat') {\n\n    const url = 'https://www.googleapis.com/customsearch/v1?key=AIzaSyA2QIPJoGYMx_DuQH6wDqNG3AHXG7bcb94' +\n                '&cx=005720647135116730303:chkg-pnyocg&q=' + query + '&prettyPrint=false';\n\n    return new Promise(function (resolve, reject) {\n\n        https.get(url, res => {\n            res.setEncoding('utf-8');\n            let response = '';\n\n            res.on('data', data => {\n                response += data;\n            });\n\n            res.on('end', () => {\n                resolve(JSON.parse(response));\n            });\n        });\n    });\n}\n",
+        "value":"import {default as https} from 'https';\n\nexport function search(query = 'cat') {\n\n    const url = 'https://www.googleapis.com/customsearch/v1?key=YOUR_API_KEY' +\n                '&cx=005720647135116730303:chkg-pnyocg&q=' + query + '&prettyPrint=false';\n\n    return new Promise(function (resolve, reject) {\n\n        https.get(url, res => {\n            res.setEncoding('utf-8');\n            let response = '';\n\n            res.on('data', data => {\n                response += data;\n            });\n\n            res.on('end', () => {\n                resolve(JSON.parse(response));\n            });\n        });\n    });\n}\n",
         "children":null
     },
     {

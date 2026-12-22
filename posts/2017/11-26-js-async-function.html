@@ -64,7 +64,7 @@ import {default as https} from 'https';
 
 export function search(query = 'cat') {
 
-    const url = 'https://www.googleapis.com/customsearch/v1?key=AIzaSyA2QIPJoGYMx_DuQH6wDqNG3AHXG7bcb94' +
+    const url = 'https://www.googleapis.com/customsearch/v1?key=YOUR_API_KEY' +
                 '&cx=005720647135116730303:chkg-pnyocg&q=' + query + '&prettyPrint=false';
 
     return new Promise(function (resolve, reject) {
