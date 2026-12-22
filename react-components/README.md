@@ -29,7 +29,6 @@ yarn build
 
 | Filename              | Description                                                                               |
 |-----------------------|-------------------------------------------------------------------------------------------|
-| `.github`             | GitHub configuration files and GitHub Actions CI/CD pipelines.                            |
 | `.storybook`          | Configuration for Storybook, which displays my reusable components in a UI.               |
 | `components`          | Source code for the reusable React components.                                            |
 | `dist`                | Bundled and minified JavaScript code used when importing this repository as a dependency. |

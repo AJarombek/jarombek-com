@@ -3,7 +3,11 @@
   "version": "0.3.0",
   "description": "Andrew Jarombek's Reusable React Component Library",
   "main": "dist/components.js",
-  "repository": "git+https://github.com/AJarombek/jarombek-react-components.git",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AJarombek/jarombek-com.git",
+    "directory": "react-components"
+  },
   "license": "Apache-2.0",
   "keywords": [
     "React",
@@ -11,9 +15,9 @@
   ],
   "author": "Andrew Jarombek",
   "bugs": {
-    "url": "https://github.com/AJarombek/jarombek-react-components/issues"
+    "url": "https://github.com/AJarombek/jarombek-com/issues"
   },
-  "homepage": "https://github.com/AJarombek/jarombek-react-components#readme",
+  "homepage": "https://github.com/AJarombek/jarombek-com/tree/main/react-components#readme",
   "dependencies": {
     "classnames": "^2.5.1",
     "highlight.js": "^11.9.0",

@@ -1,4 +1,4 @@
-name: Format and Lint
+name: React Components Format and Lint
 
 on:
   push:
@@ -24,10 +24,13 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Initialize Yarn
+        working-directory: react-components
         run: yarn
 
       - name: Lint JavaScript Code
+        working-directory: react-components
         run: yarn lint
 
       - name: Format JavaScript Code
+        working-directory: react-components
         run: yarn format:check

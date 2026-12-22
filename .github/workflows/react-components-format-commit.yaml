@@ -1,4 +1,4 @@
-name: Javascript Format Commit
+name: React Components Javascript Format Commit
 
 on:
   push:
@@ -18,9 +18,11 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Initialize Yarn
+        working-directory: react-components
         run: yarn
 
       - name: Format JavaScript Code
+        working-directory: react-components
         run: yarn format:write
 
       - name: Commit and Push Formatting Changes
