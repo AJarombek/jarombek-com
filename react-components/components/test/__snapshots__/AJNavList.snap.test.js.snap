@@ -1,0 +1,30 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`renders correctly 1`] = `
+<div
+  className="ajNavList-0-2-1 aj-nav-list"
+>
+  <div
+    className="ajNavListItem-0-2-2 aj-nav-list-item"
+  >
+    <div
+      onClick={[Function]}
+    >
+      <div>
+        Home
+      </div>
+    </div>
+  </div>
+  <div
+    className="ajNavListItem-0-2-2 aj-nav-list-item ajNavListLastItem-0-2-3 aj-nav-list-last-item"
+  >
+    <div
+      onClick={[Function]}
+    >
+      <div>
+        Profile
+      </div>
+    </div>
+  </div>
+</div>
+`;
