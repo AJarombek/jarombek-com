@@ -27,7 +27,7 @@ const PictureButton = ({ activeColor, passiveColor, size, picture, children, cla
       >
         <div className={'jarbek-picture-button'}>
           <div className={'jarbek-pb-picture'}>
-            <img src={require(`${picture}`)} />
+            <img src={picture} />
           </div>
           <div className={'jarbek-pb-text'}>{children}</div>
         </div>

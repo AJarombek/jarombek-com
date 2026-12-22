@@ -92,12 +92,12 @@
 .hljs-regexp,
 .hljs-addition,
 .hljs-attribute,
-.hljs-meta-string {
+.hljs-meta .hljs-string {
   color: #98c379;
 }
 
 .hljs-built_in,
-.hljs-class .hljs-title {
+.hljs-title.class_ {
   color: #e6c07b;
 }
 

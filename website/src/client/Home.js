@@ -5,7 +5,6 @@
  */
 
 import React from 'react';
-import { hot } from 'react-hot-loader';
 import { Link } from 'react-router-dom';
 import classnames from 'classnames';
 
@@ -41,7 +40,7 @@ class Home extends React.Component {
               </Link>
             </div>
             <div className="jarbek-home-arrow">
-              <TitleImage src="./assets/down.png" title="" link="#features" />
+              <TitleImage src={require('./assets/down.png')} title="" link="#features" />
             </div>
           </div>
         </div>
@@ -63,7 +62,7 @@ class Home extends React.Component {
         <FeatureList id="features" featureList={websiteFeatures} />
         <TitleImage
           className={classnames('footer-icon', 'footer-icon-home')}
-          src="./assets/github.png"
+          src={require('./assets/github.png')}
           title="GITHUB"
           link="https://github.com/AJarombek"
         />
@@ -72,5 +71,4 @@ class Home extends React.Component {
   }
 }
 
-// Enable Hot Module Replacement on this component
-export default hot(module)(Home);
+export default Home;

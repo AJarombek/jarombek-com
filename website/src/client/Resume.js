@@ -66,7 +66,7 @@ const Resume = () => {
         </div>
         {position !== 1 && (
           <Link className="jarbek-resume-prev" to={`/resume?page=${position - 1}`}>
-            <TitleImage src="./assets/down-black.png" title="" />
+            <TitleImage src={require('./assets/down-black.png')} title="" />
           </Link>
         )}
         <div className="jarbek-resume-content">
@@ -96,7 +96,7 @@ const Resume = () => {
         </div>
         {position !== points ? (
           <Link className="jarbek-resume-next" to={`/resume?page=${position + 1}`}>
-            <TitleImage src="./assets/down-black.png" title="" />
+            <TitleImage src={require('./assets/down-black.png')} title="" />
           </Link>
         ) : null}
         <div className="jarbek-resume-tech">

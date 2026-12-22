@@ -24,7 +24,6 @@ const Modal = ({ backdrop, children, clickBackground }) => {
       className={`jarbek-modal-backdrop
                     ${backdrop ? 'jarbek-modal-backdrop-visible' : ''}`}
     >
-      >
       <div className="jarbek-modal" onClick={(e = eventDefault) => e.stopPropagation()}>
         {children}
       </div>

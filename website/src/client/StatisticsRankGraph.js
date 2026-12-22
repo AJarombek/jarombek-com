@@ -40,7 +40,7 @@ const StatisticsRankGraph = ({ data = [] }) => {
           <XAxis dataKey="year" />
           <YAxis domain={[1, 15]} reversed={true} interval="preserveStartEnd" />
           <Tooltip itemSorter={(item) => item.value} filterNull={true} />
-          <Legend />
+          <Legend itemSorter={null} />
           <>
             {data.map((language) => (
               <Line

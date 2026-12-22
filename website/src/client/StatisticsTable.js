@@ -40,7 +40,7 @@ const StatisticsTable = ({ data = [] }) => {
       .map((value) => {
         const yearData = {
           language: value.name,
-          total: value.lines.reduce((total, yearLines) => total + yearLines ?? 0, 0),
+          total: value.lines.reduce((total, yearLines) => total + (yearLines ?? 0), 0),
         };
 
         yearArray.forEach((year, index) => {

@@ -6,7 +6,7 @@
 
 import React from 'react';
 import PropTypes from 'prop-types';
-import hljs from 'highlightjs';
+import hljs from 'highlight.js';
 
 class CodeSnippet extends React.Component {
   constructor(props) {
@@ -96,7 +96,7 @@ class CodeSnippet extends React.Component {
       {
         prop: 'sass',
         title: 'Sass',
-        highlightClass: 'sass',
+        highlightClass: 'scss',
       },
       {
         prop: 'css',
@@ -151,7 +151,7 @@ class CodeSnippet extends React.Component {
       {
         prop: 'webassembly',
         title: 'WebAssembly',
-        highlightClass: 'webassembly',
+        highlightClass: 'wasm',
       },
       {
         prop: 'powershell',
@@ -211,8 +211,7 @@ class CodeSnippet extends React.Component {
   };
 
   componentDidMount() {
-    hljs.initHighlightingOnLoad();
-    hljs.highlightBlock(this.highlightedCode);
+    hljs.highlightElement(this.highlightedCode);
   }
 
   /**

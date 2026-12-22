@@ -20,10 +20,10 @@ const TitleImage = ({ src, title, className, link }) => (
     <figure className="jarbek-figure">
       {link ? (
         <a href={link}>
-          <img src={require(`${src}`)} alt="" />
+          <img src={src} alt="" />
         </a>
       ) : (
-        <img src={require(`${src}`)} alt="" />
+        <img src={src} alt="" />
       )}
     </figure>
     <p className="jarbek-image-title">{title}</p>

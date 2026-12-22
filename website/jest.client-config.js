@@ -11,7 +11,6 @@ module.exports = {
     testEnvironmentOptions: { customExportConditions: ['node'] },
     testMatch: ["**/client/**/*.test.js"],
     setupFiles: ["<rootDir>/test/setupGlobals.js"],
-    setupFilesAfterEnv: ["<rootDir>/test/setupTests.js"],
     maxConcurrency: 5,
     moduleNameMapper: {
         "\\.(scss|css)$": "jest-css-modules",

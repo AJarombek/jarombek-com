@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types */
 /**
  * Blog component
  * @author Andrew Jarombek
@@ -47,7 +46,7 @@ const Blog = () => {
             <Loading className="jarombek-blog-none" />
           )}
           <Link className="jarombek-blog-footer" to="/blog">
-            <TitleImage className="footer-icon" src="./assets/jarombek.png" title="BLOG" />
+            <TitleImage className="footer-icon" src={require('./assets/jarombek.png')} title="BLOG" />
           </Link>
         </div>
       </div>

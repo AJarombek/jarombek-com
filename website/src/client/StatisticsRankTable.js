@@ -41,7 +41,7 @@ const StatisticsRankTable = ({ data = [] }) => {
         const yearData = {
           language: value.name,
           averageRank: (
-            value.rank.reduce((total, rank) => total + rank ?? 0, 0) /
+            value.rank.reduce((total, rank) => total + (rank ?? 0), 0) /
             value.rank.reduce((total, rank) => total + (rank != null ? 1 : 0), 0)
           ).toFixed(1),
         };

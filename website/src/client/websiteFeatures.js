@@ -31,7 +31,6 @@ const websiteFeatures = [
   {
     title: 'Articles'.toUpperCase(),
     content: {
-      // eslint-disable-next-line quotes
       text: "Browse articles on software engineering that I've authored and track my journey as a programmer.",
       picture: null,
     },

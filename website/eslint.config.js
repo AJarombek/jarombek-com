@@ -1,0 +1,38 @@
+/**
+ * Configuration for ESLint
+ * @author Andrew Jarombek
+ * @since 3/22/2018
+ */
+
+const babelParser = require('@babel/eslint-parser');
+const js = require('@eslint/js');
+const globals = require('globals');
+const prettier = require('eslint-plugin-prettier/recommended');
+const react = require('eslint-plugin-react');
+const reactHooks = require('eslint-plugin-react-hooks');
+
+module.exports = [
+  js.configs.recommended,
+  react.configs.flat.recommended,
+  prettier,
+  {
+    languageOptions: {
+      parser: babelParser,
+      globals: { ...globals.browser, ...globals.node },
+    },
+    settings: {
+      react: { version: 'detect' },
+    },
+    plugins: {
+      'react-hooks': reactHooks,
+    },
+    rules: {
+      'react/prop-types': 'off',
+      'react/no-unescaped-entities': 'off',
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
+      'no-var': 'error',
+      'prefer-const': 'error',
+    },
+  },
+];
