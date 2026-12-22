@@ -14,7 +14,8 @@ import LineChartLabel from './LineChartLabel';
  * @param {{name: string, color: string}[]} data
  * @param {any[]} chartData
  * @param {string} lastUpdated
- * @param {string} scale
+ * @param {string|function} scale
+ * @param {number[]} ticks
  * @param {number} start
  * @param {number} end
  * @param {string} title
@@ -29,6 +30,7 @@ const StatisticsGraph = ({
   chartData = [],
   lastUpdated,
   scale = 'auto',
+  ticks,
   start,
   end,
   title,
@@ -48,7 +50,13 @@ const StatisticsGraph = ({
           <LineChart width="100%" height="100%" data={chartData} margin={{ top: 15, right: 30, left: 30, bottom: 5 }}>
             <CartesianGrid strokeDasgarray="3 3" />
             <XAxis dataKey="year" />
-            <YAxis domain={[start, end]} scale={scale} allowDataOverflow={false} />
+            <YAxis
+              domain={[start, end]}
+              scale={scale}
+              ticks={ticks}
+              interval={ticks ? 0 : undefined}
+              allowDataOverflow={false}
+            />
             <Tooltip
               itemSorter={(item) => 0 - item.value}
               formatter={(value, name) => [value.toLocaleString(), name]}
@@ -78,7 +86,8 @@ StatisticsGraph.propTypes = {
   data: PropTypes.array.isRequired,
   chartData: PropTypes.array.isRequired,
   lastUpdated: PropTypes.string,
-  scale: PropTypes.string,
+  scale: PropTypes.oneOfType([PropTypes.string, PropTypes.func]),
+  ticks: PropTypes.arrayOf(PropTypes.number),
   start: PropTypes.number.isRequired,
   end: PropTypes.number.isRequired,
   title: PropTypes.string.isRequired,

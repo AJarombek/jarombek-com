@@ -27,6 +27,7 @@
   "homepage": "https://github.com/AJarombek/jarombek-com#readme",
   "dependencies": {
     "classnames": "^2.5.1",
+    "d3-scale": "^4.0.2",
     "highlight.js": "^11.13.0",
     "katex": "^0.19.1",
     "moment": "^2.31.0",
