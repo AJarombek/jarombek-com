@@ -224,10 +224,72 @@ resource "aws_route53_record" "www_jarombek_com_alias" {
   }
 }
 
+#---------------------------
+# GitHub Actions Deploy Role
+#---------------------------
+
+# Created manually in the AWS console.
+data "aws_iam_openid_connect_provider" "github" {
+  url = "https://token.actions.githubusercontent.com"
+}
+
+# Assumed by the Deploy Website workflow.  Only runs on the main branch can deploy.
+resource "aws_iam_role" "github_deploy" {
+  name = "jarombek-com-github-deploy"
+  tags = local.tags
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect    = "Allow"
+        Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn }
+        Action    = "sts:AssumeRoleWithWebIdentity"
+        Condition = {
+          StringEquals = {
+            "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+            "token.actions.githubusercontent.com:sub" = "repo:AJarombek/jarombek-com:ref:refs/heads/main"
+          }
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy" "github_deploy" {
+  name = "jarombek-com-github-deploy"
+  role = aws_iam_role.github_deploy.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = "s3:ListBucket"
+        Resource = aws_s3_bucket.website.arn
+      },
+      {
+        Effect   = "Allow"
+        Action   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
+        Resource = "${aws_s3_bucket.website.arn}/*"
+      },
+      {
+        Effect   = "Allow"
+        Action   = ["cloudfront:CreateInvalidation", "cloudfront:GetInvalidation"]
+        Resource = aws_cloudfront_distribution.website.arn
+      }
+    ]
+  })
+}
+
 output "distribution_id" {
   value = aws_cloudfront_distribution.website.id
 }
 
 output "distribution_domain" {
   value = aws_cloudfront_distribution.website.domain_name
+}
+
+output "github_deploy_role_arn" {
+  value = aws_iam_role.github_deploy.arn
 }
