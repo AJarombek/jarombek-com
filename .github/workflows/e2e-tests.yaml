@@ -17,14 +17,6 @@ jobs:
   e2e_tests:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    services:
-      db:
-        image: ajarombek/jarombek-com-database:latest
-        options:
-          --health-cmd "mongo --eval \"printjson(db.serverStatus())\""
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
     container:
       image: cypress/browsers:node-20.9.0-chrome-118.0.5993.88-1-ff-118.0.2-edge-118.0.2088.46-1
 
@@ -33,15 +25,13 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Install Dependencies
-        run: |
-          yarn
-          yarn client:dev
-          yarn server:dev
-        env:
-          MONGO_IP: "mongodb://db"
-          BUILD_ENV: "local"
+        run: yarn
+        working-directory: website
 
       - name: Cypress Tests
         uses: cypress-io/github-action@v6
         with:
-          start: yarn server:deploy
+          working-directory: website
+          install: false
+          start: yarn start
+          wait-on: "http://localhost:8080"

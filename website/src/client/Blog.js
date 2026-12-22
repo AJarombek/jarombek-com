@@ -7,14 +7,12 @@
 
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import 'isomorphic-fetch';
 
 import WebsiteTemplate from './WebsiteTemplate';
 import BlogPost from './BlogPost';
 import Loading from './Loading';
 import TitleImage from './TitleImage';
 import BlogDelegator from './BlogDelegator';
-import BaseURL from './BaseURL';
 
 const Blog = () => {
   const { name: postName } = useParams();
@@ -29,17 +27,12 @@ const Blog = () => {
   }, [postName]);
 
   /**
-   * Fetch a single post from the API and set it to the state
-   * @param {string} name - the name of the post in MongoDB
+   * Fetch a single post and set it to the state
+   * @param {string} name - the name of the post
    * @return {Promise<void>}
    */
   const fetchPost = async (name) => {
-    const baseUrl = BaseURL.get();
-    const { post, loaded } = await BlogDelegator.fetchPost(baseUrl, name);
-    setPost(post);
-
-    // Increment the viewed count for the fetched post
-    BlogDelegator.viewedPost(loaded, baseUrl);
+    setPost(await BlogDelegator.fetchPost(name));
   };
 
   return (

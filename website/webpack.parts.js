@@ -14,16 +14,15 @@ exports.generateSourceMaps = ({type}) => ({
  * Configure the devServer to be run in the development environment
  * @param host - the hostname to run the dev server on - defaults to localhost
  * @param port - the part number to run the dev server on - defaults to 8080
+ * @param contentBase - directory containing files that aren't built by webpack, such as the blog post data
  * @returns {{devServer: {}}}
  */
-exports.devServer = ({ host, port } = {}) => ({
+exports.devServer = ({ host, port = 8080, contentBase } = {}) => ({
     devServer: {
-        // stats: "errors-only", // reduce the logging when running the dev server
         host,
         port,
-        open: true,
-        overlay: true, // Displays an error overlay in the browser when the code is broken
-        hotOnly: true // Don't perform the refresh in browser if hot loading fails
+        static: contentBase,
+        historyApiFallback: true
     }
 });
 
@@ -47,36 +46,16 @@ exports.loadSass = ({ include, exclude } = {}) => ({
 });
 
 /**
- * Load a Sass stylesheet and compile it to CSS - this version is used on the server
- * @param include - files to whitelist for use of these loaders
- * @param exclude - files to blacklist from these loaders
- * @returns {{module: {rules: *[]}}}
- */
-exports.loadServerSass = ({ include, exclude } = {}) => ({
-    module: {
-        rules: [
-            {
-                test: /\.scss$/,
-                include,
-                exclude,
-                use: ["isomorphic-style-loader", "css-loader", "sass-loader"]
-            }
-        ]
-    }
-});
-
-/**
  * Extract the CSS from being inlined with the JavaScript.  This Webpack config is used in
  * production environments to generate a separate CSS bundle
  * @param include - files to whitelist for use of these loaders
  * @param exclude - files to blacklist from these loaders
  * @returns {{module: {rules: *[]}, plugins: *}}
  */
-exports.extractCSS = ({ include, exclude }) => {
+exports.extractCSS = ({ include, exclude } = {}) => {
 
     const plugin = new MiniCssExtractPlugin({
-        filename: '[name].css',
-        chunkFilename: '[id].css'
+        filename: 'client/[name].[contenthash].css'
     });
 
     return {

@@ -107,12 +107,6 @@ $blog-post-padding-mobile: 2;
       align-self: center;
     }
   }
-
-  // IE 9-11
-  @media screen and (min-width:0\0) {
-    -ms-grid-row-align: center;
-    -ms-grid-column-align: center;
-  }
 }
 
 @supports (grid-area: auto) {

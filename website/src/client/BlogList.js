@@ -6,7 +6,6 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import 'isomorphic-fetch';
 
 import WebsiteTemplate from './WebsiteTemplate';
 import Loading from './Loading';
@@ -14,7 +13,6 @@ import BlogPreview from './BlogPreview';
 import BlogDelegator from './BlogDelegator';
 import PaginationBar from './PaginationBar';
 import SearchBar from './SearchBar';
-import BaseURL from './BaseURL';
 
 const BlogList = () => {
   const navigate = useNavigate();
@@ -23,7 +21,7 @@ const BlogList = () => {
   const [page, setPage] = useState('1');
   const [query, setQuery] = useState('_');
   const [posts, setPosts] = useState([]);
-  const [last, setLast] = useState('1');
+  const [last, setLast] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
 
   const paginationLink = useMemo(() => {
@@ -37,13 +35,10 @@ const BlogList = () => {
    * @return {Promise<void>}
    */
   const fetchPosts = async (pageNumber, queryString) => {
-    const { posts: postsList, last: lastLink } = await BlogDelegator.fetchPosts(
-      BaseURL.get(),
-      `/api/post/preview?${queryString}page=${pageNumber}`,
-    );
+    const { posts: postsList, last: lastPage } = await BlogDelegator.fetchPosts(+pageNumber, queryString);
 
     setPosts(postsList);
-    setLast(lastLink);
+    setLast(lastPage);
   };
 
   useEffect(() => {
@@ -54,10 +49,8 @@ const BlogList = () => {
     setQuery(newQuery);
     setSearchQuery(newQuery === '_' ? '' : newQuery);
 
-    const queryUrl = newQuery && newQuery !== '_' ? `query=${newQuery}&` : '';
-
     window.scrollTo(0, 0);
-    fetchPosts(newPage, queryUrl);
+    fetchPosts(newPage, newQuery === '_' ? '' : newQuery);
   }, [searchParams]);
 
   /**
@@ -119,7 +112,7 @@ const BlogList = () => {
           </div>
         )}
         <div className="jarombek-blog-list-footer">
-          <PaginationBar current={+page} last={+last} link={paginationLink} />
+          <PaginationBar current={+page} last={last} link={paginationLink} />
         </div>
       </div>
     </WebsiteTemplate>
