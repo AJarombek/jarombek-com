@@ -22,12 +22,9 @@ it('renders its items', () => {
 });
 
 it('uses an empty array if items is not an array', () => {
-  const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-
   const { container } = render(<AJNavList items={true} />);
   expect(container.querySelectorAll('.aj-nav-list')).toHaveLength(1);
   expect(container.querySelectorAll('.aj-nav-list-item')).toHaveLength(0);
-  expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
 });
 
 it('onClick works as expected', () => {

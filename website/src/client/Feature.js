@@ -20,7 +20,7 @@ import './Feature.scss';
  * @return {JSX.Element}
  * @constructor
  */
-const Feature = ({ title, content, backgroundPicture, backgroundColor, orientation, link }) => (
+const Feature = ({ title, content, backgroundPicture, backgroundColor, orientation = 'left', link = '/' }) => (
   <div
     className={`jarbek-feature jarbek-feature-orientation-${orientation}
             ${
@@ -59,11 +59,6 @@ Feature.propTypes = {
   backgroundColor: PropTypes.string,
   orientation: PropTypes.string,
   link: PropTypes.string,
-};
-
-Feature.defaultProps = {
-  orientation: 'left',
-  link: '/',
 };
 
 export default Feature;

@@ -26,9 +26,6 @@ it("has altering 'not selected' classes when the switch is toggled", () => {
 });
 
 it("still toggles when onChange isn't a function", () => {
-  // Mock the console error output (because we expect an error log from this test).
-  const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-
   const { container } = render(
     <AJSwitchIcon offImageUrl={image} onImageUrl={image} onChange={{ isObject: true, isFunction: false }} />,
   );
@@ -40,5 +37,4 @@ it("still toggles when onChange isn't a function", () => {
   fireEvent.click(container.querySelector('.aj-switch'));
   expect(on.className).not.toMatch(NOT_SELECTED);
   expect(off.className).toMatch(NOT_SELECTED);
-  expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
 });

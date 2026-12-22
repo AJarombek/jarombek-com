@@ -39,13 +39,9 @@ it('onChange is not called when disabled', () => {
 });
 
 it('still toggles when onChange is not a function', () => {
-  // Mock the console error output (because we expect an error log from this test).
-  const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-
   const { container } = render(<AJSwitch onChange="I should be a function" />);
   expect(container.firstChild.className).toMatch(/\bajSwitchInactive-\d+/);
 
   fireEvent.click(container.firstChild);
   expect(container.firstChild.className).toMatch(/\bajSwitchActive-\d+/);
-  expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
 });

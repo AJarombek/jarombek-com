@@ -16,7 +16,7 @@ import Button from './Button';
  * @return {JSX.Element}
  * @constructor
  */
-const SearchBar = ({ onChangeSearch, onKeyPressSearch, onSearch, value }) => {
+const SearchBar = ({ onChangeSearch = (f) => f, onKeyPressSearch = (f) => f, onSearch = (f) => f, value }) => {
   return (
     <div className="jarbek-search-bar">
       <input
@@ -39,13 +39,6 @@ SearchBar.propTypes = {
   onKeyPressSearch: PropTypes.func,
   onSearch: PropTypes.func,
   value: PropTypes.string,
-};
-
-SearchBar.defaultProps = {
-  onChangeSearch: (f) => f,
-  onKeyPressSearch: (f) => f,
-  onSearch: (f) => f,
-  defaultValue: '',
 };
 
 export default SearchBar;

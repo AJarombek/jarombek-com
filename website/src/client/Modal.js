@@ -17,7 +17,7 @@ const eventDefault = { stopPropagation: (f) => f };
  * @return {JSX.Element}
  * @constructor
  */
-const Modal = ({ backdrop, children, clickBackground }) => {
+const Modal = ({ backdrop = true, children, clickBackground = (f) => f }) => {
   return (
     <div
       onClick={clickBackground}
@@ -35,11 +35,6 @@ Modal.propTypes = {
   backdrop: PropTypes.bool,
   children: PropTypes.any,
   clickBackground: PropTypes.func,
-};
-
-Modal.defaultProps = {
-  backdrop: true,
-  clickBackground: (f) => f,
 };
 
 export default Modal;

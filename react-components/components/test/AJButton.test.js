@@ -19,16 +19,12 @@ it.each(['text', 'contained', 'outlined'])('renders a %s button', (type) => {
 });
 
 it('renders nothing if an invalid type is entered', () => {
-  // Mock the console error output (because we expect an error log from this test).
-  const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-
   const { container } = render(
     <AJButton type="invalid" disabled={false}>
       Invalid Button
     </AJButton>,
   );
   expect(container.firstChild).toBeNull();
-  expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
 });
 
 it("button is enabled when prop 'disabled' is undefined", () => {

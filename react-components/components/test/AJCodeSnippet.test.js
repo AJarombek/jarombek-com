@@ -17,12 +17,9 @@ it('renders highlighted code', () => {
 });
 
 it('renders javascript by default', () => {
-  const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-
   const code = renderCode(<AJCodeSnippet language="invalid">const str = &apos;test&apos;;</AJCodeSnippet>);
   expect(code.classList.contains('javascript')).toBe(true);
   expect(code.className).toMatch(/\bhljs-\d+/);
-  expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
 });
 
 it('renders java when specified', () => {
