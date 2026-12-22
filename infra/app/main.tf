@@ -42,10 +42,6 @@ data "aws_cloudfront_cache_policy" "caching_optimized" {
   name = "Managed-CachingOptimized"
 }
 
-data "aws_cloudfront_response_headers_policy" "security_headers" {
-  name = "Managed-SecurityHeadersPolicy"
-}
-
 #----------------
 # ACM Certificate
 #----------------
@@ -134,6 +130,47 @@ resource "aws_cloudfront_origin_access_control" "website" {
   signing_protocol                  = "sigv4"
 }
 
+resource "aws_cloudfront_response_headers_policy" "website" {
+  name = "jarombek-com"
+
+  security_headers_config {
+    content_security_policy {
+      override = true
+      content_security_policy = join("; ", [
+        "default-src 'none'",
+        "script-src 'self' https://www.googletagmanager.com",
+        # styled-components, charts and math notation use inline styles
+        "style-src 'self' 'unsafe-inline'",
+        "font-src 'self' https://asset.jarombek.com",
+        "img-src 'self' data: https://asset.jarombek.com https://*.google-analytics.com https://*.googletagmanager.com",
+        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+        "base-uri 'none'",
+        "form-action 'none'",
+        "frame-ancestors 'self'",
+      ])
+    }
+
+    content_type_options {
+      override = true
+    }
+
+    frame_options {
+      frame_option = "SAMEORIGIN"
+      override     = true
+    }
+
+    referrer_policy {
+      referrer_policy = "strict-origin-when-cross-origin"
+      override        = true
+    }
+
+    strict_transport_security {
+      access_control_max_age_sec = 31536000
+      override                   = true
+    }
+  }
+}
+
 # Pages are rendered by React Router in the browser, so every page is served by index.html.
 resource "aws_cloudfront_function" "rewrite_pages" {
   name    = "jarombek-com-rewrite-pages"
@@ -175,7 +212,7 @@ resource "aws_cloudfront_distribution" "website" {
     compress                   = true
     viewer_protocol_policy     = "redirect-to-https"
     cache_policy_id            = data.aws_cloudfront_cache_policy.caching_optimized.id
-    response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security_headers.id
+    response_headers_policy_id = aws_cloudfront_response_headers_policy.website.id
 
     function_association {
       event_type   = "viewer-request"
