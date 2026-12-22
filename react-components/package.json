@@ -68,5 +68,14 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
-  "typings": "./index.d.ts"
+  "typings": "./index.d.ts",
+  "resolutions": {
+    "**/@types/jsdom/parse5": "^8.1.1",
+    "**/fork-ts-checker-webpack-plugin/minimatch": "^11.0.22",
+    "**/jest-environment-jsdom/jsdom": "^31.3.0",
+    "**/renderkid/css-select": "^7.0.0",
+    "**/renderkid/htmlparser2": "^12.0.0",
+    "**/test-exclude/minimatch": "^11.0.22",
+    "glob": "^15.0.10"
+  }
 }
