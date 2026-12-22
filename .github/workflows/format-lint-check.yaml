@@ -24,10 +24,13 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Initialize Yarn
+        working-directory: website
         run: yarn
 
       - name: Lint JavaScript Code
+        working-directory: website
         run: yarn lint
 
       - name: Format JavaScript Code
+        working-directory: website
         run: yarn prettier:check
