@@ -20,6 +20,9 @@ make run
 
 # Build and Deploy the Website (requires AWS credentials and an initialized infra/app Terraform module)
 make deploy
+
+# Or build and deploy it from GitHub Actions, from the main branch
+gh workflow run deploy-website.yaml
 ```
 
 **Start the Development Server Locally**
