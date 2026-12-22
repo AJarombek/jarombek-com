@@ -52,10 +52,7 @@ class Home extends React.Component {
         <div className="jarbek-home-occupation">
           <div className="jarbek-home-occupation-text">
             <p className="jarbek-home-occupation-title">
-              <strong>Consultant</strong> at <strong>CGI</strong>
-            </p>
-            <p className="jarbek-home-occupation-title">
-              <strong>RIA &amp; Software Engineer</strong> at <strong>Jarombek Capital LLC</strong>
+              <strong>Senior AI/ML Engineer</strong> at <strong>The Hartford</strong>
             </p>
           </div>
         </div>
