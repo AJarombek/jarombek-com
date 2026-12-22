@@ -2,7 +2,11 @@
   "name": "html-tokenizer",
   "version": "1.0.0",
   "main": "src/index.js",
-  "repository": "https://github.com/AJarombek/html-tokenizer.git",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AJarombek/jarombek-com.git",
+    "directory": "tokenizer"
+  },
   "author": "Andrew Jarombek <ajarombek95@gmail.com>",
   "license": "MIT",
   "bin": {
@@ -14,13 +18,18 @@
     "prettier:write": "prettier src --write"
   },
   "dependencies": {
-    "commander": "^11.0.0",
-    "parse5": "^4.0.0"
+    "commander": "^15.1.0",
+    "parse5": "^8.1.1"
   },
   "devDependencies": {
-    "eslint": "^8.51.0",
-    "eslint-config-prettier": "^9.0.0",
-    "eslint-plugin-prettier": "^5.0.0",
-    "prettier": "^3.0.3"
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "globals": "^17.0.0",
+    "prettier": "^3.10.3"
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }
