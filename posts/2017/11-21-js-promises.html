@@ -61,7 +61,7 @@ function httpMeow() {
     return new Promise(function (resolve, reject) {
         var httpRequest = new XMLHttpRequest();
 
-        httpRequest.open('GET', 'https://www.googleapis.com/customsearch/v1?key=AIzaSyA2QIPJoGYMx_DuQH6wDqNG3AHXG7bcb94' +
+        httpRequest.open('GET', 'https://www.googleapis.com/customsearch/v1?key=YOUR_API_KEY' +
                 '&cx=005720647135116730303:chkg-pnyocg&q=meow&prettyPrint=false', true);
 
         httpRequest.onload = function success() {
