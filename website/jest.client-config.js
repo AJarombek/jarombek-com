@@ -14,7 +14,9 @@ module.exports = {
     maxConcurrency: 5,
     moduleNameMapper: {
         "\\.(scss|css)$": "jest-css-modules",
-        "\\.(png|ttf)$": "../../mocks/fileMock.js"
+        "\\.(png|ttf)$": "../../mocks/fileMock.js",
+        // d3-scale is only published as an ES module, so use the CommonJS copy that recharts depends on
+        "^d3-scale$": "victory-vendor/d3-scale"
     },
     transform: {
         "^.+\\.js$": "babel-jest"

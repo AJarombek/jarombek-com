@@ -10,6 +10,7 @@ import StatisticsGraph from './StatisticsGraph';
 import StatisticsTable from './StatisticsTable';
 import StatisticsRankGraph from './StatisticsRankGraph';
 import StatisticsRankTable from './StatisticsRankTable';
+import { LINES_WRITTEN_TICKS, linesWrittenScale } from './linesWrittenScale';
 
 /**
  * @return {JSX.Element}
@@ -62,7 +63,7 @@ const Statistics = () => {
 
       stats?.forEach((item) => {
         const v = item.lines[index];
-        // The chart has a logarithmic scale, which can't display zero
+        // The chart's scale starts at one
         if (languages.has(item.name)) yearData[item.name] = v === 0 ? 1 : v;
       });
 
@@ -77,7 +78,8 @@ const Statistics = () => {
           data={stats}
           chartData={chartData}
           lastUpdated={lastUpdated}
-          scale="log"
+          scale={linesWrittenScale}
+          ticks={LINES_WRITTEN_TICKS}
           start={1}
           end={100_000}
           title="Programming Language Lines Written"
@@ -89,9 +91,10 @@ const Statistics = () => {
           data={stats}
           chartData={topFiveData}
           lastUpdated={lastUpdated}
-          scale="log"
-          start={900}
-          end={50000}
+          scale={linesWrittenScale}
+          ticks={LINES_WRITTEN_TICKS}
+          start={1}
+          end={100_000}
           title="Top Five Languages"
           legend={false}
           filterLabels={false}
