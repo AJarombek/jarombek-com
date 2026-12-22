@@ -9,12 +9,12 @@ provider "aws" {
 }
 
 terraform {
-  required_version = "~> 1.6.6"
+  required_version = "~> 1.14.5"
 
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.34.0"
+      version = "~> 6.75.0"
     }
   }
 
@@ -36,6 +36,10 @@ locals {
 
 data "aws_acm_certificate" "wildcard-jarombek-com-cert" {
   domain = "*.jarombek.com"
+}
+
+data "aws_cloudfront_response_headers_policy" "cors_security_headers" {
+  name = "Managed-CORS-and-SecurityHeadersPolicy"
 }
 
 data "aws_route53_zone" "jarombek" {
@@ -160,6 +164,12 @@ resource "aws_cloudfront_distribution" "asset-jarombek-distribution" {
 
     target_origin_id = "origin-bucket-${aws_s3_bucket.asset-jarombek.id}"
 
+    # Fonts are requested from other domains, so the responses need CORS headers
+    response_headers_policy_id = data.aws_cloudfront_response_headers_policy.cors_security_headers.id
+
+    # Whether CloudFront compresses files, such as fonts
+    compress = true
+
     # Which protocols to use when accessing items from CloudFront
     viewer_protocol_policy = "redirect-to-https"
 
@@ -177,8 +187,9 @@ resource "aws_cloudfront_distribution" "asset-jarombek-distribution" {
 
   # The SSL certificate for CloudFront
   viewer_certificate {
-    acm_certificate_arn = data.aws_acm_certificate.wildcard-jarombek-com-cert.arn
-    ssl_support_method  = "sni-only"
+    acm_certificate_arn      = data.aws_acm_certificate.wildcard-jarombek-com-cert.arn
+    minimum_protocol_version = "TLSv1.2_2021"
+    ssl_support_method       = "sni-only"
   }
 
   tags = {
