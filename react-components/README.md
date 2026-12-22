@@ -9,7 +9,7 @@ websites, along with any prototypes I create.
 
 ```bash
 # Install the dependencies for the project
-nvm use v20.11.0
+nvm use 24
 yarn
 
 # Initialize Storybook

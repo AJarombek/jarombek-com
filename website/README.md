@@ -25,7 +25,7 @@ make deploy
 **Start the Development Server Locally**
 
 ```bash
-nvm use v20.11.0
+nvm use 24
 
 # Install Dependencies
 yarn
@@ -39,7 +39,7 @@ yarn start
 As a prerequisite for running end-to-end tests, make sure the server is running.
 
 ```bash
-nvm use v20.11.0
+nvm use 24
 yarn cy:open
 ```
 

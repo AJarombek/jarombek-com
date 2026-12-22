@@ -9,15 +9,15 @@ prereqs:
 	&& export NVM_DIR="$$HOME/.nvm" \
 	&& [ -s "$$NVM_DIR/nvm.sh" ] && \. "$$NVM_DIR/nvm.sh" \
 	&& [ -s "$$NVM_DIR/bash_completion" ] && \. "$$NVM_DIR/bash_completion" \
-	&& nvm install v20.11.0 \
-	&& nvm use v20.11.0
+	&& nvm install 24 \
+	&& nvm use 24
 
 .PHONY: install
 install: SHELL:=/bin/bash
 install:
 	export NVM_DIR="$$HOME/.nvm" \
 	&& [ -s "$$NVM_DIR/nvm.sh" ] && \. "$$NVM_DIR/nvm.sh" \
-	&& nvm use v20.11.0 \
+	&& nvm use 24 \
 	&& yarn
 
 # Run the website locally at http://localhost:8080
@@ -26,7 +26,7 @@ run: SHELL:=/bin/bash
 run:
 	export NVM_DIR="$$HOME/.nvm" \
 	&& [ -s "$$NVM_DIR/nvm.sh" ] && \. "$$NVM_DIR/nvm.sh" \
-	&& nvm use v20.11.0 \
+	&& nvm use 24 \
 	&& yarn start
 
 # Upload the production build in 'dist' to S3.  Files in 'dist/client' have hashed names, so browsers can cache them
