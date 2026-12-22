@@ -6,26 +6,22 @@
 
 import React from 'react';
 import AJOutlinedButton from '../src/AJOutlinedButton/AJOutlinedButton';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 it('renders correctly', () => {
-  const tree = renderer
-    .create(
-      <AJOutlinedButton>
-        <div>Snapshot Test</div>
-      </AJOutlinedButton>,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJOutlinedButton>
+      <div>Snapshot Test</div>
+    </AJOutlinedButton>,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 it('renders correctly with all props', () => {
-  const tree = renderer
-    .create(
-      <AJOutlinedButton onClick={(f) => f} disabled={true}>
-        <div>Snapshot Test</div>
-      </AJOutlinedButton>,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJOutlinedButton onClick={(f) => f} disabled={true}>
+      <div>Snapshot Test</div>
+    </AJOutlinedButton>,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });

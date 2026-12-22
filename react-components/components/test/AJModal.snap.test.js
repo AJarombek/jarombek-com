@@ -1,6 +1,6 @@
 import React from 'react';
 import AJModal from '../src/AJModal/AJModal';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 /**
  * Snapshot test for the {@link ../../components/AJModal} component.
@@ -9,12 +9,10 @@ import renderer from 'react-test-renderer';
  */
 
 it('renders correctly', () => {
-  const tree = renderer
-    .create(
-      <AJModal backdrop={true}>
-        <div>Modal Snapshot Test</div>
-      </AJModal>,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJModal backdrop={true}>
+      <div>Modal Snapshot Test</div>
+    </AJModal>,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });

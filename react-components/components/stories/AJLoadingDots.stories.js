@@ -1,5 +1,5 @@
 /**
- * Storyboard stories for the AJMobileHamburger component.
+ * Storyboard stories for the AJLoadingDots component.
  * @author Andrew Jarombek
  * @since 11/24/2019
  */

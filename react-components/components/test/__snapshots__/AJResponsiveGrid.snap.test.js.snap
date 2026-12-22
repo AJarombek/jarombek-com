@@ -1,44 +1,42 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders correctly 1`] = `
 <div
-  className="aj-responsive-grid ajResponsiveGrid-0-2-1 ajResponsiveGrid-d0-0-2-2"
+  class="aj-responsive-grid ajResponsiveGrid-0-2-1 ajResponsiveGrid-d0-0-2-2"
 >
   <div
-    className="ajTextCard-0-2-3 aj-text-card"
+    class="ajTextCard-0-2-3 aj-text-card"
   >
     <div
-      className="aj-text-card-header"
+      class="aj-text-card-header"
     >
       <h2
-        className="aj-text-card-title"
+        class="aj-text-card-title"
       >
         Snapshot Test 1
       </h2>
       <p
-        className="aj-text-card-subtitle"
+        class="aj-text-card-subtitle"
       >
         subtitle
       </p>
     </div>
     <div
-      className="aj-text-card-body"
+      class="aj-text-card-body"
     >
       <p
-        className="aj-text-card-content"
+        class="aj-text-card-content"
       >
         content
       </p>
     </div>
     <div
-      className="aj-text-card-footer"
+      class="aj-text-card-footer"
     >
       <div
-        className="ajBaseButton-0-2-7 ajBaseButtonEnabled-0-2-8 aj-text-button ajTextButton-0-2-4 ajTextButtonEnabled-0-2-5"
-        onClick={[Function]}
+        class="ajBaseButton-0-2-7 ajBaseButtonEnabled-0-2-8 aj-text-button ajTextButton-0-2-4 ajTextButtonEnabled-0-2-5"
       >
         <button
-          disabled={false}
           type="button"
         >
           More Info
@@ -47,40 +45,38 @@ exports[`renders correctly 1`] = `
     </div>
   </div>
   <div
-    className="ajTextCard-0-2-3 aj-text-card"
+    class="ajTextCard-0-2-3 aj-text-card"
   >
     <div
-      className="aj-text-card-header"
+      class="aj-text-card-header"
     >
       <h2
-        className="aj-text-card-title"
+        class="aj-text-card-title"
       >
         Snapshot Test 2
       </h2>
       <p
-        className="aj-text-card-subtitle"
+        class="aj-text-card-subtitle"
       >
         subtitle
       </p>
     </div>
     <div
-      className="aj-text-card-body"
+      class="aj-text-card-body"
     >
       <p
-        className="aj-text-card-content"
+        class="aj-text-card-content"
       >
         content
       </p>
     </div>
     <div
-      className="aj-text-card-footer"
+      class="aj-text-card-footer"
     >
       <div
-        className="ajBaseButton-0-2-7 ajBaseButtonEnabled-0-2-8 aj-text-button ajTextButton-0-2-4 ajTextButtonEnabled-0-2-5"
-        onClick={[Function]}
+        class="ajBaseButton-0-2-7 ajBaseButtonEnabled-0-2-8 aj-text-button ajTextButton-0-2-4 ajTextButtonEnabled-0-2-5"
       >
         <button
-          disabled={false}
           type="button"
         >
           More Info

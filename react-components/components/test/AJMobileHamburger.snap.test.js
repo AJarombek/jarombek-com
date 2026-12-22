@@ -1,6 +1,6 @@
 import React from 'react';
 import AJMobileHamburger from '../src/AJMobileHamburger/AJMobileHamburger';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 /**
  * Snapshot test for the {@link ../../components/AJMobileHamburger} component.
@@ -9,6 +9,6 @@ import renderer from 'react-test-renderer';
  */
 
 it('renders correctly', () => {
-  const tree = renderer.create(<AJMobileHamburger />).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(<AJMobileHamburger />);
+  expect(container.firstChild).toMatchSnapshot();
 });

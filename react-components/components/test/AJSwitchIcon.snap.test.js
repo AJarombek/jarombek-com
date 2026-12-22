@@ -6,32 +6,28 @@
 
 import React from 'react';
 import AJSwitchIcon from '../src/AJSwitchIcon/AJSwitchIcon';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 it('renders correctly', () => {
-  const tree = renderer
-    .create(
-      <AJSwitchIcon
-        offImageUrl="https://asset.jarombek.com/jarombek.png"
-        onImageUrl="https://asset.jarombek.com/jarombek.png"
-        onChange={(f) => f}
-      />,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJSwitchIcon
+      offImageUrl="https://asset.jarombek.com/jarombek.png"
+      onImageUrl="https://asset.jarombek.com/jarombek.png"
+      onChange={(f) => f}
+    />,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 it('renders correctly with all props', () => {
-  const tree = renderer
-    .create(
-      <AJSwitchIcon
-        offImageUrl="https://asset.jarombek.com/jarombek.png"
-        onImageUrl="https://asset.jarombek.com/jarombek.png"
-        onChange={(f) => f}
-        initialState={true}
-        disabled={true}
-      />,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJSwitchIcon
+      offImageUrl="https://asset.jarombek.com/jarombek.png"
+      onImageUrl="https://asset.jarombek.com/jarombek.png"
+      onChange={(f) => f}
+      initialState={true}
+      disabled={true}
+    />,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });

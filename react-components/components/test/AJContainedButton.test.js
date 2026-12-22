@@ -1,16 +1,14 @@
 /**
- * Unit tests with Jest and Enzyme for the {@link ../../components/AJContainedButton} component.
+ * Unit tests with Jest and Testing Library for the {@link ../../components/AJContainedButton} component.
  * @author Andrew Jarombek
  * @since 1/13/2020
  */
 
 import React from 'react';
-import { shallow } from 'enzyme';
+import { render, screen } from '@testing-library/react';
 import AJContainedButton from '../src/AJContainedButton/AJContainedButton';
 
-describe('unit tests', () => {
-  it('renders', () => {
-    const wrapper = shallow(<AJContainedButton disabled={false}>Test Contained Button</AJContainedButton>);
-    expect(wrapper.exists()).toBe(true);
-  });
+it('renders', () => {
+  render(<AJContainedButton disabled={false}>Test Contained Button</AJContainedButton>);
+  expect(screen.getByRole('button', { name: 'Test Contained Button' })).toBeTruthy();
 });

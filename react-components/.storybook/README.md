@@ -6,5 +6,5 @@ Storyboard configuration files.  Storyboard is used for displaying the reusable 
 
 | Filename                 | Description                                                                                        |
 |--------------------------|----------------------------------------------------------------------------------------------------|
-| `config.js`              | Configuration for Storybook, which displays my reusable components in a UI.                        |
-| `webpack.config.js`      | Webpack configuration specific to Storyboard.  This configuration builds upon Storyboard defaults. |
+| `main.mjs`               | Configuration for Storybook, such as where its stories are and which addons it uses.               |
+| `preview.js`             | Configuration for how Storybook displays the stories.                                              |

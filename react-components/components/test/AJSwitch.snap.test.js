@@ -1,6 +1,6 @@
 import React from 'react';
 import AJSwitch from '../src/AJSwitch/AJSwitch';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 /**
  * Snapshot test for the {@link ../../components/AJSwitch} component.
@@ -10,11 +10,11 @@ import renderer from 'react-test-renderer';
  */
 
 it('renders correctly', () => {
-  const tree = renderer.create(<AJSwitch onChange={(f) => f} />).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(<AJSwitch onChange={(f) => f} />);
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 it('renders correctly with all props', () => {
-  const tree = renderer.create(<AJSwitch onChange={(f) => f} initialState={true} disabled={true} />).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(<AJSwitch onChange={(f) => f} initialState={true} disabled={true} />);
+  expect(container.firstChild).toMatchSnapshot();
 });

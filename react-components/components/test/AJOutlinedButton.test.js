@@ -1,16 +1,14 @@
 /**
- * Unit tests with Jest and Enzyme for the {@link ../../components/AJOutlinedButton} component.
+ * Unit tests with Jest and Testing Library for the {@link ../../components/AJOutlinedButton} component.
  * @author Andrew Jarombek
  * @since 1/13/2020
  */
 
 import React from 'react';
-import { shallow } from 'enzyme';
+import { render, screen } from '@testing-library/react';
 import AJOutlinedButton from '../src/AJOutlinedButton/AJOutlinedButton';
 
-describe('unit tests', () => {
-  it('renders', () => {
-    const wrapper = shallow(<AJOutlinedButton disabled={false}>Test Outlined Button</AJOutlinedButton>);
-    expect(wrapper.exists()).toBe(true);
-  });
+it('renders', () => {
+  render(<AJOutlinedButton disabled={false}>Test Outlined Button</AJOutlinedButton>);
+  expect(screen.getByRole('button', { name: 'Test Outlined Button' })).toBeTruthy();
 });

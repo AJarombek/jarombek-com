@@ -1,11 +1,11 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders correctly 1`] = `
 <div
-  className="aj-notification-circle container-0-2-1"
+  class="aj-notification-circle container-0-2-1"
 >
   <p
-    className="count-0-2-2"
+    class="count-0-2-2"
   >
     15
   </p>
