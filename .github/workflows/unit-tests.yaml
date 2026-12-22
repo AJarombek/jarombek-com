@@ -35,3 +35,7 @@ jobs:
       - name: Run Unit Tests
         working-directory: website
         run: yarn test
+
+      - name: Run Script Tests
+        working-directory: website
+        run: yarn test:scripts
