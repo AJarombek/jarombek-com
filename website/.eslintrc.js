@@ -59,7 +59,6 @@ module.exports = {
         'webpack.config.js',
         'webpack.parts.js',
         'jest.client-config.js',
-        'jest.server-config.js',
         '.eslintrc.js'
     ]
 };

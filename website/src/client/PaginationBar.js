@@ -28,13 +28,13 @@ const PaginationBar = ({ current, last, link }) => {
         </Link>
       ) : null}
       {previous - 1 > 1 ? <p className="jarbek-pag-first-spread">...</p> : null}
-      {previous !== 1 ? (
+      {previous > 1 ? (
         <Link className="jarbek-pag-previous-item" to={`${link}${previous}`}>
           <p>{toRomanNumeral(previous)}</p>
         </Link>
       ) : null}
       {current ? <p className="jarbek-pag-current">{toRomanNumeral(current)}</p> : null}
-      {next !== last ? (
+      {next < last ? (
         <Link className="jarbek-pag-next-item" to={`${link}${next}`}>
           <p>{toRomanNumeral(next)}</p>
         </Link>

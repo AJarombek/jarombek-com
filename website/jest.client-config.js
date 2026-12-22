@@ -7,7 +7,10 @@
 module.exports = {
     displayName: "client",
     testEnvironment: 'jsdom',
+    // Use the CommonJS builds of dependencies instead of their browser builds
+    testEnvironmentOptions: { customExportConditions: ['node'] },
     testMatch: ["**/client/**/*.test.js"],
+    setupFiles: ["<rootDir>/test/setupGlobals.js"],
     setupFilesAfterEnv: ["<rootDir>/test/setupTests.js"],
     maxConcurrency: 5,
     moduleNameMapper: {
@@ -29,7 +32,5 @@ module.exports = {
             "lines": 30,
             "statements": 30
         }
-    },
-    // https://github.com/jsdom/jsdom/issues/2304#issuecomment-408324623
-    testURL: 'http://localhost/'
+    }
 };

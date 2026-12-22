@@ -15,9 +15,9 @@ describe('Home E2E Tests', () => {
     cy.get('.jarbek-home-sub-title').contains('Software Engineering Website').should('exist');
   });
 
-  it('move navigate to the blog page', () => {
-    cy.get('.jarbek-home-blog-button').click();
-    cy.url().should('include', '/blog');
+  it('navigate to the statistics page from the engineering button', () => {
+    cy.get('.jarbek-home-engineering-button').click();
+    cy.url().should('include', '/stats');
   });
 
   it('move down to feature list', () => {

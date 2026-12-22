@@ -8,7 +8,6 @@ import React, { useState, useEffect, useMemo } from 'react';
 import WebsiteTemplate from './WebsiteTemplate';
 import StatisticsGraph from './StatisticsGraph';
 import StatisticsTable from './StatisticsTable';
-import BaseURL from './BaseURL';
 import StatisticsRankGraph from './StatisticsRankGraph';
 import StatisticsRankTable from './StatisticsRankTable';
 
@@ -18,29 +17,21 @@ import StatisticsRankTable from './StatisticsRankTable';
  */
 const Statistics = () => {
   const [stats, setStats] = useState([]);
-  const [statsMeta, setStatsMeta] = useState({});
+  const [lastUpdated, setLastUpdated] = useState();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   const fetchStatistics = async () => {
-    const baseUrl = BaseURL.get();
-    const response = await fetch(`${baseUrl}/api/stats`);
-    const data = await response.json();
-    setStats(data);
-  };
-
-  const fetchStatisticsMetadata = async () => {
-    const baseUrl = BaseURL.get();
-    const response = await fetch(`${baseUrl}/api/stats/meta`);
-    const data = await response.json();
-    setStatsMeta(data);
+    const response = await fetch('/data/stats.json');
+    const { languages, updated } = await response.json();
+    setStats(languages);
+    setLastUpdated(updated);
   };
 
   useEffect(() => {
     fetchStatistics();
-    fetchStatisticsMetadata();
   }, []);
 
   const chartData = useMemo(() => {
@@ -81,7 +72,7 @@ const Statistics = () => {
         <StatisticsGraph
           data={stats}
           chartData={chartData}
-          lastUpdated={statsMeta?.updated}
+          lastUpdated={lastUpdated}
           scale="log"
           start={1}
           end={100_000}
@@ -93,7 +84,7 @@ const Statistics = () => {
         <StatisticsGraph
           data={stats}
           chartData={topFiveData}
-          lastUpdated={statsMeta?.updated}
+          lastUpdated={lastUpdated}
           scale="log"
           start={900}
           end={50000}

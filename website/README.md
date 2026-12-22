@@ -1,8 +1,8 @@
 ### Overview
 
-Contains code for my personal website [jarombek.com](https://jarombek.com).  The website uses a MERN 
-stack (MongoDB, Express, React.js, Node.js).  All the source code is found under the `src` 
-directory, which is further separated between `client` and `server` code.
+Contains code for my personal website [jarombek.com](https://jarombek.com).  The website is a
+static React application hosted on S3 and CloudFront.  Blog posts and statistics are JSON files, which 
+`scripts/generateData.js` creates from the scripts in the `database` directory when the website is built.
 
 ### Commands
 
@@ -15,11 +15,11 @@ make prereqs
 # Install Dependencies
 make install
 
-# Run the UI/API Locally
-make run-ui
+# Run the Website Locally
+make run
 
-# Run the Database Locally
-make run-database
+# Build and Deploy the Website (requires AWS credentials and an initialized infra/app Terraform module)
+make deploy
 ```
 
 **Start the Development Server Locally**
@@ -29,15 +29,9 @@ nvm use v20.11.0
 
 # Install Dependencies
 yarn
-npm rebuild node-sass
-
-# Run the webpack builds
-export BUILD_ENV=local
-yarn client:dev
-yarn server:dev
 
 # Start the development server
-yarn server:deploy
+yarn start
 ```
 
 **Run Cypress E2E Tests Locally**
@@ -59,17 +53,6 @@ brew install act
 act -W '.github/workflows/e2e-tests.yaml'
 ```
 
-**Push images to DockerHub**
-
-```bash
-docker image build -t jarombek-com:latest .
-docker image tag jarombek-com:latest ajarombek/jarombek-com:latest
-docker push ajarombek/jarombek-com:latest
-
-docker image tag jarombek-com:latest ajarombek/jarombek-com:1.4.8
-docker push ajarombek/jarombek-com:1.4.8
-```
-
 ### Files
 
 | Filename                | Description                                                            |
@@ -77,17 +60,15 @@ docker push ajarombek/jarombek-com:1.4.8
 | `.github`               | GitHub Actions for CI/CD pipelines.                                    |
 | `cypress`               | Cypress e2e test code.                                                 |
 | `mocks`                 | Mocks for Jest unit testing.                                           |
-| `src`                   | Application source code for both client and server.                    |
-| `test`                  | Jest test code for both client and server.                             |
+| `scripts`               | Generates the static blog post and statistics data.                    |
+| `src`                   | Application source code.                                               |
+| `test`                  | Jest test code.                                                        |
 | `.babelrc`              | Configuration for Babel.                                               |
-| `.dockerignore`         | Directories and files for Docker to ignore when building an image.     |
 | `.eslintrc.js`          | Configuration for ESLint.                                              |
 | `.prettierignore`       | File patterns for the Prettier code formatter to ignore.               |
 | `.prettierrc`           | Prettier code formatter configuration.                                 |
 | `cypress.config.js`     | Configuration for Cypress e2e tests.                                   |
-| `Dockerfile`            | Dockerfile for an image that containerizes the application.            |
 | `jest.client-config.js` | Jest unit testing configuration for the client side code.              |
-| `jest.server-config.js` | Jest unit testing configuration for the server side code.              |
 | `LICENSE.md`            | MIT License for the repository.                                        |
 | `Makefile`              | Make commands for the application.                                     |
 | `package.json`          | Entry point for the npm application.  Contains dependency definitions. |

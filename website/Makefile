@@ -18,28 +18,26 @@ install:
 	export NVM_DIR="$$HOME/.nvm" \
 	&& [ -s "$$NVM_DIR/nvm.sh" ] && \. "$$NVM_DIR/nvm.sh" \
 	&& nvm use v20.11.0 \
-    && yarn \
-    && npm rebuild node-sass
+	&& yarn
 
-.PHONY: run-ui
-run-ui: SHELL:=/bin/bash
-run-ui:
+# Run the website locally at http://localhost:8080
+.PHONY: run
+run: SHELL:=/bin/bash
+run:
 	export NVM_DIR="$$HOME/.nvm" \
 	&& [ -s "$$NVM_DIR/nvm.sh" ] && \. "$$NVM_DIR/nvm.sh" \
 	&& nvm use v20.11.0 \
-    && export BUILD_ENV=local \
-    && yarn client:dev \
-    && yarn server:dev \
-    && yarn server:deploy
+	&& yarn start
 
-# This command assumes the jarombek-com-database repository is cloned in the same directory as this repository.
-.PHONY: run-database
-run-database: SHELL:=/bin/bash
-run-database:
-	docker container stop jarombek-com-database || true \
-	&& docker container rm jarombek-com-database || true \
-	&& docker image build -t jarombek-com-database:latest ../jarombek-com-database \
-    && docker container run -d --name jarombek-com-database -p 27017:27017 jarombek-com-database:latest
+# Upload the production build in 'dist' to S3.  Files in 'dist/client' have hashed names, so browsers can cache them
+# forever.  All other files are only cached by CloudFront, whose cache is cleared at the end.
+.PHONY: deploy
+deploy:
+	yarn build
+	aws s3 sync dist/client s3://jarombek.com/client --cache-control "public,max-age=31536000,immutable"
+	aws s3 sync dist s3://jarombek.com --exclude "client/*" --delete --cache-control "public,max-age=0,s-maxage=31536000"
+	aws cloudfront create-invalidation --paths "/*" \
+		--distribution-id $$(terraform -chdir=../infra/app output -raw distribution_id)
 
 lint:
 	yarn lint

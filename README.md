@@ -6,6 +6,13 @@ Contains code for my personal website [jarombek.com](https://jarombek.com).
 
 ### Version History
 
+**v2.1.0 - Static Website**
+
+> Release Date: December 22nd, 2026
+
+* Host the website on S3 and CloudFront instead of ECS
+* Replace the API and MongoDB database with static JSON files
+
 **[v2.0.0](https://github.com/AJarombek/jarombek-com/tree/v2.0.0) - Monorepo & ECS Migration**
 
 > Release Date: July 29th, 2025

@@ -8,7 +8,6 @@ const path = require("path");
 const HtmlWebPackPlugin = require("html-webpack-plugin");
 const { merge } = require("webpack-merge");
 const webpack = require("webpack");
-const NodemonPlugin = require("nodemon-webpack-plugin");
 const CopyPlugin = require("copy-webpack-plugin");
 const ESLintPlugin = require("eslint-webpack-plugin");
 
@@ -17,118 +16,27 @@ const parts = require("./webpack.parts");
 // Define paths for the entry point of the app and the output directory
 const PATHS = {
     client: path.join(__dirname, 'src/client/index.js'),
-    clientBuild: path.join(__dirname, 'dist/client/'),
-    server: path.join(__dirname, 'src/server/server.js'),
-    serverBuild: path.join(__dirname, 'dist/server/')
+    public: path.join(__dirname, 'src/client/public'),
+    build: path.join(__dirname, 'dist')
 };
 
-console.log(`BUILD ENV = ${process.env.BUILD_ENV}`);
-console.log(`MONGO IP = ${process.env.MONGO_IP}`);
+const ENV = JSON.stringify(process.env.BUILD_ENV || 'production');
 
-let ENV;
-switch (process.env.BUILD_ENV) {
-    case 'local':
-        ENV = JSON.stringify('local');
-        break;
-    case 'development':
-        ENV = JSON.stringify('development');
-        break;
-    default:
-        ENV = JSON.stringify('production');
-}
+console.log(`BUILD ENV = ${ENV}`);
 
 /**
- * Configuration specific to the Server bundles
+ * Configuration shared between all environments
  */
-const serverConfig = merge([
-    {
-        entry: {
-            bundle: PATHS.server
-        },
-        output: {
-            path: PATHS.serverBuild,
-            filename: '[name].js'
-        },
-        target: "node",
-        node: {
-            __dirname: false,
-            __filename: false
-        },
-        module: {
-            rules: [
-                {
-                    test: /\.js$/,
-                    exclude: /(node_modules)/,
-                    loader: "babel-loader",
-                    options: {
-                        cacheDirectory: true
-                    }
-                },
-                {
-                    test: /\.md|html|txt|xml$/,
-                    loader: "ignore-loader"
-                }
-            ]
-        },
-        plugins: [
-            new CopyPlugin({
-                patterns: [
-                    { from: path.join(__dirname, './src/server/public/robots.txt'), to: 'public/robots.txt' },
-                    { from: path.join(__dirname, './src/server/public/sitemap.xml'), to: 'public/sitemap.xml' }
-                ]
-            }),
-            new webpack.DefinePlugin({
-                'process.env.NODE_ENV': ENV,
-                'process.env.MONGO_IP': JSON.stringify(process.env.MONGO_IP)
-            })
-        ]
-    },
-    parts.loadFonts(),
-    parts.loadImages()
-]);
-
-/**
- * Configuration specific to the server bundles in a development environment
- */
-const serverDevConfig = merge([
-    {
-        mode: "development",
-        plugins: [
-            new NodemonPlugin()
-        ]
-    },
-    parts.extractCSS({
-        useSass: ["css-loader", "sass-loader"],
-        useCss: ["css-loader"],
-        fallback: "isomorphic-style-loader"
-    })
-]);
-
-/**
- * Configuration specific to the server bundles in a production environment
- */
-const serverProdConfig = merge([
-    {
-        mode: "production",
-    },
-    parts.extractCSS({
-        useSass: ["css-loader", "sass-loader"],
-        useCss: ["css-loader"],
-        fallback: "isomorphic-style-loader"
-    })
-]);
-
-/**
- * Configuration specific to the client bundles
- */
-const clientConfig = merge([
+const commonConfig = merge([
     {
         entry: {
             bundle: PATHS.client
         },
         output: {
-            path: PATHS.clientBuild,
-            filename: "[name].js"
+            path: PATHS.build,
+            publicPath: '/',
+            filename: 'client/[name].[contenthash].js',
+            assetModuleFilename: 'client/[hash][ext]'
         },
         module: {
             rules: [
@@ -137,7 +45,9 @@ const clientConfig = merge([
                     exclude: /(node_modules)/,
                     loader: "babel-loader",
                     options: {
-                        cacheDirectory: true
+                        cacheDirectory: true,
+                        // Cypress collects code coverage from local builds
+                        plugins: process.env.BUILD_ENV === 'local' ? ['istanbul'] : []
                     }
                 },
                 {
@@ -158,9 +68,11 @@ const clientConfig = merge([
                 filename: "./index.html",
                 favicon: "./src/client/assets/favicon.ico"
             }),
+            new CopyPlugin({
+                patterns: [{ from: PATHS.public }]
+            }),
             new webpack.DefinePlugin({
-                'process.env.NODE_ENV': ENV,
-                'process.env.MONGO_IP': JSON.stringify(process.env.MONGO_IP)
+                'process.env.NODE_ENV': ENV
             }),
             new ESLintPlugin({
                 failOnError: false
@@ -180,53 +92,33 @@ const clientConfig = merge([
     },
     parts.generateSourceMaps({ type: 'source-map' }),
     parts.loadFonts(),
-    parts.loadImages()
+    parts.loadImages(),
+    parts.extractCSS()
 ]);
 
 /**
- * Configuration specific to the client bundles in a development environment
+ * Configuration specific to a development environment
  */
-const clientDevConfig = merge([
+const devConfig = merge([
     {
         mode: "development",
         performance: {hints: false}
     },
     parts.devServer({
         host: process.env.HOST,
-        port: process.env.PORT
-    }),
-    parts.extractCSS({
-        useSass: ["css-loader", "sass-loader"],
-        useCss: ["css-loader"],
-        fallback: "isomorphic-style-loader"
+        port: process.env.PORT,
+        contentBase: PATHS.build
     })
 ]);
 
 /**
- * Configuration specific to the client bundles in a production environment
+ * Configuration specific to a production environment
  */
-const clientProdConfig = merge([
-    {
-        mode: "production"
-    },
-    parts.extractCSS({
-        useSass: ["css-loader", "sass-loader"],
-        useCss: ["css-loader"],
-        fallback: "style-loader"
-    })
-]);
+const prodConfig = {
+    mode: "production"
+};
 
-module.exports = (env) => {
-    const webpack_env = env.webpack_env;
+module.exports = ({ webpack_env }) => {
     console.info(`WEBPACK ENV = ${webpack_env}`);
-
-    if (webpack_env === "clientProduction") {
-        return merge(clientConfig, clientProdConfig);
-    } else if (webpack_env === "serverProduction") {
-        return merge(serverConfig, serverProdConfig);
-    } else if (webpack_env === "clientDevelopment") {
-        return merge(clientConfig, clientDevConfig);
-    } else {
-        return merge(serverConfig, serverDevConfig);
-    }
+    return merge(commonConfig, webpack_env === "production" ? prodConfig : devConfig);
 };
