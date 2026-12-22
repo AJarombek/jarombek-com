@@ -9,10 +9,13 @@ provider "aws" {
 }
 
 terraform {
-  required_version = ">= 0.12"
+  required_version = "~> 1.14.5"
 
   required_providers {
-    aws = ">= 3.36.0"
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.75.0"
+    }
   }
 
   backend "s3" {
@@ -21,18 +24,6 @@ terraform {
     key     = "jarombek-com-infrastructure/route53"
     region  = "us-east-1"
   }
-}
-
-#-----------------------
-# Existing AWS Resources
-#-----------------------
-
-data "aws_s3_bucket" "asset-jarombek-bucket" {
-  bucket = "asset.jarombek.com"
-}
-
-data "aws_s3_bucket" "www-asset-jarombek-bucket" {
-  bucket = "www.asset.jarombek.com"
 }
 
 #------------------------------
