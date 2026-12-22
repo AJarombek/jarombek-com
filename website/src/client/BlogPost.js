@@ -9,7 +9,6 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import moment from 'moment';
 import TagList from './TagList';
-import { v4 as uuid } from 'uuid';
 
 /**
  * @param {string} name
@@ -23,7 +22,6 @@ import { v4 as uuid } from 'uuid';
  * @constructor
  */
 const BlogPost = ({ name, title, type, date, tags = [], content, sources = [] }) => {
-  let count = 0;
   return (
     <div className="jarombek-blog-post">
       <div className="jarombek-blog-headers">
@@ -38,9 +36,9 @@ const BlogPost = ({ name, title, type, date, tags = [], content, sources = [] })
       </div>
       <div className="jarombek-blog-content">{content}</div>
       <div className="jarombek-blog-sources">
-        {sources.map((src) => (
-          <p key={uuid()} className="jarombek-blog-source">
-            {`[${++count}] ${src.startName}`}
+        {sources.map((src, index) => (
+          <p key={index} className="jarombek-blog-source">
+            {`[${index + 1}] ${src.startName}`}
             <a href={`${src.link}`}>{`${src.linkName}`}</a>
             {`${src.endName}`}
           </p>

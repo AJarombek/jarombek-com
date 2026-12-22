@@ -31,25 +31,6 @@ exports.devServer = ({ host, port = 8080, contentBase } = {}) => ({
 });
 
 /**
- * Load a Sass stylesheet and compile it to CSS
- * @param include - files to whitelist for use of these loaders
- * @param exclude - files to blacklist from these loaders
- * @returns {{module: {rules: *[]}}}
- */
-exports.loadSass = ({ include, exclude } = {}) => ({
-    module: {
-        rules: [
-            {
-                test: /\.scss$/,
-                include,
-                exclude,
-                use: ["style-loader", "css-loader", "sass-loader"]
-            }
-        ]
-    }
-});
-
-/**
  * Extract the CSS from being inlined with the JavaScript.  This Webpack config is used in
  * production environments to generate a separate CSS bundle
  * @param include - files to whitelist for use of these loaders

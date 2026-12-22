@@ -13,7 +13,7 @@ yarn test
 | Filename             | Description                                                                |
 |----------------------|----------------------------------------------------------------------------|
 | `client/`            | Unit tests for the front-end React.js client.                              |
-| `setupTests.js`      | Enzyme configuration with Jest.                                            |
+| `setupGlobals.js`    | Browser globals that are missing from the test environment.                |
 
 ### Resources
 

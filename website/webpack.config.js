@@ -51,12 +51,6 @@ const commonConfig = merge([
                     }
                 },
                 {
-                    test: /\.html$/,
-                    use: {
-                        loader: "html-loader"
-                    }
-                },
-                {
                     test: /\.md|txt|xml$/,
                     loader: "ignore-loader"
                 }

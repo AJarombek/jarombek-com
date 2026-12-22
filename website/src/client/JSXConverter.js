@@ -3,7 +3,6 @@ import Definition from './Definition';
 import ComparisonTableEntry from './ComparisonTableEntry';
 import CodeSnippet from './CodeSnippet';
 import ComparisonTable from './ComparisonTable';
-import { v4 as uuid } from 'uuid';
 import SectionTitle from './SectionTitle';
 import MathNotation from './MathNotation';
 import UpdateInfo from './UpdateInfo';
@@ -68,7 +67,7 @@ class JSXConverter {
    */
   static createContentJSX(content) {
     if (content) {
-      return content.map((e) => {
+      return content.map((e, index) => {
         let Tag = e.el;
         const attributes = e.attributes;
         const children = e.children;
@@ -86,11 +85,11 @@ class JSXConverter {
         // If the tag is img there is no closing tag and we have to treat it differently.
         if (Tag === 'img') {
           const { src, ...others } = attributes;
-          return <Tag key={uuid()} src={src} {...others} />;
+          return <Tag key={index} src={src} {...others} />;
         }
 
         return (
-          <Tag key={uuid()} {...attributes}>
+          <Tag key={index} {...attributes}>
             {value}
             {children ? JSXConverter.createContentJSX(children) : ''}
           </Tag>

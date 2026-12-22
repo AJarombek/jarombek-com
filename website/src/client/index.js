@@ -7,7 +7,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import '@babel/polyfill';
 import { createGlobalStyle } from 'styled-components';
 
 import Home from './Home';
@@ -16,6 +15,10 @@ import gs from './globalStyles';
 import BlogList from './BlogList';
 import Resume from './Resume';
 import Statistics from './Statistics';
+
+// Components don't import their own styles, so include every stylesheet
+const stylesheets = require.context('./', true, /\.scss$/);
+stylesheets.keys().forEach(stylesheets);
 
 let globalStyles = '';
 

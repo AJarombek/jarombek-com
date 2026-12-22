@@ -54,7 +54,7 @@ const StatisticsGraph = ({
               formatter={(value, name) => [value.toLocaleString(), name]}
               filterNull={true}
             />
-            {legend && <Legend />}
+            {legend && <Legend itemSorter={null} />}
             <>
               {data.map((language) => (
                 <Line

@@ -1,124 +1,77 @@
 /**
- * Snapshot Tests with Jest and Enzyme
+ * Tests for the smaller React components
  * @author Andrew Jarombek
  * @since 3/21/2018
  */
 
 import React from 'react';
-import { shallow } from 'enzyme';
-import toJSON from 'enzyme-to-json';
+import { MemoryRouter } from 'react-router-dom';
+import { render, screen } from '@testing-library/react';
 
-import App from '../../src/client/Home';
+import Home from '../../src/client/Home';
 import Button from '../../src/client/Button';
 import TitleImage from '../../src/client/TitleImage';
-import WebsiteNav from '../../src/client/WebsiteNav';
 import WebsiteTemplate from '../../src/client/WebsiteTemplate';
 import Tag from '../../src/client/Tag';
 import TagList from '../../src/client/TagList';
 import PictureButton from '../../src/client/PictureButton';
 import Definition from '../../src/client/Definition';
 
-/* App Component */
+const renderWithRouter = (element) => render(<MemoryRouter>{element}</MemoryRouter>);
 
-const app = shallow(<App />);
-
-// Snapshot test - every time a test is run
-// Jest will compare against the previous snapshot
-test('App matches snapshot', () => {
-  expect(toJSON(app)).toMatchSnapshot();
+test('Home links to the statistics page', () => {
+  renderWithRouter(<Home />);
+  expect(screen.getByRole('heading', { name: 'Andrew Jarombek' })).toBeTruthy();
+  expect(screen.getByRole('link', { name: 'ENGINEERING' }).getAttribute('href')).toBe('/stats');
 });
 
-/* Button Component */
-
-const button = shallow(<Button />);
-
-test('Button matches snapshot', () => {
-  expect(toJSON(button)).toMatchSnapshot();
+test('Button displays its content', () => {
+  render(<Button>Test</Button>);
+  expect(screen.getByRole('button', { name: 'Test' })).toBeTruthy();
 });
 
-/* TitleImage Component */
+test('TitleImage only has a link when one is given', () => {
+  const { rerender } = render(<TitleImage src="github.png" title="Test" />);
+  expect(screen.getByText('Test')).toBeTruthy();
+  expect(screen.queryByRole('link')).toBeNull();
 
-const titleImage = shallow(<TitleImage src="./assets/github.png" title="Test" />);
-const titleImageLink = shallow(<TitleImage src="./assets/github.png" title="Test" link="jarombek.com" />);
-
-test('TitleImage matches snapshot', () => {
-  expect(toJSON(titleImage)).toMatchSnapshot();
+  rerender(<TitleImage src="github.png" title="Test" link="https://jarombek.com" />);
+  expect(screen.getByRole('link').getAttribute('href')).toBe('https://jarombek.com');
 });
 
-test('TitleImage with Link matches snapshot', () => {
-  expect(toJSON(titleImageLink)).toMatchSnapshot();
+test('WebsiteTemplate displays the navigation bar and its content', () => {
+  renderWithRouter(
+    <WebsiteTemplate>
+      <p>Hello</p>
+    </WebsiteTemplate>,
+  );
+  expect(screen.getByRole('link', { name: /Andrew Jarombek/ }).getAttribute('href')).toBe('/');
+  expect(screen.getByText('Hello')).toBeTruthy();
 });
 
-/* WebsiteNav Component */
-
-const websiteNav = shallow(<WebsiteNav />);
-
-test('WebsiteNav matches snapshot', () => {
-  expect(toJSON(websiteNav)).toMatchSnapshot();
+test('Definition links to itself', () => {
+  render(<Definition word="Unit Testing">Tests a unit</Definition>);
+  expect(screen.getByRole('link', { name: 'Unit Testing' }).getAttribute('href')).toBe('#unit-testing');
+  expect(screen.getByText('Tests a unit')).toBeTruthy();
 });
 
-/* WebsiteTemplate Component */
-
-const websiteTemplate = shallow(
-  <WebsiteTemplate>
-    <p>Hello</p>
-  </WebsiteTemplate>,
-);
-
-test('WebsiteTemplate matches snapshot', () => {
-  expect(toJSON(websiteTemplate)).toMatchSnapshot();
+test('Tag has the color of its technology', () => {
+  const { container } = render(<Tag name="JavaScript" color="javascript" />);
+  expect(container.querySelector('.jarombek-tag-color-javascript').textContent).toBe('JavaScript');
 });
 
-/* Definition Component */
-
-const definition = shallow(<Definition word="Snapshot Testing"> </Definition>);
-
-test('Definition matches snapshot', () => {
-  expect(toJSON(definition)).toMatchSnapshot();
+test('TagList displays its tags', () => {
+  render(<TagList tagList={[{ name: 'JavaScript', color: 'javascript' }, { name: 'Go' }]} />);
+  expect(screen.getByText('JavaScript')).toBeTruthy();
+  expect(screen.getByText('Go')).toBeTruthy();
 });
 
-/* Tag Component */
-
-const tag = shallow(<Tag name="JavaScript" color="javascript" />);
-
-test('Tag matches snapshot', () => {
-  expect(toJSON(tag)).toMatchSnapshot();
+test('TagList without tags', () => {
+  render(<TagList />);
+  expect(screen.getByText('No Tags')).toBeTruthy();
 });
 
-/* TagList Component */
-
-const tagListView = (
-  <TagList
-    tagList={[
-      {
-        id: 'js',
-        name: 'JavaScript',
-        picture: '',
-        color: 'javascript',
-      },
-    ]}
-  />
-);
-
-const tagList = shallow(tagListView);
-const tagListEmpty = shallow(<TagList />);
-
-test('TagList matches snapshot', () => {
-  expect(toJSON(tagList)).toMatchSnapshot();
-});
-
-test('Empty TagList matches snapshot', () => {
-  expect(toJSON(tagListEmpty)).toMatchSnapshot();
-});
-
-/* PictureButton Component */
-
-const pictureButton = shallow(
-  <PictureButton activeColor="default" picture="">
-    Test
-  </PictureButton>,
-);
-
-test('PictureButton matches snapshot', () => {
-  expect(toJSON(pictureButton)).toMatchSnapshot();
+test('PictureButton displays its content', () => {
+  render(<PictureButton picture="github.png">Test</PictureButton>);
+  expect(screen.getByRole('button', { name: 'Test' })).toBeTruthy();
 });
