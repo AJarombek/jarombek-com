@@ -1,0 +1,51 @@
+# Dependabot opens one pull request a month for the minor and patch updates in each directory, and one for the major
+# updates.  Security updates don't wait for the schedule.
+# https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /website
+      - /react-components
+      - /tokenizer
+    schedule:
+      interval: monthly
+    # Compromised releases are usually found within a few days
+    cooldown:
+      default-days: 7
+    groups:
+      npm-minor:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      npm-major:
+        applies-to: version-updates
+        update-types: [major]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: terraform
+    directories:
+      - /infra/acm
+      - /infra/app
+      - /infra/assets
+      - /infra/route53
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      terraform:
+        patterns: ["*"]
