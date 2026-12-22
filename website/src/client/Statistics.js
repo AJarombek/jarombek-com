@@ -52,7 +52,9 @@ const Statistics = () => {
 
   const topFiveData = useMemo(() => {
     const arrayLength = new Date().getFullYear() - 2013;
-    const languages = new Set(['JavaScript', 'Python', 'Java', 'TypeScript', 'HTML']);
+    const totalLines = ({ lines }) => lines.reduce((total, yearLines) => total + (yearLines ?? 0), 0);
+    const topFive = [...stats].sort((a, b) => totalLines(b) - totalLines(a)).slice(0, 5);
+    const languages = new Set(topFive.map(({ name }) => name));
     return [...Array(arrayLength).keys()].map((value, index) => {
       const yearData = {
         year: value + 2014,
