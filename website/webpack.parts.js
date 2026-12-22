@@ -22,7 +22,11 @@ exports.devServer = ({ host, port = 8080, contentBase } = {}) => ({
         host,
         port,
         static: contentBase,
-        historyApiFallback: true
+        historyApiFallback: true,
+        // react-hot-loader isn't compatible with React Router, so reload the page instead
+        hot: false,
+        // Only cover the page for errors, not warnings
+        client: { overlay: { errors: true, warnings: false } }
     }
 });
 
