@@ -14,7 +14,7 @@ import PropTypes from 'prop-types';
  * @return {JSX.Element}
  * @constructor
  */
-const Timeline = ({ points, position, labels }) => {
+const Timeline = ({ points = 2, position = 1, labels }) => {
   return (
     <div className="jarbek-timeline">
       {points ? (
@@ -51,11 +51,6 @@ Timeline.propTypes = {
   points: PropTypes.number.isRequired,
   position: PropTypes.number.isRequired,
   labels: PropTypes.array.isRequired,
-};
-
-Timeline.defaultProps = {
-  points: 2,
-  position: 1,
 };
 
 export default Timeline;

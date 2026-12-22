@@ -15,7 +15,7 @@ import PropTypes from 'prop-types';
  * @return {JSX.Element}
  * @constructor
  */
-const TitleImage = ({ src, title, className, link }) => (
+const TitleImage = ({ src = '', title = '', className, link }) => (
   <div className={className}>
     <figure className="jarbek-figure">
       {link ? (
@@ -35,11 +35,6 @@ TitleImage.propTypes = {
   title: PropTypes.string.isRequired,
   className: PropTypes.string,
   link: PropTypes.string,
-};
-
-TitleImage.defaultProps = {
-  src: '',
-  title: '',
 };
 
 export default TitleImage;

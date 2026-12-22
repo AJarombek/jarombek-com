@@ -18,7 +18,7 @@ import PropTypes from 'prop-types';
  * @return {JSX.Element}
  * @constructor
  */
-const PictureButton = ({ activeColor, passiveColor, size, picture, children, className, onClick }) => {
+const PictureButton = ({ activeColor, passiveColor, size = 'large', picture, children, className, onClick }) => {
   return (
     <div className={className}>
       <button
@@ -44,11 +44,6 @@ PictureButton.propTypes = {
   children: PropTypes.any,
   className: PropTypes.string,
   onClick: PropTypes.func,
-};
-
-PictureButton.defaultProps = {
-  color: 'default',
-  size: 'large',
 };
 
 export default PictureButton;

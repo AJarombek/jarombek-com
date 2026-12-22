@@ -15,7 +15,7 @@ import PropTypes from 'prop-types';
  * @return {JSX.Element}
  * @constructor
  */
-const ComparisonTable = ({ title, children, primaryColor, secondaryColor }) => (
+const ComparisonTable = ({ title, children, primaryColor = 'default', secondaryColor = 'default' }) => (
   <div className="jarombek-comparison-table">
     <div className={`jarombek-ct-header-color-${primaryColor}`}>
       <p className="jarombek-ct-title">{title}</p>
@@ -35,11 +35,6 @@ ComparisonTable.propTypes = {
   title: PropTypes.string.isRequired,
   primaryColor: PropTypes.string,
   secondaryColor: PropTypes.string,
-};
-
-ComparisonTable.defaultProps = {
-  primaryColor: 'default',
-  secondaryColor: 'default',
 };
 
 export default ComparisonTable;

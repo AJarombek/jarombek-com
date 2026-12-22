@@ -14,7 +14,7 @@ import PropTypes from 'prop-types';
  * @return {JSX.Element}
  * @constructor
  */
-const SectionTitle = ({ title, iscode, children }) => {
+const SectionTitle = ({ title, iscode = 'false', children }) => {
   const sectionId = title.replace(/\s/g, '-').toLowerCase();
 
   return (
@@ -37,10 +37,6 @@ SectionTitle.propTypes = {
   children: PropTypes.any,
   title: PropTypes.string.isRequired,
   iscode: PropTypes.string,
-};
-
-SectionTitle.defaultProps = {
-  iscode: 'false',
 };
 
 export default SectionTitle;

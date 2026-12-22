@@ -23,16 +23,16 @@ import classnames from 'classnames';
  * @constructor
  */
 const Button = ({
-  passiveColor,
-  activeColor,
-  passiveDarkColor,
-  activeDarkColor,
+  passiveColor = 'default',
+  activeColor = 'default',
+  passiveDarkColor = 'default',
+  activeDarkColor = 'default',
   borderColor,
-  size,
-  font,
+  size = 'large',
+  font = 'sylexiad',
   children,
   className,
-  onClick,
+  onClick = (f) => f,
 }) => {
   // By default, the border color is the same as the active color
   if (!borderColor) {
@@ -69,16 +69,6 @@ Button.propTypes = {
   children: PropTypes.any,
   className: PropTypes.string,
   onClick: PropTypes.func,
-};
-
-Button.defaultProps = {
-  activeColor: 'default',
-  passiveColor: 'default',
-  activeDarkColor: 'default',
-  passiveDarkColor: 'default',
-  size: 'large',
-  font: 'sylexiad',
-  onClick: (f) => f,
 };
 
 export default Button;

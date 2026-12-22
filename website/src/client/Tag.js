@@ -15,7 +15,7 @@ import PropTypes from 'prop-types';
  * @return {JSX.Element}
  * @constructor
  */
-const Tag = ({ name, picture, color, showPicture }) => {
+const Tag = ({ name, picture = 'https://asset.jarombek.com/jarombek.png', color = 'default', showPicture = true }) => {
   const size = showPicture ? 'large' : 'small';
   return (
     <div className={`jarombek-tag jarombek-tag-${size}`}>
@@ -36,12 +36,6 @@ Tag.propTypes = {
   picture: PropTypes.string,
   color: PropTypes.string,
   showPicture: PropTypes.bool,
-};
-
-Tag.defaultProps = {
-  picture: 'https://asset.jarombek.com/jarombek.png',
-  color: 'default',
-  showPicture: true,
 };
 
 export default Tag;
