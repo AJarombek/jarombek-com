@@ -6,7 +6,7 @@ Contains code for my personal website [jarombek.com](https://jarombek.com).
 
 ### Version History
 
-**v2.1.0 - Static Website**
+**[v2.1.0](https://github.com/AJarombek/jarombek-com/tree/v2.1.0) - Static Website**
 
 > Release Date: December 22nd, 2026
 
