@@ -1,58 +1,42 @@
 /**
- * Unit tests with Jest and Enzyme for the {@link ../../components/AJCodeSnippet} component.
+ * Unit tests with Jest and Testing Library for the {@link ../../components/AJCodeSnippet} component.
  * @author Andrew Jarombek
  * @since 12/29/2019
  */
 
 import React from 'react';
-import { shallow, mount } from 'enzyme';
+import { render } from '@testing-library/react';
 import AJCodeSnippet from '../src/AJCodeSnippet/AJCodeSnippet';
 
-describe('unit tests', () => {
-  it('renders', () => {
-    const wrapper = shallow(
-      <AJCodeSnippet language="java">
-        {`
-        public class Test {
-          public static void main(String... args) {
-            System.out.println("Testing");
-          }
-        }
-        `}
-      </AJCodeSnippet>,
-    );
-    expect(wrapper.exists()).toBe(true);
-  });
+const renderCode = (element) => render(element).container.querySelector('code');
 
-  it('renders javascript by default', () => {
-    const consoleErrorSpy = jest.spyOn(console, 'error');
-    consoleErrorSpy.mockImplementation(() => {});
-
-    const wrapper = shallow(<AJCodeSnippet language="invalid">const str = 'test';</AJCodeSnippet>);
-    const codeSnippet = wrapper.find('code');
-    expect(codeSnippet.hasClass('javascript')).toBe(true);
-    expect(codeSnippet.hasClass(/(hljs)(-\d+)/)).toBe(true);
-
-    expect(consoleErrorSpy).toHaveBeenCalled();
-    expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
-  });
-
-  it('renders java when specified', () => {
-    const wrapper = shallow(<AJCodeSnippet language="java">public class Test {}</AJCodeSnippet>);
-    const codeSnippet = wrapper.find('code');
-    expect(codeSnippet.hasClass('java')).toBe(true);
-    expect(codeSnippet.hasClass(/(hljs)(-\d+)/)).toBe(true);
-  });
+it('renders highlighted code', () => {
+  const code = renderCode(<AJCodeSnippet language="java">{'public class Test {}'}</AJCodeSnippet>);
+  expect(code.textContent).toBe('public class Test {}');
+  expect(code.querySelector('.hljs-keyword').textContent).toBe('public');
 });
 
-describe('integration tests', () => {
-  it('title prop has value Java when language is java', () => {
-    const wrapper = mount(<AJCodeSnippet language="java">public class Test {}</AJCodeSnippet>);
-    expect(wrapper.find('code').prop('title')).toEqual('Java');
-  });
+it('renders javascript by default', () => {
+  const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
-  it('title prop has no value when language is undefined', () => {
-    const wrapper = mount(<AJCodeSnippet>public class Test {}</AJCodeSnippet>);
-    expect(wrapper.find('code').prop('title')).toEqual('');
-  });
+  const code = renderCode(<AJCodeSnippet language="invalid">const str = &apos;test&apos;;</AJCodeSnippet>);
+  expect(code.classList.contains('javascript')).toBe(true);
+  expect(code.className).toMatch(/\bhljs-\d+/);
+  expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
+});
+
+it('renders java when specified', () => {
+  const code = renderCode(<AJCodeSnippet language="java">public class Test {}</AJCodeSnippet>);
+  expect(code.classList.contains('java')).toBe(true);
+  expect(code.className).toMatch(/\bhljs-\d+/);
+});
+
+it('has the title Java when language is java', () => {
+  const code = renderCode(<AJCodeSnippet language="java">public class Test {}</AJCodeSnippet>);
+  expect(code.title).toBe('Java');
+});
+
+it('has no title when language is undefined', () => {
+  const code = renderCode(<AJCodeSnippet>public class Test {}</AJCodeSnippet>);
+  expect(code.title).toBe('');
 });

@@ -6,26 +6,22 @@
 
 import React from 'react';
 import AJContainedButton from '../src/AJContainedButton/AJContainedButton';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 it('renders correctly', () => {
-  const tree = renderer
-    .create(
-      <AJContainedButton>
-        <div>Snapshot Test</div>
-      </AJContainedButton>,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJContainedButton>
+      <div>Snapshot Test</div>
+    </AJContainedButton>,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 it('renders correctly with all props', () => {
-  const tree = renderer
-    .create(
-      <AJContainedButton onClick={(f) => f} disabled={true}>
-        <div>Snapshot Test</div>
-      </AJContainedButton>,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJContainedButton onClick={(f) => f} disabled={true}>
+      <div>Snapshot Test</div>
+    </AJContainedButton>,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });

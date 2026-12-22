@@ -6,9 +6,9 @@
 
 import React from 'react';
 import AJNotificationCircle from '../src/AJNotificationCircle/AJNotificationCircle';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 it('renders correctly', () => {
-  const tree = renderer.create(<AJNotificationCircle count={15} />).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(<AJNotificationCircle count={15} />);
+  expect(container.firstChild).toMatchSnapshot();
 });

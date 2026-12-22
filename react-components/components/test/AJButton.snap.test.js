@@ -6,15 +6,13 @@
 
 import React from 'react';
 import AJButton from '../src/AJButton/AJButton';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 it('renders correctly', () => {
-  const tree = renderer
-    .create(
-      <AJButton type="contained" onClick={(f) => f} disabled={true}>
-        <div>Snapshot Test</div>
-      </AJButton>,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJButton type="contained" onClick={(f) => f} disabled={true}>
+      <div>Snapshot Test</div>
+    </AJButton>,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });

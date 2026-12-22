@@ -1,120 +1,78 @@
 /**
- * Unit tests with Jest and Enzyme for the AJSelect component.
+ * Unit tests with Jest and Testing Library for the AJSelect component.
  * @author Andrew Jarombek
  * @since 8/29/2020
  */
 
 import React from 'react';
-import { shallow, mount } from 'enzyme';
+import { fireEvent, render, screen } from '@testing-library/react';
 import AJSelect from '../src/AJSelect/AJSelect';
 
-describe('unit tests', () => {
-  it('invokes onClickSelect as expected', () => {
-    const onClickSelect = jest.fn();
-    const wrapper = shallow(
-      <AJSelect
-        options={[
-          { content: 'Item 1', value: 1 },
-          { content: 'Item 2', value: 2 },
-        ]}
-        onClickSelect={onClickSelect}
-      />,
-    );
+const options = [
+  { content: 'Item 1', value: 1 },
+  { content: 'Item 2', value: 2 },
+];
 
-    expect(wrapper.find('.aj-select').childAt(0).simulate('click'));
-    expect(onClickSelect).toHaveBeenCalled();
-    expect(onClickSelect).toHaveBeenCalledTimes(1);
-    expect(onClickSelect).toHaveBeenCalledWith(true);
+const getSelect = (container) => container.querySelector('.aj-select').firstChild;
+const getLabel = (container) => getSelect(container).firstChild.textContent;
 
-    expect(wrapper.find('.aj-select').childAt(0).simulate('click'));
-    expect(onClickSelect).toHaveBeenCalled();
-    expect(onClickSelect).toHaveBeenCalledTimes(2);
-    expect(onClickSelect).toHaveBeenCalledWith(false);
+it('invokes onClickSelect as expected', () => {
+  const onClickSelect = jest.fn();
+  const { container } = render(<AJSelect options={options} onClickSelect={onClickSelect} />);
 
-    expect(wrapper.exists()).toBe(true);
-  });
+  fireEvent.click(getSelect(container));
+  expect(onClickSelect).toHaveBeenCalledTimes(1);
+  expect(onClickSelect).toHaveBeenLastCalledWith(true);
 
-  it('invokes onClickListOption as expected', () => {
-    const onClickListOption = jest.fn();
-    const wrapper = shallow(
-      <AJSelect
-        options={[
-          { content: 'Item 1', value: 1 },
-          { content: 'Item 2', value: 2 },
-        ]}
-        onClickListOption={onClickListOption}
-      />,
-    );
+  fireEvent.click(getSelect(container));
+  expect(onClickSelect).toHaveBeenCalledTimes(2);
+  expect(onClickSelect).toHaveBeenLastCalledWith(false);
+});
 
-    expect(wrapper.find('.aj-select').childAt(0).simulate('click'));
-    expect(wrapper.find('li').at(0).simulate('click'));
-    expect(onClickListOption).toHaveBeenCalled();
-    expect(onClickListOption).toHaveBeenCalledTimes(1);
-    expect(onClickListOption).toHaveBeenCalledWith({ content: 'Item 1', value: 1 });
+it('invokes onClickListOption as expected', () => {
+  const onClickListOption = jest.fn();
+  const { container } = render(<AJSelect options={options} onClickListOption={onClickListOption} />);
 
-    expect(wrapper.find('.aj-select').childAt(0).simulate('click'));
-    expect(wrapper.find('li').at(1).simulate('click'));
-    expect(onClickListOption).toHaveBeenCalled();
-    expect(onClickListOption).toHaveBeenCalledTimes(2);
-    expect(onClickListOption).toHaveBeenCalledWith({ content: 'Item 2', value: 2 });
+  fireEvent.click(getSelect(container));
+  fireEvent.click(screen.getAllByRole('listitem')[0]);
+  expect(onClickListOption).toHaveBeenCalledTimes(1);
+  expect(onClickListOption).toHaveBeenLastCalledWith({ content: 'Item 1', value: 1 });
 
-    expect(wrapper.exists()).toBe(true);
-  });
+  fireEvent.click(getSelect(container));
+  fireEvent.click(screen.getAllByRole('listitem')[1]);
+  expect(onClickListOption).toHaveBeenCalledTimes(2);
+  expect(onClickListOption).toHaveBeenLastCalledWith({ content: 'Item 2', value: 2 });
+});
 
-  it('will not invoke onClickSelect if the component is disabled', () => {
-    const onClickSelect = jest.fn();
-    const wrapper = shallow(
-      <AJSelect
-        options={[
-          { content: 'Item 1', value: 1 },
-          { content: 'Item 2', value: 2 },
-        ]}
-        onClickSelect={onClickSelect}
-        disabled={true}
-      />,
-    );
+it('will not invoke onClickSelect if the component is disabled', () => {
+  const onClickSelect = jest.fn();
+  const { container } = render(<AJSelect options={options} onClickSelect={onClickSelect} disabled={true} />);
 
-    expect(wrapper.find('.aj-select').childAt(0).simulate('click'));
-    expect(onClickSelect).not.toHaveBeenCalled();
-  });
+  fireEvent.click(getSelect(container));
+  expect(onClickSelect).not.toHaveBeenCalled();
+});
 
-  it('clicking an item shows it as the label', () => {
-    const wrapper = shallow(
-      <AJSelect
-        placeholder="Select Item"
-        options={[
-          { content: 'Item 1', value: 1 },
-          { content: 'Item 2', value: 2 },
-        ]}
-      />,
-    );
+it('clicking an item shows it as the label', () => {
+  const { container } = render(<AJSelect placeholder="Select Item" options={options} />);
+  expect(getLabel(container)).toBe('Select Item');
 
-    expect(wrapper.find('.aj-select').childAt(0).childAt(0).text()).toEqual('Select Item');
+  fireEvent.click(getSelect(container));
+  fireEvent.click(screen.getAllByRole('listitem')[0]);
+  expect(getLabel(container)).toBe('Item 1');
+});
 
-    expect(wrapper.find('.aj-select').childAt(0).simulate('click'));
-    expect(wrapper.find('li').at(0).simulate('click'));
+it('has a toggleable default option', () => {
+  const select = (defaultOption) => (
+    <AJSelect placeholder="Select Item" options={options} defaultOption={defaultOption} />
+  );
 
-    expect(wrapper.find('.aj-select').childAt(0).childAt(0).text()).toEqual('Item 1');
-  });
+  const { container, rerender } = render(select(1));
+  expect(getLabel(container)).toBe('Item 1');
 
-  it('has a toggleable default option', async () => {
-    const wrapper = await mount(
-      <AJSelect
-        placeholder="Select Item"
-        options={[
-          { content: 'Item 1', value: 1 },
-          { content: 'Item 2', value: 2 },
-        ]}
-        defaultOption={1}
-      />,
-    );
+  rerender(select(2));
+  expect(getLabel(container)).toBe('Item 2');
 
-    expect(wrapper.find('.aj-select').childAt(0).childAt(0).text()).toEqual('Item 1');
-    wrapper.setProps({ defaultOption: 2 });
-    expect(wrapper.find('.aj-select').childAt(0).childAt(0).text()).toEqual('Item 2');
-
-    // Changing the default option to null has no impact.
-    wrapper.setProps({ defaultOption: null });
-    expect(wrapper.find('.aj-select').childAt(0).childAt(0).text()).toEqual('Item 2');
-  });
+  // Changing the default option to null has no impact.
+  rerender(select(null));
+  expect(getLabel(container)).toBe('Item 2');
 });

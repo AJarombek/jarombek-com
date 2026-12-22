@@ -5,7 +5,6 @@
  */
 
 const path = require("path");
-const UglifyJsPlugin = require("uglifyjs-webpack-plugin");
 
 module.exports = {
   entry: {
@@ -22,11 +21,10 @@ module.exports = {
       },
       {
         test: /\.(png|jpg|svg|gif)$/,
-        use: {
-          loader: 'url-loader',
-          options: {
-            limit: 15000,
-            name: '[name].[ext]'
+        type: 'asset',
+        parser: {
+          dataUrlCondition: {
+            maxSize: 15000
           }
         }
       }
@@ -38,18 +36,8 @@ module.exports = {
     'react-jss': 'react-jss'
   },
   optimization: {
-    minimizer: [
-      new UglifyJsPlugin({
-        uglifyOptions: {
-          output: {
-            comments: false,
-            beautify: true
-          },
-          mangle: false,
-          compress: false
-        }
-      })
-    ],
+    // Apps that use the library minify it themselves
+    minimize: false,
     splitChunks: {
       cacheGroups: {
         commons: {
@@ -64,6 +52,7 @@ module.exports = {
     path: path.join(__dirname, "dist/"),
     filename: '[name].js',
     publicPath: '',
-    libraryTarget: 'umd'
+    libraryTarget: 'umd',
+    globalObject: 'this'
   }
 };

@@ -1,12 +1,11 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders correctly 1`] = `
 <div
-  className="ajModalBackdrop-0-2-2 ajModalColorBackdrop-0-2-3 aj-modal-backdrop"
+  class="ajModalBackdrop-0-2-2 ajModalColorBackdrop-0-2-3 aj-modal-backdrop"
 >
   <div
-    className="ajModal-0-2-1"
-    onClick={[Function]}
+    class="ajModal-0-2-1"
   >
     <div>
       Modal Snapshot Test

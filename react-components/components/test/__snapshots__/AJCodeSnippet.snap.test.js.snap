@@ -1,17 +1,78 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders correctly 1`] = `
 <div
-  className="aj-code-snippet"
+  class="aj-code-snippet"
 >
   <code
-    className="javascript hljs-0-2-1"
+    class="javascript hljs-0-2-1 hljs language-javascript"
+    data-highlighted="yes"
     title="JavaScript"
   >
     
-      const list = [0, 1, 2, 3];
-      for (let item in list) {
-        console.info(item);
+      
+    <span
+      class="hljs-keyword"
+    >
+      const
+    </span>
+     list = [
+    <span
+      class="hljs-number"
+    >
+      0
+    </span>
+    , 
+    <span
+      class="hljs-number"
+    >
+      1
+    </span>
+    , 
+    <span
+      class="hljs-number"
+    >
+      2
+    </span>
+    , 
+    <span
+      class="hljs-number"
+    >
+      3
+    </span>
+    ];
+      
+    <span
+      class="hljs-keyword"
+    >
+      for
+    </span>
+     (
+    <span
+      class="hljs-keyword"
+    >
+      let
+    </span>
+     item 
+    <span
+      class="hljs-keyword"
+    >
+      in
+    </span>
+     list) {
+        
+    <span
+      class="hljs-variable language_"
+    >
+      console
+    </span>
+    .
+    <span
+      class="hljs-title function_"
+    >
+      info
+    </span>
+    (item);
       }
       
   </code>

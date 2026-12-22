@@ -31,10 +31,9 @@ yarn build
 |-----------------------|-------------------------------------------------------------------------------------------|
 | `.storybook`          | Configuration for Storybook, which displays my reusable components in a UI.               |
 | `components`          | Source code for the reusable React components.                                            |
-| `dist`                | Bundled and minified JavaScript code used when importing this repository as a dependency. |
+| `dist`                | Bundled JavaScript code used when importing this repository as a dependency.              |
 | `.babelrc`            | Configuration for the Babel transpiler.                                                   |
-| `.eslintrc.js`        | Configuration for the ESLint JavaScript/React linter.                                     |
-| `.huskyrc`            | Pre-commit hooks for the repository.  Runs tests before allowing commits to be pushed.    |
+| `eslint.config.js`    | Configuration for the ESLint JavaScript/React linter.                                     |
 | `index.d.ts`          | Type definitions for components.  Used by TypeScript code and JavaScript IDEs.            |
 | `jest.config.js`      | Configuration for Jest unit testing.                                                      |
 | `package.json`        | Entry point for the npm application.  Contains dependency definitions.                    |

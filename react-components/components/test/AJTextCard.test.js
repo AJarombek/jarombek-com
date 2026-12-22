@@ -1,15 +1,15 @@
 /**
- * Unit tests with Jest and Enzyme for the {@link ../../components/AJTextCard} component.
+ * Unit tests with Jest and Testing Library for the {@link ../../components/AJTextCard} component.
  * @author Andrew Jarombek
  * @since 11/27/2019
  */
 
 import React, { useState } from 'react';
-import { shallow, mount } from 'enzyme';
+import { fireEvent, render, screen } from '@testing-library/react';
 import AJTextCard from '../src/AJTextCard/AJTextCard';
 
-describe('unit tests', () => {
-  const basicTextCard = (
+it('renders its content in the header, body, and footer', () => {
+  const { container } = render(
     <AJTextCard
       title="Test"
       subtitle="Written: 11/27/2019"
@@ -17,109 +17,48 @@ describe('unit tests', () => {
       action={(f) => f}
       actionText="Action"
       actionDisabled={false}
-    />
+    />,
   );
-
-  it('renders', () => {
-    const wrapper = shallow(basicTextCard);
-    expect(wrapper.exists()).toBe(true);
-  });
-
-  it('renders proper react elements', () => {
-    const wrapper = shallow(basicTextCard);
-    expect(wrapper.find('div').at(0)).toHaveLength(1);
-
-    const cardHeader = wrapper.find('div').at(0).childAt(0);
-    expect(cardHeader.hasClass('aj-text-card-header')).toBe(true);
-    expect(cardHeader.childAt(0).hasClass('aj-text-card-title')).toBe(true);
-    expect(cardHeader.childAt(1).hasClass('aj-text-card-subtitle')).toBe(true);
-
-    const cardBody = wrapper.find('div').at(0).childAt(1);
-    expect(cardBody.hasClass('aj-text-card-body')).toBe(true);
-    expect(cardBody.childAt(0).hasClass('aj-text-card-content')).toBe(true);
-
-    expect(wrapper.find('div').at(0).childAt(2).hasClass('aj-text-card-footer')).toBe(true);
-  });
-
-  it('renders proper content within react elements', () => {
-    const wrapper = shallow(basicTextCard);
-    expect(wrapper.find('.aj-text-card-title').text()).toEqual('Test');
-    expect(wrapper.find('.aj-text-card-subtitle').text()).toEqual('Written: 11/27/2019');
-    expect(wrapper.find('.aj-text-card-content').text()).toEqual('Testing...');
-  });
+  const text = (selector) => container.firstChild.querySelector(selector).textContent;
+  expect(text(':scope > .aj-text-card-header > .aj-text-card-title')).toBe('Test');
+  expect(text(':scope > .aj-text-card-header > .aj-text-card-subtitle')).toBe('Written: 11/27/2019');
+  expect(text(':scope > .aj-text-card-body > .aj-text-card-content')).toBe('Testing...');
+  expect(text(':scope > .aj-text-card-footer')).toBe('Action');
 });
 
-describe('integration tests', () => {
-  const createTextCardWrapper = (disabled = false) => {
-    const Parent = ({ children }) => {
-      const [state, setState] = useState(0);
-      return (
-        <div>
-          <p>Times Clicked: {state}</p>
-          {children(state, setState)}
-        </div>
-      );
-    };
-
-    return mount(
-      <Parent>
-        {(state, setState) => (
-          <AJTextCard
-            title="Test"
-            subtitle={`Times Clicked: ${state}`}
-            content="Testing..."
-            action={() => setState((state += 1))}
-            actionText="Action"
-            actionDisabled={disabled}
-          />
-        )}
-      </Parent>,
+describe('action', () => {
+  const CountingCard = ({ disabled }) => {
+    const [count, setCount] = useState(0);
+    return (
+      <AJTextCard
+        title="Test"
+        subtitle={`Times Clicked: ${count}`}
+        content="Testing..."
+        action={() => setCount(count + 1)}
+        actionText="Action"
+        actionDisabled={disabled}
+      />
     );
   };
 
-  it('action occurs when the footer button is clicked', () => {
-    const wrapper = createTextCardWrapper();
-
-    expect(wrapper.find('.aj-text-card-subtitle').text()).toEqual('Times Clicked: 0');
-
-    // onClick works if you click the button...
-    expect(wrapper.find('button').simulate('click'));
-    expect(wrapper.find('.aj-text-card-subtitle').text()).toEqual('Times Clicked: 1');
-
-    // ... or the div surrounding the button
-    expect(wrapper.find('.aj-text-card-footer').childAt(0).simulate('click'));
-    expect(wrapper.find('.aj-text-card-subtitle').text()).toEqual('Times Clicked: 2');
-  });
-
-  it('action does not occur when the footer button is clicked but actionDisabled is true', () => {
-    const wrapper = createTextCardWrapper(true);
-
-    expect(wrapper.find('.aj-text-card-subtitle').text()).toEqual('Times Clicked: 0');
+  it('occurs when the footer button is clicked', () => {
+    const { container } = render(<CountingCard />);
+    expect(screen.getByRole('button').disabled).toBe(false);
+    expect(screen.getByText('Times Clicked: 0')).toBeTruthy();
 
     // onClick works if you click the button...
-    expect(wrapper.find('button').simulate('click'));
-    expect(wrapper.find('.aj-text-card-subtitle').text()).toEqual('Times Clicked: 0');
+    fireEvent.click(screen.getByRole('button'));
+    expect(screen.getByText('Times Clicked: 1')).toBeTruthy();
 
     // ... or the div surrounding the button
-    expect(wrapper.find('.aj-text-card-footer').childAt(0).simulate('click'));
-    expect(wrapper.find('.aj-text-card-subtitle').text()).toEqual('Times Clicked: 0');
+    fireEvent.click(container.querySelector('.aj-text-card-footer').firstChild);
+    expect(screen.getByText('Times Clicked: 2')).toBeTruthy();
   });
 
-  it('action enabled by default', () => {
-    const noActionDisabledTextCard = (
-      <AJTextCard
-        title="Test"
-        subtitle="Written: 12/11/2019"
-        content="Testing..."
-        action={(f) => f}
-        actionText="Action"
-      />
-    );
-
-    const wrapper = mount(noActionDisabledTextCard);
-    expect(wrapper.props().actionDisabled).toBeUndefined();
-    expect(wrapper.find('button').getDOMNode().attributes.getNamedItem('type').value).toEqual('button');
-
-    expect(wrapper.find('button').prop('disabled')).toEqual(false);
+  it('does not occur when actionDisabled is true', () => {
+    const { container } = render(<CountingCard disabled={true} />);
+    fireEvent.click(screen.getByRole('button'));
+    fireEvent.click(container.querySelector('.aj-text-card-footer').firstChild);
+    expect(screen.getByText('Times Clicked: 0')).toBeTruthy();
   });
 });

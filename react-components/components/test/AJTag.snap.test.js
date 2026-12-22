@@ -6,14 +6,14 @@
 
 import React from 'react';
 import AJTag from '../src/AJTag/AJTag';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 it('renders correctly', () => {
-  const tree = renderer.create(<AJTag content="Snapshot Tag" />).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(<AJTag content="Snapshot Tag" />);
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 it('renders correctly with all props', () => {
-  const tree = renderer.create(<AJTag content={<p>Snapshot Tag</p>} color="#900" />).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(<AJTag content={<p>Snapshot Tag</p>} color="#900" />);
+  expect(container.firstChild).toMatchSnapshot();
 });

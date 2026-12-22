@@ -1,6 +1,6 @@
 import React from 'react';
 import AJNavTextCircle from '../src/AJNavTextCircle/AJNavTextCircle';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 /**
  * Snapshot test for the {@link ../../components/AJNavTextCircle} component.
@@ -9,17 +9,15 @@ import renderer from 'react-test-renderer';
  */
 
 it('renders correctly', () => {
-  const tree = renderer
-    .create(
-      <AJNavTextCircle
-        text="Navigate"
-        textSide="left"
-        height="40px"
-        active={true}
-        direction="right"
-        onClick={(f) => f}
-      />,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJNavTextCircle
+      text="Navigate"
+      textSide="left"
+      height="40px"
+      active={true}
+      direction="right"
+      onClick={(f) => f}
+    />,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });

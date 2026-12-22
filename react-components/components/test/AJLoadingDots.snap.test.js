@@ -6,9 +6,9 @@
 
 import React from 'react';
 import AJLoadingDots from '../src/AJLoadingDots/AJLoadingDots';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 it('renders correctly', () => {
-  const tree = renderer.create(<AJLoadingDots />).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(<AJLoadingDots />);
+  expect(container.firstChild).toMatchSnapshot();
 });
