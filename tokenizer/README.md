@@ -11,21 +11,21 @@ Node.js module that converts HTML to a tokenized JSON representation.  Utilized 
 **Initial Setup**
 
 ```bash
-nvm use 18.16.1
+nvm use 24
 npm install -g
 ```
 
 **Tokenizing Example**
 
 ```bash
-tokenize ../jarombek-com-posts/2020/09-27-jenkins-ec2.html -o parsed.json
+tokenize ../posts/2020/09-27-jenkins-ec2.html -o parsed.json
 ```
 
 ### Files
 
 | Filename                | Description                                                       |
 |-------------------------|-------------------------------------------------------------------|
-| `.eslintrc.js`          | Configuration for ESLint.                                         |
+| `eslint.config.js`      | Configuration for ESLint.                                         |
 | `.prettierignore`       | File patterns for the Prettier code formatter to ignore.          |
 | `.prettierrc`           | Configuration for Prettier.                                       |
 | `package.json`          | Entry point for the npm module.  Contains dependency definitions. |

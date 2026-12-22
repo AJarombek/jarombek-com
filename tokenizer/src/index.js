@@ -6,7 +6,7 @@
  * @since 4/17/2018
  */
 
-const program = require('commander');
+const { program } = require('commander');
 const fs = require('fs');
 const path = require('path');
 
@@ -16,18 +16,18 @@ program
   .version('0.1.0')
   .arguments('<filename>')
   .option('-o, --output <output>', 'Output File')
-  .action((filename) => {
+  .action((filename, { output }) => {
     console.info(`Input File: ${filename}`);
-    console.info(`Ouput File: ${program.output}`);
+    console.info(`Output File: ${output}`);
 
     // Get the data from the input file
-    const data = fs.readFileSync(path.join(__dirname, filename));
+    const data = fs.readFileSync(path.resolve(filename));
 
     const jsonTokens = tokenize(data.toString());
 
     // If we specify an output, write to that file.  Otherwise, print the contents to the console
-    if (program.output) {
-      fs.writeFile(path.join(__dirname, program.output), JSON.stringify(jsonTokens), 'utf-8', (err) => {
+    if (output) {
+      fs.writeFile(path.resolve(output), JSON.stringify(jsonTokens), 'utf-8', (err) => {
         if (err) {
           console.error(err);
         }
