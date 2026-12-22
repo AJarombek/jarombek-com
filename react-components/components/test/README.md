@@ -1,13 +1,12 @@
 ### Overview
 
-Unit tests and integration tests for the reusable React components.  Tests are written with Jest and Enzyme.
+Unit tests and integration tests for the reusable React components.  Tests are written with Jest and Testing Library.
 
 ### Files
 
 | Filename                            | Description                                                                               |
 |-------------------------------------|-------------------------------------------------------------------------------------------|
 | `mocks`                             | Mocks for images used in the components.                                                  |
-| `setupTests.js`                     | Configuration for using Enzyme with React.                                                |
 | `AJBaseButton.test.js`              | Unit tests and integration tests for the `AJCodeSnippet` component.                       |
 | `AJButton.snap.test.js`             | Snapshot tests for the `AJButton` component.                                              |
 | `AJButton.test.js`                  | Unit tests and integration tests for the `AJButton` component.                            |
@@ -30,7 +29,7 @@ Unit tests and integration tests for the reusable React components.  Tests are w
 | `AJNotificationCircle.snap.test.js` | Snapshot tests for the `AJNotificationCircle` component.                                  |
 | `AJOutlinedButton.snap.test.js`     | Snapshot tests for the `AJOutlinedButton` component.                                      |
 | `AJOutlinedButton.test.js`          | Unit tests and integration tests for the `AJOutlinedButton` component.                    |
-| `AJRadioButton.snap.test.js`        | Snapshot tests for the `AJRadioButton` component.                                         |
+| `AJRadioButton.test.js`             | Unit tests for the `AJRadioButton` component.                                             |
 | `AJResponsiveGrid.snap.test.js`     | Snapshot tests for the `AJResponsiveGrid` component.                                      |
 | `AJResponsiveGrid.test.js`          | Unit tests and integration tests for the `AJResponsiveGrid` component.                    |
 | `AJSelect.snap.test.js`             | Snapshot tests for the `AJSelect` component.                                              |

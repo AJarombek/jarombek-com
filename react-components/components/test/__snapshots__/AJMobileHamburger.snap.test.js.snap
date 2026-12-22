@@ -1,15 +1,14 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders correctly 1`] = `
 <div
-  className="aj-mobile-hamburger ajMobileHamburger-0-2-1"
-  onClick={[Function]}
+  class="aj-mobile-hamburger ajMobileHamburger-0-2-1"
 >
   <button
     type="button"
   >
     <span
-      className="aj-mobile-hamburger-inactive ajMobileHamburgerInactive-0-2-3"
+      class="aj-mobile-hamburger-inactive ajMobileHamburgerInactive-0-2-3"
     />
   </button>
 </div>

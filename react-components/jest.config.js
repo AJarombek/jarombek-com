@@ -8,7 +8,7 @@ module.exports = {
   displayName: "components",
   testEnvironment: "jsdom",
   testMatch: ["**/test/**/*.test.js"],
-  setupFilesAfterEnv: ["<rootDir>/components/test/setupTests.js"],
+  restoreMocks: true,
   maxConcurrency: 5,
   moduleNameMapper: {
     "\\.(png)$": "../../test/mocks/fileMock.js"

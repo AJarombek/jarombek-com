@@ -1,26 +1,26 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders correctly 1`] = `
 <div
-  className="ajTextCard-0-2-1 aj-text-card"
+  class="ajTextCard-0-2-1 aj-text-card"
 >
   <div
-    className="aj-text-card-header"
+    class="aj-text-card-header"
   >
     <h2
-      className="aj-text-card-title"
+      class="aj-text-card-title"
     >
       Snapshot Test
     </h2>
     <p
-      className="aj-text-card-subtitle"
+      class="aj-text-card-subtitle"
     />
   </div>
   <div
-    className="aj-text-card-body"
+    class="aj-text-card-body"
   >
     <p
-      className="aj-text-card-content"
+      class="aj-text-card-content"
     >
       <div>
         Hello from snapshot test
@@ -28,14 +28,12 @@ exports[`renders correctly 1`] = `
     </p>
   </div>
   <div
-    className="aj-text-card-footer"
+    class="aj-text-card-footer"
   >
     <div
-      className="ajBaseButton-0-2-5 ajBaseButtonEnabled-0-2-6 aj-text-button ajTextButton-0-2-2 ajTextButtonEnabled-0-2-3"
-      onClick={[Function]}
+      class="ajBaseButton-0-2-5 ajBaseButtonEnabled-0-2-6 aj-text-button ajTextButton-0-2-2 ajTextButtonEnabled-0-2-3"
     >
       <button
-        disabled={false}
         type="button"
       >
         Submit
@@ -47,27 +45,27 @@ exports[`renders correctly 1`] = `
 
 exports[`renders correctly with all props 1`] = `
 <div
-  className="ajTextCard-0-2-1 aj-text-card"
+  class="ajTextCard-0-2-1 aj-text-card"
 >
   <div
-    className="aj-text-card-header"
+    class="aj-text-card-header"
   >
     <h2
-      className="aj-text-card-title"
+      class="aj-text-card-title"
     >
       Snapshot Test 2
     </h2>
     <p
-      className="aj-text-card-subtitle"
+      class="aj-text-card-subtitle"
     >
       Test with all props
     </p>
   </div>
   <div
-    className="aj-text-card-body"
+    class="aj-text-card-body"
   >
     <p
-      className="aj-text-card-content"
+      class="aj-text-card-content"
     >
       <div>
         Hello from the second snapshot test
@@ -75,14 +73,13 @@ exports[`renders correctly with all props 1`] = `
     </p>
   </div>
   <div
-    className="aj-text-card-footer"
+    class="aj-text-card-footer"
   >
     <div
-      className="ajBaseButton-0-2-5 ajBaseButtonDisabled-0-2-7 aj-text-button ajTextButton-0-2-2 ajTextButtonDisabled-0-2-4"
-      onClick={null}
+      class="ajBaseButton-0-2-5 ajBaseButtonDisabled-0-2-7 aj-text-button ajTextButton-0-2-2 ajTextButtonDisabled-0-2-4"
     >
       <button
-        disabled={true}
+        disabled=""
         type="button"
       >
         Submit

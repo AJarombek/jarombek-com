@@ -6,24 +6,20 @@
 
 import React from 'react';
 import AJTagImage from '../src/AJTagImage/AJTagImage';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 it('renders correctly', () => {
-  const tree = renderer
-    .create(<AJTagImage content="Snapshot TagImage" picture="https://asset.jarombek.com" />)
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(<AJTagImage content="Snapshot TagImage" picture="https://asset.jarombek.com" />);
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 it('renders correctly with all props', () => {
-  const tree = renderer
-    .create(
-      <AJTagImage
-        content={<p>Snapshot TagImage</p>}
-        color="rgba(145, 244, 238, 0.4)"
-        picture="https://asset.jarombek.com"
-      />,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJTagImage
+      content={<p>Snapshot TagImage</p>}
+      color="rgba(145, 244, 238, 0.4)"
+      picture="https://asset.jarombek.com"
+    />,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });

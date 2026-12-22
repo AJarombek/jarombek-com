@@ -1,6 +1,6 @@
 import React from 'react';
 import AJTextCard from '../src/AJTextCard/AJTextCard';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 /**
  * Snapshot test for the {@link ../../components/AJTextCard} component.
@@ -9,31 +9,27 @@ import renderer from 'react-test-renderer';
  */
 
 it('renders correctly', () => {
-  const tree = renderer
-    .create(
-      <AJTextCard
-        title="Snapshot Test"
-        content={<div>Hello from snapshot test</div>}
-        actionText="Submit"
-        action={(f) => f}
-      />,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJTextCard
+      title="Snapshot Test"
+      content={<div>Hello from snapshot test</div>}
+      actionText="Submit"
+      action={(f) => f}
+    />,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 it('renders correctly with all props', () => {
-  const tree = renderer
-    .create(
-      <AJTextCard
-        title="Snapshot Test 2"
-        subtitle="Test with all props"
-        content={<div>Hello from the second snapshot test</div>}
-        actionDisabled={true}
-        actionText="Submit"
-        action={(f) => f}
-      />,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJTextCard
+      title="Snapshot Test 2"
+      subtitle="Test with all props"
+      content={<div>Hello from the second snapshot test</div>}
+      actionDisabled={true}
+      actionText="Submit"
+      action={(f) => f}
+    />,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });

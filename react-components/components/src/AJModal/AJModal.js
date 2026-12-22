@@ -25,15 +25,13 @@ const useStyles = createUseStyles(styles);
 const AJModal = ({ children, onClickBackground, backdrop = true, className }) => {
   const classes = useStyles();
 
-  const eventDefault = { stopPropagation: (f) => f };
-
   const backdropClass = backdrop
     ? classnames(classes.ajModalBackdrop, classes.ajModalColorBackdrop, 'aj-modal-backdrop', className)
     : classnames(classes.ajModalBackdrop, 'aj-modal-backdrop', className);
 
   return (
     <div className={backdropClass} onClick={onClickBackground}>
-      <div className={classes.ajModal} onClick={(e = eventDefault) => e.stopPropagation()}>
+      <div className={classes.ajModal} onClick={(e) => e.stopPropagation()}>
         {children}
       </div>
     </div>

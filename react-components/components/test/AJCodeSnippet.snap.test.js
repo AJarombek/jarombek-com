@@ -1,6 +1,6 @@
 import React from 'react';
 import AJCodeSnippet from '../src/AJCodeSnippet/AJCodeSnippet';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 /**
  * Snapshot test for the {@link ../../components/AJCodeSnippet} component.
@@ -9,17 +9,15 @@ import renderer from 'react-test-renderer';
  */
 
 it('renders correctly', () => {
-  const tree = renderer
-    .create(
-      <AJCodeSnippet language="javascript">
-        {`
+  const { container } = render(
+    <AJCodeSnippet language="javascript">
+      {`
       const list = [0, 1, 2, 3];
       for (let item in list) {
         console.info(item);
       }
       `}
-      </AJCodeSnippet>,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+    </AJCodeSnippet>,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });

@@ -1,6 +1,6 @@
 import React from 'react';
 import AJTextButton from '../src/AJTextButton/AJTextButton';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 /**
  * Snapshot test for the {@link ../../components/AJTextButton} component.
@@ -9,23 +9,19 @@ import renderer from 'react-test-renderer';
  */
 
 it('renders correctly', () => {
-  const tree = renderer
-    .create(
-      <AJTextButton>
-        <div>Snapshot Test</div>
-      </AJTextButton>,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJTextButton>
+      <div>Snapshot Test</div>
+    </AJTextButton>,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 it('renders correctly with all props', () => {
-  const tree = renderer
-    .create(
-      <AJTextButton onClick={(f) => f} disabled={true}>
-        <div>Snapshot Test</div>
-      </AJTextButton>,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJTextButton onClick={(f) => f} disabled={true}>
+      <div>Snapshot Test</div>
+    </AJTextButton>,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });

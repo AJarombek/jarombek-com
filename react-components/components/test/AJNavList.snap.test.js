@@ -1,6 +1,6 @@
 import React from 'react';
 import AJNavList from '../src/AJNavList/AJNavList';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
 /**
  * Snapshot test for the {@link ../../components/AJNavList} component.
@@ -9,15 +9,13 @@ import renderer from 'react-test-renderer';
  */
 
 it('renders correctly', () => {
-  const tree = renderer
-    .create(
-      <AJNavList
-        items={[
-          { content: 'Home', onClick: () => {} },
-          { content: 'Profile', onClick: () => {} },
-        ]}
-      />,
-    )
-    .toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(
+    <AJNavList
+      items={[
+        { content: 'Home', onClick: () => {} },
+        { content: 'Profile', onClick: () => {} },
+      ]}
+    />,
+  );
+  expect(container.firstChild).toMatchSnapshot();
 });

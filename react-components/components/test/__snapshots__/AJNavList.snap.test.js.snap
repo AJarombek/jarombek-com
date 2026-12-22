@@ -1,26 +1,22 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders correctly 1`] = `
 <div
-  className="ajNavList-0-2-1 aj-nav-list"
+  class="ajNavList-0-2-1 aj-nav-list"
 >
   <div
-    className="ajNavListItem-0-2-2 aj-nav-list-item"
+    class="ajNavListItem-0-2-2 aj-nav-list-item"
   >
-    <div
-      onClick={[Function]}
-    >
+    <div>
       <div>
         Home
       </div>
     </div>
   </div>
   <div
-    className="ajNavListItem-0-2-2 aj-nav-list-item ajNavListLastItem-0-2-3 aj-nav-list-last-item"
+    class="ajNavListItem-0-2-2 aj-nav-list-item ajNavListLastItem-0-2-3 aj-nav-list-last-item"
   >
-    <div
-      onClick={[Function]}
-    >
+    <div>
       <div>
         Profile
       </div>

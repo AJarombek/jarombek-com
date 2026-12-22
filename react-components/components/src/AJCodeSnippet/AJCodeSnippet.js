@@ -4,7 +4,7 @@
  * @since 12/30/2019
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { createUseStyles } from 'react-jss';
 import hljs from 'highlight.js';
@@ -46,20 +46,15 @@ const AJCodeSnippet = ({ children, language, className }) => {
     lang.title = '';
   }
 
-  let highlightedCode;
+  const codeRef = useRef(null);
 
   useEffect(() => {
-    hljs.initHighlightingOnLoad();
-    hljs.highlightBlock(highlightedCode);
-  });
+    hljs.highlightElement(codeRef.current);
+  }, []);
 
   return (
     <div className={classnames('aj-code-snippet', className)}>
-      <code
-        title={lang.title}
-        className={classnames(lang.className, classes.hljs)}
-        ref={(element) => (highlightedCode = element)}
-      >
+      <code title={lang.title} className={classnames(lang.className, classes.hljs)} ref={codeRef}>
         {children}
       </code>
     </div>

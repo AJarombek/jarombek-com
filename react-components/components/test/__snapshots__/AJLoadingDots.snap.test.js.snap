@@ -1,17 +1,17 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders correctly 1`] = `
 <div
-  className="aj-loading-dots container-0-2-1"
+  class="aj-loading-dots container-0-2-1"
 >
   <div
-    className="aj-loading-circle circle-0-2-2 first-0-2-3"
+    class="aj-loading-circle circle-0-2-2 first-0-2-3"
   />
   <div
-    className="aj-loading-circle circle-0-2-2 second-0-2-4"
+    class="aj-loading-circle circle-0-2-2 second-0-2-4"
   />
   <div
-    className="aj-loading-circle circle-0-2-2 third-0-2-5"
+    class="aj-loading-circle circle-0-2-2 third-0-2-5"
   />
 </div>
 `;

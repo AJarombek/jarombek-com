@@ -1,85 +1,51 @@
 /**
- * Unit tests with Jest and Enzyme for the {@link ../../components/AJSwitch} component.
+ * Unit tests with Jest and Testing Library for the {@link ../../components/AJSwitch} component.
  * @author Andrew Jarombek
  * @since 1/1/2020
  */
 
 import React from 'react';
-import { shallow } from 'enzyme';
+import { fireEvent, render } from '@testing-library/react';
 import AJSwitch from '../src/AJSwitch/AJSwitch';
 
-describe('unit tests', () => {
-  it('renders', () => {
-    const wrapper = shallow(<AJSwitch onChange={(f) => f} />);
-    expect(wrapper.exists()).toBe(true);
+it('has a functional onChange method', () => {
+  const onChange = jest.fn();
+  const { container } = render(<AJSwitch onChange={onChange} />);
+
+  [true, false, true].forEach((state, index) => {
+    fireEvent.click(container.firstChild);
+    expect(onChange).toHaveBeenCalledTimes(index + 1);
+    expect(onChange).toHaveBeenLastCalledWith(state);
   });
+});
 
-  it('has a functional onChange method', () => {
-    const onChange = jest.fn();
-    const wrapper = shallow(<AJSwitch onChange={onChange} />);
+it('has a functional onChange method when initialState is true', () => {
+  const onChange = jest.fn();
+  const { container } = render(<AJSwitch onChange={onChange} initialState={true} />);
 
-    expect(wrapper.find('div').at(0).simulate('click'));
-    expect(onChange).toHaveBeenCalled();
-    expect(onChange).toHaveBeenCalledTimes(1);
-    expect(onChange).toHaveBeenCalledWith(true);
-
-    expect(wrapper.find('div').at(0).simulate('click'));
-    expect(onChange).toHaveBeenCalled();
-    expect(onChange).toHaveBeenCalledTimes(2);
-    expect(onChange).toHaveBeenLastCalledWith(false);
-
-    expect(wrapper.find('div').at(0).simulate('click'));
-    expect(onChange).toHaveBeenCalled();
-    expect(onChange).toHaveBeenCalledTimes(3);
-    expect(onChange).toHaveBeenLastCalledWith(true);
+  [false, true].forEach((state, index) => {
+    fireEvent.click(container.firstChild);
+    expect(onChange).toHaveBeenCalledTimes(index + 1);
+    expect(onChange).toHaveBeenLastCalledWith(state);
   });
+});
 
-  it('has a functional onChange method when initialState is true', () => {
-    const onChange = jest.fn();
-    const wrapper = shallow(<AJSwitch onChange={onChange} initialState={true} />);
+it('onChange is not called when disabled', () => {
+  const onChange = jest.fn();
+  const { container } = render(<AJSwitch onChange={onChange} disabled={true} />);
 
-    expect(wrapper.find('div').at(0).simulate('click'));
-    expect(onChange).toHaveBeenCalled();
-    expect(onChange).toHaveBeenCalledTimes(1);
-    expect(onChange).toHaveBeenCalledWith(false);
+  fireEvent.click(container.firstChild);
+  expect(onChange).not.toHaveBeenCalled();
+});
 
-    expect(wrapper.find('div').at(0).simulate('click'));
-    expect(onChange).toHaveBeenCalled();
-    expect(onChange).toHaveBeenCalledTimes(2);
-    expect(onChange).toHaveBeenLastCalledWith(true);
-  });
+it('still toggles when onChange is not a function', () => {
+  // Mock the console error output (because we expect an error log from this test).
+  const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
-  it('onChange is not called when disabled', () => {
-    const onChange = jest.fn();
-    const wrapper = shallow(<AJSwitch onChange={onChange} disabled={true} />);
+  const { container } = render(<AJSwitch onChange="I should be a function" />);
+  expect(container.firstChild.className).toMatch(/\bajSwitchInactive-\d+/);
 
-    expect(wrapper.find('div').at(0).simulate('click'));
-    expect(onChange).not.toHaveBeenCalled();
-    expect(onChange).toHaveBeenCalledTimes(0);
-  });
-
-  it('still toggles when onChange is not a function', () => {
-    // Mock the console error output (because we expect an error log from this test).
-    const consoleErrorSpy = jest.spyOn(console, 'error');
-    consoleErrorSpy.mockImplementation(() => {});
-
-    const wrapper = shallow(<AJSwitch onChange="I should be a function" />);
-
-    expect(
-      wrapper
-        .find('div')
-        .at(0)
-        .hasClass(/(ajSwitchInactive)(-\d+)/),
-    ).toBe(true);
-    expect(wrapper.find('div').at(0).simulate('click'));
-    expect(
-      wrapper
-        .find('div')
-        .at(0)
-        .hasClass(/(ajSwitchActive)(-\d+)/),
-    ).toBe(true);
-
-    expect(consoleErrorSpy).toHaveBeenCalled();
-    expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
-  });
+  fireEvent.click(container.firstChild);
+  expect(container.firstChild.className).toMatch(/\bajSwitchActive-\d+/);
+  expect(consoleErrorSpy).toHaveBeenCalledTimes(1);
 });

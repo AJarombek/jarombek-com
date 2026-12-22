@@ -5,11 +5,11 @@
  */
 
 import React from 'react';
-import { AJLoadingDots, AJSwitch } from '../src';
+import { AJSwitch } from '../src';
 
 export default {
-  title: 'AJ/LoadingDots',
-  component: AJLoadingDots,
+  title: 'AJ/Switch',
+  component: AJSwitch,
   decorators: [],
   parameters: {},
 };
