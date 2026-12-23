@@ -54,6 +54,15 @@ describe('Blog E2E Tests', () => {
     cy.get('.jarombek-posts-grid').find('.jarombek-blog-preview').its('length').should('be.gte', 1);
   });
 
+  it('shows no posts when a search has no results', () => {
+    cy.get('.jarombek-blog-preview').should('have.length', 12);
+    cy.get('.jarbek-search-bar input').type('zzzznothing');
+    cy.get('.jarbek-search-bar button').contains('GO').click();
+    cy.location('search').should('equal', '?query=zzzznothing&page=1');
+    cy.get('.jarombek-blog-preview').should('not.exist');
+    cy.get('.jarbek-pagination-bar').find('.jarbek-pag-next-item').should('not.exist');
+  });
+
   it('has a functional pagination bar', () => {
     cy.url().should('equal', 'http://localhost:8080/blog');
     cy.get('.jarombek-posts-grid').find('.jarombek-blog-preview').should('have.length', 12);
