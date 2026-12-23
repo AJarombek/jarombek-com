@@ -8,6 +8,7 @@ import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import LineChartLabel from './LineChartLabel';
+import { statisticsYears } from './statisticsYears';
 
 /**
  * @param {{name: string, color: string, rank: number[]}[]} data
@@ -16,11 +17,8 @@ import LineChartLabel from './LineChartLabel';
  */
 const StatisticsRankGraph = ({ data = [] }) => {
   const chartData = useMemo(() => {
-    const arrayLength = new Date().getFullYear() - 2013;
-    return [...Array(arrayLength).keys()].map((value, index) => {
-      const yearData = {
-        year: value + 2014,
-      };
+    return statisticsYears().map((year, index) => {
+      const yearData = { year };
 
       data?.forEach((item) => {
         const rank = item.rank[index];
