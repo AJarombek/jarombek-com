@@ -48,3 +48,22 @@ resource "aws_route53_record" "jarombek_mx" {
     "10 ALT4.ASPMX.L.GOOGLE.COM."
   ]
 }
+
+# Only Google sends email with a return path at jarombek.com.  Amazon SES uses mail.jarombek.com, which has its own SPF
+# record.
+resource "aws_route53_record" "jarombek_spf" {
+  name    = "jarombek.com."
+  type    = "TXT"
+  zone_id = aws_route53_zone.jarombek.zone_id
+  ttl     = 300
+  records = ["v=spf1 include:_spf.google.com ~all"]
+}
+
+# Only Amazon can issue certificates for jarombek.com and its subdomains
+resource "aws_route53_record" "jarombek_caa" {
+  name    = "jarombek.com."
+  type    = "CAA"
+  zone_id = aws_route53_zone.jarombek.zone_id
+  ttl     = 300
+  records = ["0 issue \"amazon.com\""]
+}
