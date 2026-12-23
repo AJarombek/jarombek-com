@@ -1,3 +1,7 @@
+# Deploys the website from GitHub Actions.
+# Author: Andrew Jarombek
+# Date: 12/22/2026
+
 name: Deploy Website
 
 # Builds the website and uploads it to S3, like `make deploy` in website/.  The bucket, CloudFront distribution and
@@ -69,3 +73,6 @@ jobs:
             --query 'Invalidation.Id' --output text)
           aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$invalidation_id"
           echo "Deployed to https://jarombek.com"
+
+      - name: Run Smoke Tests
+        run: yarn test:smoke

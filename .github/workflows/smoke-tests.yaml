@@ -1,0 +1,39 @@
+# Checks that the live website works, every day.  The Deploy Website workflow runs the same checks after each deploy.
+# Author: Andrew Jarombek
+# Date: 12/23/2026
+
+name: Smoke Tests
+
+on:
+  # Pull requests don't change the live website, so only run for changes to the smoke test itself.
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/workflows/smoke-tests.yaml
+      - website/scripts/smokeTest.js
+
+  schedule:
+    - cron: "0 5 * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke_tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    container: node:24.24.0
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The smoke test has no dependencies to install.
+      - name: Run Smoke Tests
+        working-directory: website
+        run: yarn test:smoke
