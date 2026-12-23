@@ -14,7 +14,7 @@ module.exports = {
     "\\.(png)$": "../../test/mocks/fileMock.js"
   },
   transform: {
-    "^.+\\.js$": "babel-jest"
+    "^.+\\.js$": require.resolve("babel-jest")
   },
   collectCoverage: true,
   collectCoverageFrom: ["components/src/**/*.js"],

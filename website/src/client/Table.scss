@@ -4,6 +4,7 @@
  * @since 9/20/2021
  */
 
+@use "sass:color";
 @import "styles/mixins/sylexiads";
 @import "styles/variables";
 
@@ -70,10 +71,10 @@
     tbody {
       tr {
         &:last-child {
-          border-bottom: 2px solid darken($color-secondary, 30%);
+          border-bottom: 2px solid color.adjust($color-secondary, $lightness: -30%);
 
           @media (prefers-color-scheme: dark) {
-            border-bottom: 2px solid darken($color-secondary, 10%);
+            border-bottom: 2px solid color.adjust($color-secondary, $lightness: -10%);
           }
         }
       }
@@ -103,11 +104,11 @@
 
     th {
       @include sylexiad-bold;
-      background-color: darken($color-secondary, 35%);
+      background-color: color.adjust($color-secondary, $lightness: -35%);
       color: white;
 
       @media (prefers-color-scheme: dark) {
-        background-color: darken($color-secondary, 60%);
+        background-color: color.adjust($color-secondary, $lightness: -60%);
       }
 
       &:first-child {

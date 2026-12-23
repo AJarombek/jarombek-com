@@ -4,6 +4,7 @@
  * @since 4/4/2018
  */
 
+@use "sass:color";
 @import "styles/mixins/sylexiads";
 @import "styles/mixins/longway";
 @import "./styles/variables";
@@ -80,7 +81,7 @@
 
 @mixin jarbek-button-styles($color-style, $color) {
   .jarbek-button.#{$color-style} {
-    color: darken($color, 40%);
+    color: color.adjust($color, $lightness: -40%);
     transition: background .4s, box-shadow .4s;
 
     &:hover {
@@ -107,12 +108,12 @@
 }
 
 @include jarbek-button-styles("active-color-default", $color-default);
-@include jarbek-button-styles("active-color-primary", darken($color-primary, 20%));
-@include jarbek-button-styles("active-color-secondary", darken($color-secondary, 20%));
+@include jarbek-button-styles("active-color-primary", color.adjust($color-primary, $lightness: -20%));
+@include jarbek-button-styles("active-color-secondary", color.adjust($color-secondary, $lightness: -20%));
 
 @include jarbek-button-dark-styles("active-dark-color-default", transparent, white, white);
-@include jarbek-button-dark-styles("active-dark-color-primary", darken($color-primary, 20%), white, black);
-@include jarbek-button-dark-styles("active-dark-color-secondary", darken($color-secondary, 20%), white, black);
+@include jarbek-button-dark-styles("active-dark-color-primary", color.adjust($color-primary, $lightness: -20%), white, black);
+@include jarbek-button-dark-styles("active-dark-color-secondary", color.adjust($color-secondary, $lightness: -20%), white, black);
 
 .passive-color-default {
   background: transparent;
@@ -123,7 +124,7 @@
 }
 
 .passive-color-primary {
-  background: darken($color-primary, 20%);
+  background: color.adjust($color-primary, $lightness: -20%);
 }
 
 .passive-dark-color-default {
@@ -137,11 +138,11 @@
 }
 
 .border-color-primary {
-  border-color: darken($color-primary, 20%);
+  border-color: color.adjust($color-primary, $lightness: -20%);
 }
 
 .border-color-secondary {
-  border-color: darken($color-secondary, 20%);
+  border-color: color.adjust($color-secondary, $lightness: -20%);
 }
 
 .border-color-none {

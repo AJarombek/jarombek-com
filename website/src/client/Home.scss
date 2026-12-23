@@ -4,6 +4,7 @@
  * @since 3/22/2018
  */
 
+@use "sass:color";
 @import "./styles/variables";
 @import "styles/mixins/sylexiads";
 @import "./styles/mixins/transition";
@@ -161,11 +162,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: lighten($color-primary, 10%);
+  background-color: color.adjust($color-primary, $lightness: 10%);
   height: 180px;
 
   @media (prefers-color-scheme: dark) {
-    background-color: darken($color-primary, 60%);
+    background-color: color.adjust($color-primary, $lightness: -60%);
   }
 
   & > .jarbek-home-occupation-text {

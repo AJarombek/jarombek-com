@@ -4,6 +4,7 @@
  * @since 4/8/2018
  */
 
+@use "sass:color";
 @import "./styles/variables";
 @import "styles/mixins/sylexiads";
 
@@ -120,55 +121,55 @@ $default: rgba(204, 204, 204, 0.6);
 }
 
 .jarombek-tag-color-mongodb {
-  background-color: lighten($mongodb-green, 10%);
+  background-color: color.adjust($mongodb-green, $lightness: 10%);
 }
 
 .jarombek-tag-color-vim {
-  background-color: lighten($vim-green, 10%);
+  background-color: color.adjust($vim-green, $lightness: 10%);
 }
 
 .jarombek-tag-color-bash {
-  background-color: lighten($bash-green, 10%);
+  background-color: color.adjust($bash-green, $lightness: 10%);
 }
 
 .jarombek-tag-color-cloudformation {
-  background-color: lighten($cloudformation-green, 10%);
+  background-color: color.adjust($cloudformation-green, $lightness: 10%);
 }
 
 .jarombek-tag-color-cloudwatch {
-  background-color: lighten($cloudwatch-green, 10%);
+  background-color: color.adjust($cloudwatch-green, $lightness: 10%);
 }
 
 .jarombek-tag-color-awsiam {
-  background-color: lighten($aws-iam-green, 10%);
+  background-color: color.adjust($aws-iam-green, $lightness: 10%);
 }
 
 .jarombek-tag-color-android {
-  background-color: lighten($android-green, 10%);
+  background-color: color.adjust($android-green, $lightness: 10%);
 }
 
 .jarombek-tag-color-selenium {
-  background-color: lighten($selenium-green, 10%);
+  background-color: color.adjust($selenium-green, $lightness: 10%);
 }
 
 .jarombek-tag-color-nginx {
-  background-color: lighten($nginx-green, 10%);
+  background-color: color.adjust($nginx-green, $lightness: 10%);
 }
 
 .jarombek-tag-color-uwsgi {
-  background-color: lighten($uwsgi-green, 10%);
+  background-color: color.adjust($uwsgi-green, $lightness: 10%);
 }
 
 .jarombek-tag-color-flux {
-  background-color: lighten($flux-green, 10%);
+  background-color: color.adjust($flux-green, $lightness: 10%);
 }
 
 .jarombek-tag-color-splunk {
-  background-color: lighten($splunk-green, 10%);
+  background-color: color.adjust($splunk-green, $lightness: 10%);
 }
 
 .jarombek-tag-color-bazel {
-  background-color: lighten($bazel-green, 10%);
+  background-color: color.adjust($bazel-green, $lightness: 10%);
 }
 
 .jarombek-tag-color-javascript {
@@ -184,7 +185,7 @@ $default: rgba(204, 204, 204, 0.6);
 }
 
 .jarombek-tag-color-babel {
-  background-color: lighten($babel-yellow, 10%);
+  background-color: color.adjust($babel-yellow, $lightness: 10%);
 }
 
 .jarombek-tag-color-python {
@@ -196,7 +197,7 @@ $default: rgba(204, 204, 204, 0.6);
 }
 
 .jarombek-tag-color-apigateway {
-  background-color: lighten($apigateway-yellow, 10%);
+  background-color: color.adjust($apigateway-yellow, $lightness: 10%);
 }
 
 .jarombek-tag-color-sql {
@@ -216,19 +217,19 @@ $default: rgba(204, 204, 204, 0.6);
 }
 
 .jarombek-tag-color-c {
-  background-color: lighten($c-blue, 10%);
+  background-color: color.adjust($c-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-typescript {
-  background-color: lighten($typescript-blue, 10%);
+  background-color: color.adjust($typescript-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-css {
-  background-color: lighten($css-blue, 10%);
+  background-color: color.adjust($css-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-assembly {
-  background-color: lighten($assembly-blue, 10%);
+  background-color: color.adjust($assembly-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-react {
@@ -236,35 +237,35 @@ $default: rgba(204, 204, 204, 0.6);
 }
 
 .jarombek-tag-color-groovy {
-  background-color: lighten($groovy-blue, 10%);
+  background-color: color.adjust($groovy-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-cpp {
-  background-color: lighten($cpp-blue, 10%);
+  background-color: color.adjust($cpp-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-powershell {
-  background-color: lighten($powershell-blue, 10%);
+  background-color: color.adjust($powershell-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-docker {
-  background-color: lighten($docker-blue, 10%);
+  background-color: color.adjust($docker-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-k8s {
-  background-color: lighten($k8s-blue, 10%);
+  background-color: color.adjust($k8s-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-eks {
-  background-color: lighten($eks-blue, 10%);
+  background-color: color.adjust($eks-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-awsrds {
-  background-color: lighten($aws-rds-blue, 10%);
+  background-color: color.adjust($aws-rds-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-elasticsearch {
-  background-color: lighten($elasticsearch-blue, 10%);
+  background-color: color.adjust($elasticsearch-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-numpy {
@@ -272,71 +273,71 @@ $default: rgba(204, 204, 204, 0.6);
 }
 
 .jarombek-tag-color-pandas {
-  background-color: lighten($pandas-blue, 10%);
+  background-color: color.adjust($pandas-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-r {
-  background-color: lighten($r-blue, 10%);
+  background-color: color.adjust($r-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-packer {
-  background-color: lighten($packer-blue, 10%);
+  background-color: color.adjust($packer-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-jquery {
-  background-color: lighten($jquery-blue, 10%);
+  background-color: color.adjust($jquery-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-go {
-  background-color: lighten($go-blue, 10%);
+  background-color: color.adjust($go-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-dynamodb {
-  background-color: lighten($dynamodb-blue, 10%);
+  background-color: color.adjust($dynamodb-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-less {
-  background-color: lighten($less-blue, 10%);
+  background-color: color.adjust($less-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-airflow {
-  background-color: lighten($airflow-blue, 10%);
+  background-color: color.adjust($airflow-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-swiftui {
-  background-color: lighten($swiftui-blue, 10%);
+  background-color: color.adjust($swiftui-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-github-actions {
-  background-color: lighten($github-actions-blue, 10%);
+  background-color: color.adjust($github-actions-blue, $lightness: 10%);
 }
 
 .jarombek-tag-color-elk {
-  background-color: lighten($elk-aqua, 10%);
+  background-color: color.adjust($elk-aqua, $lightness: 10%);
 }
 
 .jarombek-tag-color-puppeteer {
-  background-color: lighten($puppeteer-aqua, 10%);
+  background-color: color.adjust($puppeteer-aqua, $lightness: 10%);
 }
 
 .jarombek-tag-color-swift {
-  background-color: lighten($swift-red, 10%);
+  background-color: color.adjust($swift-red, $lightness: 10%);
 }
 
 .jarombek-tag-color-mongoose {
-  background-color: lighten($mongoose-red, 10%);
+  background-color: color.adjust($mongoose-red, $lightness: 10%);
 }
 
 .jarombek-tag-color-gulp {
-  background-color: lighten($gulp-red, 10%);
+  background-color: color.adjust($gulp-red, $lightness: 10%);
 }
 
 .jarombek-tag-color-angular {
-  background-color: lighten($angular-red, 10%);
+  background-color: color.adjust($angular-red, $lightness: 10%);
 }
 
 .jarombek-tag-color-oracle {
-  background-color: lighten($oracle-red, 10%);
+  background-color: color.adjust($oracle-red, $lightness: 10%);
 }
 
 .jarombek-tag-color-unicode {
@@ -360,7 +361,7 @@ $default: rgba(204, 204, 204, 0.6);
 }
 
 .jarombek-tag-color-sqlserver {
-  background-color: lighten($sql-server-red, 10%);
+  background-color: color.adjust($sql-server-red, $lightness: 10%);
 }
 
 .jarombek-tag-color-jest {
@@ -368,59 +369,59 @@ $default: rgba(204, 204, 204, 0.6);
 }
 
 .jarombek-tag-color-enzyme {
-  background-color: lighten($enzyme-red, 10%);
+  background-color: color.adjust($enzyme-red, $lightness: 10%);
 }
 
 .jarombek-tag-color-npm {
-  background-color: lighten($npm-red, 10%);
+  background-color: color.adjust($npm-red, $lightness: 10%);
 }
 
 .jarombek-tag-color-databricks {
-  background-color: lighten($databricks-red, 10%);
+  background-color: color.adjust($databricks-red, $lightness: 10%);
 }
 
 .jarombek-tag-color-html {
-  background-color: lighten($html-orange, 10%);
+  background-color: color.adjust($html-orange, $lightness: 10%);
 }
 
 .jarombek-tag-color-rabbitmq {
-  background-color: lighten($rabbitmq-orange, 10%);
+  background-color: color.adjust($rabbitmq-orange, $lightness: 10%);
 }
 
 .jarombek-tag-color-yaml {
-  background-color: lighten($yaml-orange, 10%);
+  background-color: color.adjust($yaml-orange, $lightness: 10%);
 }
 
 .jarombek-tag-color-aws {
-  background-color: lighten($aws-orange, 10%);
+  background-color: color.adjust($aws-orange, $lightness: 10%);
 }
 
 .jarombek-tag-color-ec2 {
-  background-color: lighten($ec2-orange, 10%);
+  background-color: color.adjust($ec2-orange, $lightness: 10%);
 }
 
 .jarombek-tag-color-awslambda {
-  background-color: lighten($awslambda-orange, 10%);
+  background-color: color.adjust($awslambda-orange, $lightness: 10%);
 }
 
 .jarombek-tag-color-awsvpcendpoint {
-  background-color: lighten($aws-vpc-endpoint-orange, 10%);
+  background-color: color.adjust($aws-vpc-endpoint-orange, $lightness: 10%);
 }
 
 .jarombek-tag-color-d3 {
-  background-color: lighten($d3-orange, 10%);
+  background-color: color.adjust($d3-orange, $lightness: 10%);
 }
 
 .jarombek-tag-color-svg {
-  background-color: lighten($svg-orange, 10%);
+  background-color: color.adjust($svg-orange, $lightness: 10%);
 }
 
 .jarombek-tag-color-mysql {
-  background-color: lighten($mysql-orange, 10%);
+  background-color: color.adjust($mysql-orange, $lightness: 10%);
 }
 
 .jarombek-tag-color-apache-spark {
-  background-color: lighten($apache-spark-orange, 10%);
+  background-color: color.adjust($apache-spark-orange, $lightness: 10%);
 }
 
 .jarombek-tag-color-jenkins {
@@ -428,63 +429,63 @@ $default: rgba(204, 204, 204, 0.6);
 }
 
 .jarombek-tag-color-php {
-  background-color: lighten($php-purple, 10%);
+  background-color: color.adjust($php-purple, $lightness: 10%);
 }
 
 .jarombek-tag-color-jwt {
-  background-color: lighten($jwt-purple, 10%);
+  background-color: color.adjust($jwt-purple, $lightness: 10%);
 }
 
 .jarombek-tag-color-bootstrap {
-  background-color: lighten($bootstrap-purple, 10%);
+  background-color: color.adjust($bootstrap-purple, $lightness: 10%);
 }
 
 .jarombek-tag-color-terraform {
-  background-color: lighten($terraform-purple, 10%);
+  background-color: color.adjust($terraform-purple, $lightness: 10%);
 }
 
 .jarombek-tag-color-csharp {
-  background-color: lighten($csharp-purple, 10%);
+  background-color: color.adjust($csharp-purple, $lightness: 10%);
 }
 
 .jarombek-tag-color-webassembly {
-  background-color: lighten($webassembly-purple, 10%);
+  background-color: color.adjust($webassembly-purple, $lightness: 10%);
 }
 
 .jarombek-tag-color-dotnetcore {
-  background-color: lighten($dotnetcore-purple, 10%);
+  background-color: color.adjust($dotnetcore-purple, $lightness: 10%);
 }
 
 .jarombek-tag-color-redux {
-  background-color: lighten($redux-purple, 10%);
+  background-color: color.adjust($redux-purple, $lightness: 10%);
 }
 
 .jarombek-tag-color-eslint {
-  background-color: lighten($eslint-purple, 10%);
+  background-color: color.adjust($eslint-purple, $lightness: 10%);
 }
 
 .jarombek-tag-color-please-build {
-  background-color: lighten($please-build-purple, 10%);
+  background-color: color.adjust($please-build-purple, $lightness: 10%);
 }
 
 .jarombek-tag-color-goland {
-  background-color: lighten($goland-purple, 10%);
+  background-color: color.adjust($goland-purple, $lightness: 10%);
 }
 
 .jarombek-tag-color-sass {
-  background-color: lighten($sass-pink, 10%);
+  background-color: color.adjust($sass-pink, $lightness: 10%);
 }
 
 .jarombek-tag-color-graphql {
-  background-color: lighten($graphql-pink, 10%);
+  background-color: color.adjust($graphql-pink, $lightness: 10%);
 }
 
 .jarombek-tag-color-kibana {
-  background-color: lighten($kibana-pink, 10%);
+  background-color: color.adjust($kibana-pink, $lightness: 10%);
 }
 
 .jarombek-tag-color-prettier {
-  background-color: lighten($prettier-pink, 10%);
+  background-color: color.adjust($prettier-pink, $lightness: 10%);
 }
 
 .jarombek-tag-color-express {
@@ -492,11 +493,11 @@ $default: rgba(204, 204, 204, 0.6);
 }
 
 .jarombek-tag-color-json {
-  background-color: lighten($json-gray, 10%);
+  background-color: color.adjust($json-gray, $lightness: 10%);
 }
 
 .jarombek-tag-color-batch {
-  background-color: lighten($batch-gray, 10%);
+  background-color: color.adjust($batch-gray, $lightness: 10%);
 }
 
 .jarombek-tag-color-haskell {
@@ -504,19 +505,19 @@ $default: rgba(204, 204, 204, 0.6);
 }
 
 .jarombek-tag-color-ios {
-  background-color: lighten($ios-gray, 10%);
+  background-color: color.adjust($ios-gray, $lightness: 10%);
 }
 
 .jarombek-tag-color-cypress {
-  background-color: lighten($cypress-gray, 10%);
+  background-color: color.adjust($cypress-gray, $lightness: 10%);
 }
 
 .jarombek-tag-color-ansible {
-  background-color: lighten($ansible-black, 10%);
+  background-color: color.adjust($ansible-black, $lightness: 10%);
 }
 
 .jarombek-tag-color-flask {
-  background-color: lighten($flask-black, 10%);
+  background-color: color.adjust($flask-black, $lightness: 10%);
 }
 
 .jarombek-tag-color-default {
@@ -666,7 +667,7 @@ $default: rgba(204, 204, 204, 0.6);
   padding-right: 20px;
 
   @media (prefers-color-scheme: dark) {
-    color: darken(white, 5%);
+    color: color.adjust(white, $lightness: -5%);
   }
 }
 
