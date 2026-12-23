@@ -67,3 +67,13 @@ resource "aws_route53_record" "jarombek_caa" {
   ttl     = 300
   records = ["0 issue \"amazon.com\""]
 }
+
+# Public key that verifies the DKIM signature of email sent by Google.  A string in a TXT record can't be longer than 255
+# characters, so the key is split in two.
+resource "aws_route53_record" "jarombek_google_dkim" {
+  name    = "google._domainkey.jarombek.com."
+  type    = "TXT"
+  zone_id = aws_route53_zone.jarombek.zone_id
+  ttl     = 300
+  records = ["v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3ALdvMSTYa9GjHcXCCPD5l/6djnYk/kq3e5Nf1CsGYYzazaZ3Gtsrbfy8FEvSYU86ott57FYkGrk0qFB9uZFXoRpd0+7qUkLHrUXfTiG+Vh9ZUby8zKF4/eJUsP6VFHE1NmhkugjVMMA0RlvSTepDe/lCKRiJaXvedPjJ7H/R3E/rsiVmhzG6JZlNHCrVqR26\"\"llv4PM7ud6dZovOT78AjW5Znl+h/PnYINrd///6gc2s5kpYajGaTG2rIsy8BxT/hdoTiULapJfU5cvgbVJTsSyMrNsuH/dRPfQ6hKXYnqWPpkx+jsIeaHk9GsxFTThE+XCCzyO53rUNHvKkbL18gQIDAQAB"]
+}
