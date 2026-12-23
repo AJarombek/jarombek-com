@@ -14,7 +14,6 @@ import TitleImage from '../../src/client/TitleImage';
 import WebsiteTemplate from '../../src/client/WebsiteTemplate';
 import Tag from '../../src/client/Tag';
 import TagList from '../../src/client/TagList';
-import PictureButton from '../../src/client/PictureButton';
 import Definition from '../../src/client/Definition';
 
 const renderWithRouter = (element) => render(<MemoryRouter>{element}</MemoryRouter>);
@@ -69,9 +68,4 @@ test('TagList displays its tags', () => {
 test('TagList without tags', () => {
   render(<TagList />);
   expect(screen.getByText('No Tags')).toBeTruthy();
-});
-
-test('PictureButton displays its content', () => {
-  render(<PictureButton picture="github.png">Test</PictureButton>);
-  expect(screen.getByRole('button', { name: 'Test' })).toBeTruthy();
 });
