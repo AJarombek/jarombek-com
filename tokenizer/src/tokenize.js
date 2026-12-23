@@ -14,7 +14,8 @@ const parse5 = require('parse5');
 function tokenize(data) {
   // Dive into the html down to the container div
   const document = parse5.parse(data);
-  const html = document.childNodes[0];
+  // A comment at the top of the file comes before the html element
+  const html = document.childNodes.find(({ nodeName }) => nodeName === 'html');
   const body = html.childNodes[1];
   const div = body.childNodes[0];
 
@@ -49,12 +50,11 @@ function tokenizeChild(child, tokens) {
   }
 
   if (
-    child.nodeName === 'sup' ||
-    child.nodeName === 'code' ||
-    child.nodeName === 'codesnippet' ||
-    child.nodeName === 'span'
+    ['sup', 'code', 'codesnippet', 'span'].includes(child.nodeName) &&
+    // Elements nested in these need their own tokens, otherwise their text is lost
+    child.childNodes.every(({ nodeName }) => nodeName === '#text')
   ) {
-    const value = child.childNodes[0].value;
+    const value = child.childNodes[0]?.value ?? '';
 
     return [
       ...tokens,
