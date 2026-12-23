@@ -4,6 +4,7 @@
  * @since 8/22/2018
  */
 
+@use "sass:color";
 @import "./styles/mixins/dyslexie";
 @import "./styles/variables";
 
@@ -172,7 +173,7 @@ $search-bar-input-border-color: #ccc;
 
 .jarbek-search-bar input:focus {
   outline: none;
-  border: 1px solid darken($color-secondary, 40%);
+  border: 1px solid color.adjust($color-secondary, $lightness: -40%);
 }
 
 .jarbek-search-bar input:hover {

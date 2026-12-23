@@ -4,6 +4,7 @@
  * @since 6/24/2021
  */
 
+@use "sass:color";
 @import "./styles/mixins/elegantIcons";
 @import "./styles/mixins/sylexiads";
 @import "./styles/variables";
@@ -12,7 +13,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: lighten($color-warning, 10%);
+  background-color: color.adjust($color-warning, $lightness: 10%);
   border-radius: 2px;
   padding: 20px 25px;
   margin: 20px 0;

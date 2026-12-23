@@ -4,6 +4,7 @@
  * @since 8/4/2018
  */
 
+@use "sass:color";
 @import "styles/mixins/sylexiads";
 @import "./styles/mixins/transition";
 @import "./styles/variables";
@@ -34,7 +35,7 @@
 
   .jarbek-pag-current {
     font-size: 42px;
-    color: darken($color-secondary, 40%);
+    color: color.adjust($color-secondary, $lightness: -40%);
   }
 
   @each $page in 'first', 'first-spread', 'previous-item', 'current',
@@ -68,11 +69,11 @@
       @include transition(text-decoration-color, #ccc);
       cursor: pointer;
       text-decoration: none;
-      color: darken($color-primary, 40%);
+      color: color.adjust($color-primary, $lightness: -40%);
 
       p {
         color: #aaa;
-        @include transition(color, darken($color-primary, 40%));
+        @include transition(color, color.adjust($color-primary, $lightness: -40%));
       }
     }
   }

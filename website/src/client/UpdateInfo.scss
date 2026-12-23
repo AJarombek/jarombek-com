@@ -4,6 +4,7 @@
  * @since 10/15/2018
  */
 
+@use "sass:color";
 @import "./styles/variables";
 
 /* Variables for magic numbers */
@@ -11,7 +12,7 @@ $jarbek-update-pic-height: 100px, 80px, 60px;
 $jarbek-update-date-color: #999;
 
 .jarbek-update-info {
-  background-color: lighten($color-invalid, 15%);
+  background-color: color.adjust($color-invalid, $lightness: 15%);
   border-radius: 2px;
 
   padding: 25px;

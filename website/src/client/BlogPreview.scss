@@ -4,6 +4,7 @@
  * @since 8/2/2018
  */
 
+@use "sass:color";
 @import "./styles/variables";
 @import "styles/mixins/sylexiads";
 @import "./styles/mixins/transition";
@@ -18,8 +19,8 @@ $blog-preview-grid-mobile-small: 1fr 28fr 1fr;
   background-color: white;
   box-shadow: $box-shadow;
   border: 1px solid transparent;
-  @include transition(box-shadow, 0 1px 4px darken(rgba(48, 227, 225, 0.8), 10%));
-  @include transition(border, 1px solid darken(rgba(48, 227, 225, 0.8), 10%));
+  @include transition(box-shadow, 0 1px 4px color.adjust(rgba(48, 227, 225, 0.8), $lightness: -10%));
+  @include transition(border, 1px solid color.adjust(rgba(48, 227, 225, 0.8), $lightness: -10%));
   border-radius: 2px;
 
   @media (prefers-color-scheme: dark) {

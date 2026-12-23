@@ -348,13 +348,13 @@ var prop_types_default = /*#__PURE__*/__webpack_require__.n(prop_types);
  * @return {*} React elements representing a contained, outlined, or text button.
  */
 // eslint-disable-next-line react/display-name
-var AJButton = /*#__PURE__*/(0,external_react_.forwardRef)(function (_ref, ref) {
-  var type = _ref.type,
-    children = _ref.children,
-    onClick = _ref.onClick,
-    _ref$disabled = _ref.disabled,
-    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
-    className = _ref.className;
+const AJButton = /*#__PURE__*/(0,external_react_.forwardRef)(({
+  type,
+  children,
+  onClick,
+  disabled = false,
+  className
+}, ref) => {
   switch (type) {
     case 'contained':
       return /*#__PURE__*/external_react_default().createElement(src_AJContainedButton, {
@@ -432,11 +432,12 @@ var classnames_default = /*#__PURE__*/__webpack_require__.n(classnames);
 
 
 
-var useStyles = (0,external_react_jss_.createUseStyles)(styles);
-var AJButtonGroup = function AJButtonGroup(_ref) {
-  var children = _ref.children,
-    className = _ref.className;
-  var classes = useStyles();
+const useStyles = (0,external_react_jss_.createUseStyles)(styles);
+const AJButtonGroup = ({
+  children,
+  className
+}) => {
+  const classes = useStyles();
   return /*#__PURE__*/external_react_default().createElement("div", {
     className: classnames_default()(classes.buttonGroup, className)
   }, children);
@@ -451,46 +452,7 @@ AJButtonGroup.propTypes = {
 // EXTERNAL MODULE: external "highlight.js"
 var external_highlight_js_ = __webpack_require__(257);
 var external_highlight_js_default = /*#__PURE__*/__webpack_require__.n(external_highlight_js_);
-;// ./node_modules/@babel/runtime/helpers/esm/typeof.js
-function _typeof(o) {
-  "@babel/helpers - typeof";
-
-  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
-    return typeof o;
-  } : function (o) {
-    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
-  }, _typeof(o);
-}
-
-;// ./node_modules/@babel/runtime/helpers/esm/toPrimitive.js
-
-function toPrimitive(t, e) {
-  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
-  for (var i, o, r = toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
-  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
-}
-
-;// ./node_modules/@babel/runtime/helpers/esm/toPropertyKey.js
-
-
-function toPropertyKey(t) {
-  var i = toPrimitive(t, "string");
-  return "symbol" == _typeof(i) ? i : i + "";
-}
-
-;// ./node_modules/@babel/runtime/helpers/esm/defineProperty.js
-
-function _defineProperty(e, r, t) {
-  return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
-    value: t,
-    enumerable: !0,
-    configurable: !0,
-    writable: !0
-  }) : e[r] = t, e;
-}
-
 ;// ./components/src/AJCodeSnippet/styles.js
-
 /**
  * Stylesheet for the AJCodeSnippet component using JSS.
  * Author: Andrew Jarombek
@@ -515,21 +477,23 @@ function _defineProperty(e, r, t) {
     '&:hover': {
       boxShadow: '0 1px 3px rgba(170, 170, 170, 0.8)'
     },
-    '&:before': _defineProperty(_defineProperty({
+    '&:before': {
       content: 'attr(title)',
       display: 'block',
       fontSize: '14px',
       color: '#aaa',
       position: 'sticky',
       left: '90%',
-      "float": 'right'
-    }, '@media screen and (max-width: 700px)', {
-      marginRight: '5px',
-      left: '88%'
-    }), '@media screen and (max-width: 480px)', {
-      marginRight: '10px',
-      left: '85%'
-    }),
+      float: 'right',
+      ['@media screen and (max-width: 700px)']: {
+        marginRight: '5px',
+        left: '88%'
+      },
+      ['@media screen and (max-width: 480px)']: {
+        marginRight: '10px',
+        left: '85%'
+      }
+    },
     '& .hljs-comment, & .hljs-quote': {
       color: '#5c6370',
       fontStyle: 'italic'
@@ -585,7 +549,7 @@ function _defineProperty(e, r, t) {
 
 
 
-var AJCodeSnippet_useStyles = (0,external_react_jss_.createUseStyles)(AJCodeSnippet_styles);
+const AJCodeSnippet_useStyles = (0,external_react_jss_.createUseStyles)(AJCodeSnippet_styles);
 
 /**
  * Component representing a snippet of code from one of multiple different languages.  The code is
@@ -597,12 +561,13 @@ var AJCodeSnippet_useStyles = (0,external_react_jss_.createUseStyles)(AJCodeSnip
  * @return {*} React elements that represent a snippet of code.
  * @constructor
  */
-var AJCodeSnippet = function AJCodeSnippet(_ref) {
-  var children = _ref.children,
-    language = _ref.language,
-    className = _ref.className;
-  var classes = AJCodeSnippet_useStyles();
-  var languages = {
+const AJCodeSnippet = ({
+  children,
+  language,
+  className
+}) => {
+  const classes = AJCodeSnippet_useStyles();
+  const languages = {
     javascript: {
       title: 'JavaScript',
       name: 'javascript',
@@ -614,12 +579,12 @@ var AJCodeSnippet = function AJCodeSnippet(_ref) {
       className: 'java'
     }
   };
-  var lang = languages[language] || languages.javascript;
+  const lang = languages[language] || languages.javascript;
   if (!language) {
     lang.title = '';
   }
-  var codeRef = (0,external_react_.useRef)(null);
-  (0,external_react_.useEffect)(function () {
+  const codeRef = (0,external_react_.useRef)(null);
+  (0,external_react_.useEffect)(() => {
     external_highlight_js_default().highlightElement(codeRef.current);
   }, []);
   return /*#__PURE__*/external_react_default().createElement("div", {
@@ -718,7 +683,7 @@ AJCodeSnippet.propTypes = {
 
 
 
-var AJBaseButton_useStyles = (0,external_react_jss_.createUseStyles)(AJBaseButton_styles);
+const AJBaseButton_useStyles = (0,external_react_jss_.createUseStyles)(AJBaseButton_styles);
 
 /**
  * Component for a generic button.
@@ -732,17 +697,17 @@ var AJBaseButton_useStyles = (0,external_react_jss_.createUseStyles)(AJBaseButto
  * @return {*} React elements representing a text button.
  */
 // eslint-disable-next-line react/display-name
-var AJBaseButton = /*#__PURE__*/(0,external_react_.forwardRef)(function (_ref, ref) {
-  var children = _ref.children,
-    onClick = _ref.onClick,
-    disabledClasses = _ref.disabledClasses,
-    enabledClasses = _ref.enabledClasses,
-    _ref$disabled = _ref.disabled,
-    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
-    className = _ref.className;
-  var classes = AJBaseButton_useStyles();
-  var finalClassNames = disabled ? classnames_default()(classes.ajBaseButton, classes.ajBaseButtonDisabled, disabledClasses, className) : classnames_default()(classes.ajBaseButton, classes.ajBaseButtonEnabled, enabledClasses, className);
-  var onClickAction = disabled ? null : onClick;
+const AJBaseButton = /*#__PURE__*/(0,external_react_.forwardRef)(({
+  children,
+  onClick,
+  disabledClasses,
+  enabledClasses,
+  disabled = false,
+  className
+}, ref) => {
+  const classes = AJBaseButton_useStyles();
+  const finalClassNames = disabled ? classnames_default()(classes.ajBaseButton, classes.ajBaseButtonDisabled, disabledClasses, className) : classnames_default()(classes.ajBaseButton, classes.ajBaseButtonEnabled, enabledClasses, className);
+  const onClickAction = disabled ? null : onClick;
   return /*#__PURE__*/external_react_default().createElement("div", {
     className: finalClassNames,
     onClick: onClickAction,
@@ -773,7 +738,7 @@ AJBaseButton.propTypes = {
 
 
 
-var AJContainedButton_useStyles = (0,external_react_jss_.createUseStyles)(AJContainedButton_styles);
+const AJContainedButton_useStyles = (0,external_react_jss_.createUseStyles)(AJContainedButton_styles);
 
 /**
  * Component for a button that displays text and is contained within a solid color.
@@ -785,15 +750,15 @@ var AJContainedButton_useStyles = (0,external_react_jss_.createUseStyles)(AJCont
  * @return {*} React elements representing a contained button.
  */
 // eslint-disable-next-line react/display-name
-var AJContainedButton = /*#__PURE__*/(0,external_react_.forwardRef)(function (_ref, ref) {
-  var children = _ref.children,
-    onClick = _ref.onClick,
-    _ref$disabled = _ref.disabled,
-    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
-    className = _ref.className;
-  var classes = AJContainedButton_useStyles();
-  var enabledClasses = ['aj-contained-button', classes.ajContainedButton, classes.ajContainedButtonEnabled];
-  var disabledClasses = ['aj-contained-button', classes.ajContainedButton, classes.ajContainedButtonDisabled];
+const AJContainedButton = /*#__PURE__*/(0,external_react_.forwardRef)(({
+  children,
+  onClick,
+  disabled = false,
+  className
+}, ref) => {
+  const classes = AJContainedButton_useStyles();
+  const enabledClasses = ['aj-contained-button', classes.ajContainedButton, classes.ajContainedButtonEnabled];
+  const disabledClasses = ['aj-contained-button', classes.ajContainedButton, classes.ajContainedButtonDisabled];
   return /*#__PURE__*/external_react_default().createElement(AJBaseButton_AJBaseButton, {
     onClick: onClick,
     disabled: disabled,
@@ -862,10 +827,11 @@ AJContainedButton.propTypes = {
 
 
 
-var AJLoadingDots_useStyles = (0,external_react_jss_.createUseStyles)(AJLoadingDots_styles);
-var AJLoadingDots = function AJLoadingDots(_ref) {
-  var className = _ref.className;
-  var classes = AJLoadingDots_useStyles();
+const AJLoadingDots_useStyles = (0,external_react_jss_.createUseStyles)(AJLoadingDots_styles);
+const AJLoadingDots = ({
+  className
+}) => {
+  const classes = AJLoadingDots_useStyles();
   return /*#__PURE__*/external_react_default().createElement("div", {
     className: classnames_default()('aj-loading-dots', classes.container, className)
   }, /*#__PURE__*/external_react_default().createElement("div", {
@@ -883,66 +849,6 @@ AJLoadingDots.propTypes = {
 ;// ./components/src/AJLoadingDots/index.js
 
 /* harmony default export */ const src_AJLoadingDots = (AJLoadingDots_AJLoadingDots);
-;// ./node_modules/@babel/runtime/helpers/esm/iterableToArrayLimit.js
-function _iterableToArrayLimit(r, l) {
-  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
-  if (null != t) {
-    var e,
-      n,
-      i,
-      a,
-      o = [],
-      u = !0,
-      f = !1;
-    try {
-      if (i = (t = t.call(r)).next, 0 === l) {
-        if (Object(t) !== t) return;
-        u = !1;
-      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
-    } catch (r) {
-      f = !0, n = r;
-    } finally {
-      try {
-        if (!u && null != (a = t["return"]) && (a = a.call(t), Object(a) !== a)) return;
-      } finally {
-        if (f) throw n;
-      }
-    }
-    return o;
-  }
-}
-
-;// ./node_modules/@babel/runtime/helpers/esm/arrayLikeToArray.js
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-
-;// ./node_modules/@babel/runtime/helpers/esm/unsupportedIterableToArray.js
-
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-
-;// ./node_modules/@babel/runtime/helpers/esm/nonIterableRest.js
-function _nonIterableRest() {
-  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-}
-
-;// ./node_modules/@babel/runtime/helpers/esm/slicedToArray.js
-
-
-
-function _slicedToArray(r, e) {
-  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
-}
-
 ;// ./components/src/AJMobileHamburger/styles.js
 /**
  * Stylesheet for the AJMobileHamburger component using JSS.
@@ -998,7 +904,6 @@ function _slicedToArray(r, e) {
   ajMobileHamburgerInactive: {}
 });
 ;// ./components/src/AJMobileHamburger/AJMobileHamburger.js
-
 /**
  * Reusable mobile hamburger component.  Used for mobile headers on websites.
  * @author Andrew Jarombek
@@ -1010,7 +915,7 @@ function _slicedToArray(r, e) {
 
 
 
-var AJMobileHamburger_useStyles = (0,external_react_jss_.createUseStyles)(AJMobileHamburger_styles);
+const AJMobileHamburger_useStyles = (0,external_react_jss_.createUseStyles)(AJMobileHamburger_styles);
 
 /**
  * Component representing a hamburger icon which animates to an 'X' icon when clicked.  Commonly
@@ -1021,17 +926,15 @@ var AJMobileHamburger_useStyles = (0,external_react_jss_.createUseStyles)(AJMobi
  * @return {*} React elements that represent a hamburger icon.
  */
 // eslint-disable-next-line react/display-name
-var AJMobileHamburger = /*#__PURE__*/(0,external_react_.forwardRef)(function (_ref, ref) {
-  var onClick = _ref.onClick,
-    className = _ref.className;
-  var classes = AJMobileHamburger_useStyles();
-  var _useState = (0,external_react_.useState)(false),
-    _useState2 = _slicedToArray(_useState, 2),
-    active = _useState2[0],
-    setActive = _useState2[1];
-  var spanClassName = active ? classnames_default()('aj-mobile-hamburger-active', classes.ajMobileHamburgerActive) : classnames_default()('aj-mobile-hamburger-inactive', classes.ajMobileHamburgerInactive);
-  var hamburgerClasses = classnames_default()('aj-mobile-hamburger', classes.ajMobileHamburger, className);
-  var onClickAction = function onClickAction() {
+const AJMobileHamburger = /*#__PURE__*/(0,external_react_.forwardRef)(({
+  onClick,
+  className
+}, ref) => {
+  const classes = AJMobileHamburger_useStyles();
+  const [active, setActive] = (0,external_react_.useState)(false);
+  const spanClassName = active ? classnames_default()('aj-mobile-hamburger-active', classes.ajMobileHamburgerActive) : classnames_default()('aj-mobile-hamburger-inactive', classes.ajMobileHamburgerInactive);
+  const hamburgerClasses = classnames_default()('aj-mobile-hamburger', classes.ajMobileHamburger, className);
+  const onClickAction = () => {
     setActive(!active);
     if (onClick) {
       onClick();
@@ -1097,7 +1000,7 @@ AJMobileHamburger.propTypes = {
 
 
 
-var AJModal_useStyles = (0,external_react_jss_.createUseStyles)(AJModal_styles);
+const AJModal_useStyles = (0,external_react_jss_.createUseStyles)(AJModal_styles);
 
 /**
  * Component representing a modal with an optional background.
@@ -1108,22 +1011,20 @@ var AJModal_useStyles = (0,external_react_jss_.createUseStyles)(AJModal_styles);
  * @return {*} React elements representing a modal.
  * @constructor
  */
-var AJModal = function AJModal(_ref) {
-  var children = _ref.children,
-    onClickBackground = _ref.onClickBackground,
-    _ref$backdrop = _ref.backdrop,
-    backdrop = _ref$backdrop === void 0 ? true : _ref$backdrop,
-    className = _ref.className;
-  var classes = AJModal_useStyles();
-  var backdropClass = backdrop ? classnames_default()(classes.ajModalBackdrop, classes.ajModalColorBackdrop, 'aj-modal-backdrop', className) : classnames_default()(classes.ajModalBackdrop, 'aj-modal-backdrop', className);
+const AJModal = ({
+  children,
+  onClickBackground,
+  backdrop = true,
+  className
+}) => {
+  const classes = AJModal_useStyles();
+  const backdropClass = backdrop ? classnames_default()(classes.ajModalBackdrop, classes.ajModalColorBackdrop, 'aj-modal-backdrop', className) : classnames_default()(classes.ajModalBackdrop, 'aj-modal-backdrop', className);
   return /*#__PURE__*/external_react_default().createElement("div", {
     className: backdropClass,
     onClick: onClickBackground
   }, /*#__PURE__*/external_react_default().createElement("div", {
     className: classes.ajModal,
-    onClick: function onClick(e) {
-      return e.stopPropagation();
-    }
+    onClick: e => e.stopPropagation()
   }, children));
 };
 AJModal.propTypes = {
@@ -1145,14 +1046,12 @@ AJModal.propTypes = {
 
 /* harmony default export */ const AJNavCircle_styles = ({
   ajNavCircle: {
-    height: function height(_ref) {
-      var _height = _ref.height;
-      return "calc(".concat(_height, " * 1.2)");
-    },
-    width: function width(_ref2) {
-      var height = _ref2.height;
-      return "calc(".concat(height, " * 1.2)");
-    },
+    height: ({
+      height
+    }) => `calc(${height} * 1.2)`,
+    width: ({
+      height
+    }) => `calc(${height} * 1.2)`,
     borderRadius: '50%',
     '& > figure': {
       display: 'flex',
@@ -1177,14 +1076,12 @@ AJModal.propTypes = {
     }
   },
   img: {
-    height: function height(_ref3) {
-      var _height2 = _ref3.height;
-      return _height2;
-    },
-    width: function width(_ref4) {
-      var height = _ref4.height;
-      return height;
-    }
+    height: ({
+      height
+    }) => height,
+    width: ({
+      height
+    }) => height
   },
   up: {
     transform: 'rotate(180deg)',
@@ -1217,7 +1114,7 @@ const arrow_namespaceObject = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQ
 
 
 
-var AJNavCircle_useStyles = (0,external_react_jss_.createUseStyles)(AJNavCircle_styles);
+const AJNavCircle_useStyles = (0,external_react_jss_.createUseStyles)(AJNavCircle_styles);
 
 /**
  * Component representing a navigational arrow.
@@ -1228,25 +1125,24 @@ var AJNavCircle_useStyles = (0,external_react_jss_.createUseStyles)(AJNavCircle_
  * @param className Custom class attribute(s) attached to the component.
  * @return {*} React elements representing a navigational arrow and circle.
  */
-var AJNavCircle = function AJNavCircle(_ref) {
-  var direction = _ref.direction,
-    _ref$height = _ref.height,
-    height = _ref$height === void 0 ? '25px' : _ref$height,
-    _ref$active = _ref.active,
-    active = _ref$active === void 0 ? true : _ref$active,
-    onClick = _ref.onClick,
-    className = _ref.className;
-  var classes = AJNavCircle_useStyles({
-    height: height
+const AJNavCircle = ({
+  direction,
+  height = '25px',
+  active = true,
+  onClick,
+  className
+}) => {
+  const classes = AJNavCircle_useStyles({
+    height
   });
-  var circleClass;
+  let circleClass;
   if (active) {
     circleClass = classnames_default()('aj-nav-circle', classes.ajNavCircle, classes.active, className);
   } else {
     circleClass = classnames_default()('aj-nav-circle', classes.ajNavCircle, classes.inactive, className);
     onClick = null;
   }
-  var pictureClass = classes.img;
+  let pictureClass = classes.img;
   switch (direction) {
     case 'up':
       pictureClass = classnames_default()('nav-up', classes.up, classes.img);
@@ -1334,7 +1230,7 @@ AJNavCircle.propTypes = {
 
 
 
-var AJNavList_useStyles = (0,external_react_jss_.createUseStyles)(AJNavList_styles);
+const AJNavList_useStyles = (0,external_react_jss_.createUseStyles)(AJNavList_styles);
 
 /**
  * Component representing a list commonly used by mobile dropdowns for the
@@ -1343,17 +1239,18 @@ var AJNavList_useStyles = (0,external_react_jss_.createUseStyles)(AJNavList_styl
  * @param className Custom class attribute(s) attached to the component.
  * @return {*} React elements that make up a navigation list.
  */
-var AJNavList = function AJNavList(_ref) {
-  var items = _ref.items,
-    className = _ref.className;
-  var classes = AJNavList_useStyles();
+const AJNavList = ({
+  items,
+  className
+}) => {
+  const classes = AJNavList_useStyles();
   if (!Array.isArray(items)) {
     items = [];
   }
   return /*#__PURE__*/external_react_default().createElement("div", {
     className: classnames_default()(classes.ajNavList, 'aj-nav-list', className)
-  }, items.map(function (item, index) {
-    var listItemClasses;
+  }, items.map((item, index) => {
+    let listItemClasses;
     if (index === items.length - 1) {
       listItemClasses = classnames_default()(classes.ajNavListItem, 'aj-nav-list-item', classes.ajNavListLastItem, 'aj-nav-list-last-item');
     } else {
@@ -1363,9 +1260,7 @@ var AJNavList = function AJNavList(_ref) {
       key: index,
       className: listItemClasses
     }, /*#__PURE__*/external_react_default().createElement("div", {
-      onClick: function onClick() {
-        return item.onClick();
-      }
+      onClick: () => item.onClick()
     }, /*#__PURE__*/external_react_default().createElement("div", null, item.content)));
   }));
 };
@@ -1415,7 +1310,7 @@ AJNavList.propTypes = {
 
 
 
-var AJNavTextCircle_useStyles = (0,external_react_jss_.createUseStyles)(AJNavTextCircle_styles);
+const AJNavTextCircle_useStyles = (0,external_react_jss_.createUseStyles)(AJNavTextCircle_styles);
 
 /**
  * Component representing a navigational arrow with a text description.
@@ -1428,17 +1323,17 @@ var AJNavTextCircle_useStyles = (0,external_react_jss_.createUseStyles)(AJNavTex
  * @param className Custom class attribute(s) attached to the component.
  * @return {*} React elements representing a navigational circle with text.
  */
-var AJNavTextCircle = function AJNavTextCircle(_ref) {
-  var text = _ref.text,
-    _ref$textSide = _ref.textSide,
-    textSide = _ref$textSide === void 0 ? 'right' : _ref$textSide,
-    direction = _ref.direction,
-    height = _ref.height,
-    active = _ref.active,
-    onClick = _ref.onClick,
-    className = _ref.className;
-  var classes = AJNavTextCircle_useStyles();
-  var containerClasses;
+const AJNavTextCircle = ({
+  text,
+  textSide = 'right',
+  direction,
+  height,
+  active,
+  onClick,
+  className
+}) => {
+  const classes = AJNavTextCircle_useStyles();
+  let containerClasses;
   if (textSide === 'right') {
     containerClasses = classnames_default()(classes.ajNavTextCircle, classes.textRight, className);
   } else {
@@ -1498,10 +1393,11 @@ AJNavTextCircle.propTypes = {
 
 
 
-var AJNotificationCircle_useStyles = (0,external_react_jss_.createUseStyles)(AJNotificationCircle_styles);
-var AJNotificationCircle = function AJNotificationCircle(_ref) {
-  var count = _ref.count;
-  var classes = AJNotificationCircle_useStyles();
+const AJNotificationCircle_useStyles = (0,external_react_jss_.createUseStyles)(AJNotificationCircle_styles);
+const AJNotificationCircle = ({
+  count
+}) => {
+  const classes = AJNotificationCircle_useStyles();
   return /*#__PURE__*/external_react_default().createElement("div", {
     className: classnames_default()('aj-notification-circle', classes.container)
   }, /*#__PURE__*/external_react_default().createElement("p", {
@@ -1562,7 +1458,7 @@ AJNotificationCircle.propTypes = {
 
 
 
-var AJOutlinedButton_useStyles = (0,external_react_jss_.createUseStyles)(AJOutlinedButton_styles);
+const AJOutlinedButton_useStyles = (0,external_react_jss_.createUseStyles)(AJOutlinedButton_styles);
 
 /**
  * Component for a button that displays text and has an outline.
@@ -1574,15 +1470,15 @@ var AJOutlinedButton_useStyles = (0,external_react_jss_.createUseStyles)(AJOutli
  * @return {*} React elements representing a contained button.
  */
 // eslint-disable-next-line react/display-name
-var AJOutlinedButton = /*#__PURE__*/(0,external_react_.forwardRef)(function (_ref, ref) {
-  var children = _ref.children,
-    onClick = _ref.onClick,
-    _ref$disabled = _ref.disabled,
-    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
-    className = _ref.className;
-  var classes = AJOutlinedButton_useStyles();
-  var enabledClasses = ['aj-outlined-button', classes.ajOutlinedButton, classes.ajOutlinedButtonEnabled];
-  var disabledClasses = ['aj-outlined-button', classes.ajOutlinedButton, classes.ajOutlinedButtonDisabled];
+const AJOutlinedButton = /*#__PURE__*/(0,external_react_.forwardRef)(({
+  children,
+  onClick,
+  disabled = false,
+  className
+}, ref) => {
+  const classes = AJOutlinedButton_useStyles();
+  const enabledClasses = ['aj-outlined-button', classes.ajOutlinedButton, classes.ajOutlinedButtonEnabled];
+  const disabledClasses = ['aj-outlined-button', classes.ajOutlinedButton, classes.ajOutlinedButtonDisabled];
   return /*#__PURE__*/external_react_default().createElement(AJBaseButton_AJBaseButton, {
     onClick: onClick,
     disabled: disabled,
@@ -1666,17 +1562,17 @@ AJOutlinedButton.propTypes = {
 
 
 
-var AJRadioButton_useStyles = (0,external_react_jss_.createUseStyles)(AJRadioButton_styles);
-var AJRadioButton = function AJRadioButton(_ref) {
-  var id = _ref.id,
-    name = _ref.name,
-    value = _ref.value,
-    label = _ref.label,
-    _ref$defaultChecked = _ref.defaultChecked,
-    defaultChecked = _ref$defaultChecked === void 0 ? false : _ref$defaultChecked,
-    onChange = _ref.onChange,
-    className = _ref.className;
-  var classes = AJRadioButton_useStyles();
+const AJRadioButton_useStyles = (0,external_react_jss_.createUseStyles)(AJRadioButton_styles);
+const AJRadioButton = ({
+  id,
+  name,
+  value,
+  label,
+  defaultChecked = false,
+  onChange,
+  className
+}) => {
+  const classes = AJRadioButton_useStyles();
   return /*#__PURE__*/external_react_default().createElement("div", {
     className: classnames_default()(classes.radio, 'aj-radio', className)
   }, /*#__PURE__*/external_react_default().createElement("label", null, /*#__PURE__*/external_react_default().createElement("div", {
@@ -1710,7 +1606,6 @@ AJRadioButton.propTypes = {
 
 /* harmony default export */ const src_AJRadioButton = (AJRadioButton_AJRadioButton);
 ;// ./components/src/AJResponsiveGrid/styles.js
-
 /**
  * Stylesheet for the AJResponsiveGrid component using JSS.
  * Author: Andrew Jarombek
@@ -1718,29 +1613,31 @@ AJRadioButton.propTypes = {
  */
 
 /* harmony default export */ const AJResponsiveGrid_styles = ({
-  ajResponsiveGrid: function ajResponsiveGrid(_ref) {
-    var small = _ref.small,
-      medium = _ref.medium,
-      large = _ref.large;
-    return _defineProperty(_defineProperty(_defineProperty({
-      display: 'grid; display:-ms-grid',
-      gridTemplateColumns: '1fr 1fr 1fr',
-      gridGap: '20px',
-      '-ms-grid-columns': '1fr 1fr 1fr'
-    }, "@media screen and (max-width: ".concat(large, ") and (min-width: ").concat(medium, ")"), {
+  ajResponsiveGrid: ({
+    small,
+    medium,
+    large
+  }) => ({
+    display: 'grid; display:-ms-grid',
+    gridTemplateColumns: '1fr 1fr 1fr',
+    gridGap: '20px',
+    '-ms-grid-columns': '1fr 1fr 1fr',
+    [`@media screen and (max-width: ${large}) and (min-width: ${medium})`]: {
       gridTemplateColumns: '1fr 1fr',
       gridGap: '20px',
       '-ms-grid-columns': '1fr 1fr'
-    }), "@media screen and (max-width: ".concat(medium, ") and (min-width: ").concat(small, ")"), {
+    },
+    [`@media screen and (max-width: ${medium}) and (min-width: ${small})`]: {
       gridTemplateColumns: '1fr',
       gridGap: '15px',
       '-ms-grid-columns': '1fr'
-    }), "@media screen and (max-width: ".concat(small, ")"), {
+    },
+    [`@media screen and (max-width: ${small})`]: {
       gridTemplateColumns: '1fr',
       gridGap: '10px',
       '-ms-grid-columns': '1fr'
-    });
-  }
+    }
+  })
 });
 ;// ./components/src/AJResponsiveGrid/AJResponsiveGrid.js
 /**
@@ -1754,7 +1651,7 @@ AJRadioButton.propTypes = {
 
 
 
-var AJResponsiveGrid_useStyles = (0,external_react_jss_.createUseStyles)(AJResponsiveGrid_styles);
+const AJResponsiveGrid_useStyles = (0,external_react_jss_.createUseStyles)(AJResponsiveGrid_styles);
 
 /**
  * Component representing a responsive grid of cards.  This grid is designed to take up an entire
@@ -1768,21 +1665,19 @@ var AJResponsiveGrid_useStyles = (0,external_react_jss_.createUseStyles)(AJRespo
  * @return {*} React elements that represent a responsive grid of cards.
  * @constructor
  */
-var AJResponsiveGrid = function AJResponsiveGrid(_ref) {
-  var items = _ref.items,
-    _ref$smallBreakpoint = _ref.smallBreakpoint,
-    smallBreakpoint = _ref$smallBreakpoint === void 0 ? '600px' : _ref$smallBreakpoint,
-    _ref$mediumBreakpoint = _ref.mediumBreakpoint,
-    mediumBreakpoint = _ref$mediumBreakpoint === void 0 ? '900px' : _ref$mediumBreakpoint,
-    _ref$largeBreakpoint = _ref.largeBreakpoint,
-    largeBreakpoint = _ref$largeBreakpoint === void 0 ? '1200px' : _ref$largeBreakpoint,
-    className = _ref.className;
-  var breakpoints = {
+const AJResponsiveGrid = ({
+  items,
+  smallBreakpoint = '600px',
+  mediumBreakpoint = '900px',
+  largeBreakpoint = '1200px',
+  className
+}) => {
+  const breakpoints = {
     small: smallBreakpoint,
     medium: mediumBreakpoint,
     large: largeBreakpoint
   };
-  var classes = AJResponsiveGrid_useStyles(breakpoints);
+  const classes = AJResponsiveGrid_useStyles(breakpoints);
   return /*#__PURE__*/external_react_default().createElement("div", {
     className: classnames_default()('aj-responsive-grid', classes.ajResponsiveGrid, className)
   }, items);
@@ -1840,9 +1735,6 @@ AJResponsiveGrid.propTypes = {
   }
 });
 ;// ./components/src/AJSelect/styles.js
-
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 /**
  * Stylesheet for the AJSelect component using JSS.
  * Author: Andrew Jarombek
@@ -1855,9 +1747,10 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
     display: 'flex',
     position: 'relative'
   },
-  ajSelectArrow: _objectSpread(_objectSpread({}, globalStyles.elegantIcons), {}, {
+  ajSelectArrow: {
+    ...globalStyles.elegantIcons,
     paddingLeft: 10
-  }),
+  },
   ajSelectLabel: {
     display: 'flex',
     position: 'relative',
@@ -1890,7 +1783,6 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
   }
 });
 ;// ./components/src/AJSelect/AJSelect.js
-
 /**
  * Reusable select element which has the same functionality as the HTML <select> element.
  * @author Andrew Jarombek
@@ -1902,7 +1794,7 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 
 
 
-var AJSelect_useStyles = (0,external_react_jss_.createUseStyles)(AJSelect_styles);
+const AJSelect_useStyles = (0,external_react_jss_.createUseStyles)(AJSelect_styles);
 
 /**
  * Component resembling the HTML <select> element.
@@ -1915,40 +1807,32 @@ var AJSelect_useStyles = (0,external_react_jss_.createUseStyles)(AJSelect_styles
  * @param className Custom class for the component.
  * @return {*} The React component.
  */
-var AJSelect = function AJSelect(_ref) {
-  var placeholder = _ref.placeholder,
-    options = _ref.options,
-    defaultOption = _ref.defaultOption,
-    _ref$onClickSelect = _ref.onClickSelect,
-    onClickSelect = _ref$onClickSelect === void 0 ? function () {} : _ref$onClickSelect,
-    _ref$onClickListOptio = _ref.onClickListOption,
-    onClickListOption = _ref$onClickListOptio === void 0 ? function () {} : _ref$onClickListOptio,
-    _ref$disabled = _ref.disabled,
-    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
-    className = _ref.className;
-  var classes = AJSelect_useStyles();
-  var _useState = (0,external_react_.useState)(null),
-    _useState2 = _slicedToArray(_useState, 2),
-    selected = _useState2[0],
-    setSelected = _useState2[1];
-  var _useState3 = (0,external_react_.useState)(false),
-    _useState4 = _slicedToArray(_useState3, 2),
-    isOpen = _useState4[0],
-    setIsOpen = _useState4[1];
-  (0,external_react_.useEffect)(function () {
+const AJSelect = ({
+  placeholder,
+  options,
+  defaultOption,
+  onClickSelect = () => {},
+  onClickListOption = () => {},
+  disabled = false,
+  className
+}) => {
+  const classes = AJSelect_useStyles();
+  const [selected, setSelected] = (0,external_react_.useState)(null);
+  const [isOpen, setIsOpen] = (0,external_react_.useState)(false);
+  (0,external_react_.useEffect)(() => {
     if (defaultOption && defaultOption !== selected) {
       setSelected(defaultOption);
     }
   }, [defaultOption, selected]);
-  var disabledClassNames = disabled ? classnames_default()('aj-select-disabled', classes.ajSelectDisabled) : null;
-  var isOpenClassNames = isOpen ? 'aj-select-open' : 'aj-select-closed';
-  var handleOnClickSelect = function handleOnClickSelect() {
+  const disabledClassNames = disabled ? classnames_default()('aj-select-disabled', classes.ajSelectDisabled) : null;
+  const isOpenClassNames = isOpen ? 'aj-select-open' : 'aj-select-closed';
+  const handleOnClickSelect = () => {
     if (!disabled) {
       onClickSelect(!isOpen);
       setIsOpen(!isOpen);
     }
   };
-  var handleOnClickListOption = function handleOnClickListOption(option, index) {
+  const handleOnClickListOption = (option, index) => {
     setSelected(index + 1);
     setIsOpen(false);
     onClickListOption(option);
@@ -1960,16 +1844,12 @@ var AJSelect = function AJSelect(_ref) {
     className: classnames_default()(classes.ajSelectLabel, disabledClassNames)
   }, /*#__PURE__*/external_react_default().createElement("div", null, selected ? options[selected - 1].content : placeholder), /*#__PURE__*/external_react_default().createElement("div", {
     className: classnames_default()(classes.ajSelectArrow, isOpen ? classes.ajSelectOpen : classes.ajSelectClosed)
-  }, isOpen ? "B" : "C")), isOpen && !disabled && /*#__PURE__*/external_react_default().createElement("ul", {
+  }, isOpen ? '\u0042' : '\u0043')), isOpen && !disabled && /*#__PURE__*/external_react_default().createElement("ul", {
     className: classes.ajSelectList
-  }, options.map(function (option, index) {
-    return /*#__PURE__*/external_react_default().createElement("li", {
-      key: option.value,
-      onClick: function onClick() {
-        return handleOnClickListOption(option, index);
-      }
-    }, option.content);
-  })));
+  }, options.map((option, index) => /*#__PURE__*/external_react_default().createElement("li", {
+    key: option.value,
+    onClick: () => handleOnClickListOption(option, index)
+  }, option.content))));
 };
 AJSelect.propTypes = {
   placeholder: (prop_types_default()).node,
@@ -2062,7 +1942,6 @@ AJSelect.propTypes = {
   }
 });
 ;// ./components/src/AJSwitch/AJSwitch.js
-
 /**
  * Reusable switch that can be toggled between an 'on' and 'off' state.
  * @author Andrew Jarombek
@@ -2074,7 +1953,7 @@ AJSelect.propTypes = {
 
 
 
-var AJSwitch_useStyles = (0,external_react_jss_.createUseStyles)(AJSwitch_styles);
+const AJSwitch_useStyles = (0,external_react_jss_.createUseStyles)(AJSwitch_styles);
 
 /**
  * Component representing an off and on switch.  The user can plug in custom logic which will occur
@@ -2087,30 +1966,26 @@ var AJSwitch_useStyles = (0,external_react_jss_.createUseStyles)(AJSwitch_styles
  * @param className Custom class attribute(s) attached to the component.
  * @return {*} React elements representing a toggleable switch.
  */
-var AJSwitch = function AJSwitch(_ref) {
-  var onChange = _ref.onChange,
-    _ref$initialState = _ref.initialState,
-    initialState = _ref$initialState === void 0 ? false : _ref$initialState,
-    _ref$disabled = _ref.disabled,
-    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
-    className = _ref.className;
-  var classes = AJSwitch_useStyles();
-  var _useState = (0,external_react_.useState)(initialState),
-    _useState2 = _slicedToArray(_useState, 2),
-    state = _useState2[0],
-    setState = _useState2[1];
-  var onClick = function onClick() {
+const AJSwitch = ({
+  onChange,
+  initialState = false,
+  disabled = false,
+  className
+}) => {
+  const classes = AJSwitch_useStyles();
+  const [state, setState] = (0,external_react_.useState)(initialState);
+  const onClick = () => {
     if (!disabled) {
-      var newState = !state;
+      const newState = !state;
       setState(newState);
       if (typeof onChange === 'function') {
         onChange(newState);
       }
     }
   };
-  var mainClass = state ? disabled ? classnames_default()(classes.ajSwitch, classes.ajSwitchActive, classes.ajSwitchDisabled, 'aj-switch', className) : classnames_default()(classes.ajSwitch, classes.ajSwitchActive, 'aj-switch', className) : disabled ? classnames_default()(classes.ajSwitch, classes.ajSwitchInactive, classes.ajSwitchDisabled, 'aj-switch', className) : classnames_default()(classes.ajSwitch, classes.ajSwitchInactive, 'aj-switch', className);
-  var headClass = state ? classnames_default()(classes.ajSwitchHead, classes.ajSwitchHeadActive, 'aj-switch-head') : classnames_default()(classes.ajSwitchHead, classes.ajSwitchHeadInactive, 'aj-switch-head');
-  var tailClass = state ? classnames_default()(classes.ajSwitchTail, classes.ajSwitchTailActive, 'aj-switch-tail') : classnames_default()(classes.ajSwitchTail, classes.ajSwitchTailInactive, 'aj-switch-tail');
+  const mainClass = state ? disabled ? classnames_default()(classes.ajSwitch, classes.ajSwitchActive, classes.ajSwitchDisabled, 'aj-switch', className) : classnames_default()(classes.ajSwitch, classes.ajSwitchActive, 'aj-switch', className) : disabled ? classnames_default()(classes.ajSwitch, classes.ajSwitchInactive, classes.ajSwitchDisabled, 'aj-switch', className) : classnames_default()(classes.ajSwitch, classes.ajSwitchInactive, 'aj-switch', className);
+  const headClass = state ? classnames_default()(classes.ajSwitchHead, classes.ajSwitchHeadActive, 'aj-switch-head') : classnames_default()(classes.ajSwitchHead, classes.ajSwitchHeadInactive, 'aj-switch-head');
+  const tailClass = state ? classnames_default()(classes.ajSwitchTail, classes.ajSwitchTailActive, 'aj-switch-tail') : classnames_default()(classes.ajSwitchTail, classes.ajSwitchTailInactive, 'aj-switch-tail');
   return /*#__PURE__*/external_react_default().createElement("div", {
     className: mainClass,
     onClick: onClick
@@ -2128,7 +2003,6 @@ AJSwitch.propTypes = {
 };
 /* harmony default export */ const AJSwitch_AJSwitch = (AJSwitch);
 ;// ./components/src/AJSwitchIcon/AJSwitchIcon.js
-
 /**
  * Wrapper around the reusable switch component that displays an image for each state.
  * @author Andrew Jarombek
@@ -2141,7 +2015,7 @@ AJSwitch.propTypes = {
 
 
 
-var AJSwitchIcon_useStyles = (0,external_react_jss_.createUseStyles)(AJSwitchIcon_styles);
+const AJSwitchIcon_useStyles = (0,external_react_jss_.createUseStyles)(AJSwitchIcon_styles);
 
 /**
  * Component representing a toggleable switch with icons for each state.
@@ -2155,23 +2029,22 @@ var AJSwitchIcon_useStyles = (0,external_react_jss_.createUseStyles)(AJSwitchIco
  * @param className Custom class attribute(s) attached to the component.
  * @return {*} React elements representing a toggleable switch with icons.
  */
-var AJSwitchIcon = function AJSwitchIcon(_ref) {
-  var offImageUrl = _ref.offImageUrl,
-    onImageUrl = _ref.onImageUrl,
-    onChange = _ref.onChange,
-    _ref$initialState = _ref.initialState,
-    initialState = _ref$initialState === void 0 ? false : _ref$initialState,
-    _ref$disabled = _ref.disabled,
-    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
-    className = _ref.className;
-  var classes = AJSwitchIcon_useStyles();
+const AJSwitchIcon = ({
+  offImageUrl,
+  onImageUrl,
+  onChange,
+  initialState = false,
+  disabled = false,
+  className
+}) => {
+  const classes = AJSwitchIcon_useStyles();
 
   /**
    * Generate the 'off' icon classes based on whether the switch is on or off.
    * @param state The state of the AJSwitch child component.
    * @return {*} The classes attached to the 'off' icon.
    */
-  var getOffIconClasses = function getOffIconClasses(state) {
+  const getOffIconClasses = state => {
     return state ? classnames_default()(classes.ajSwitchIcon, classes.ajSwitchIconNotSelected, 'aj-switch-icon-off') : classnames_default()(classes.ajSwitchIcon, 'aj-switch-icon-off');
   };
 
@@ -2180,25 +2053,19 @@ var AJSwitchIcon = function AJSwitchIcon(_ref) {
    * @param state The state of the AJSwitch child component.
    * @return {*} The classes attached to the 'on' icon.
    */
-  var getOnIconClasses = function getOnIconClasses(state) {
+  const getOnIconClasses = state => {
     return state ? classnames_default()(classes.ajSwitchIcon, 'aj-switch-icon-on') : classnames_default()(classes.ajSwitchIcon, classes.ajSwitchIconNotSelected, 'aj-switch-icon-on');
   };
 
   // Hooks for the classes attached to the 'figure' elements.
-  var _useState = (0,external_react_.useState)(getOffIconClasses(initialState)),
-    _useState2 = _slicedToArray(_useState, 2),
-    offIconClasses = _useState2[0],
-    setOffIconClasses = _useState2[1];
-  var _useState3 = (0,external_react_.useState)(getOnIconClasses(initialState)),
-    _useState4 = _slicedToArray(_useState3, 2),
-    onIconClasses = _useState4[0],
-    setOnIconClasses = _useState4[1];
+  const [offIconClasses, setOffIconClasses] = (0,external_react_.useState)(getOffIconClasses(initialState));
+  const [onIconClasses, setOnIconClasses] = (0,external_react_.useState)(getOnIconClasses(initialState));
 
   /**
    * Function called when the state of the AJSwitch child component changes.
    * @param state Whether the AJSwitch child component is turned on or off.
    */
-  var onSwitchChange = function onSwitchChange(state) {
+  const onSwitchChange = state => {
     setOffIconClasses(getOffIconClasses(state));
     setOnIconClasses(getOnIconClasses(state));
     if (typeof onChange === 'function') {
@@ -2246,21 +2113,20 @@ AJSwitchIcon.propTypes = {
  */
 
 /* harmony default export */ const AJTag_styles = ({
-  ajTag: function ajTag(_ref) {
-    var backgroundColor = _ref.backgroundColor;
-    return {
-      backgroundColor: backgroundColor,
-      display: 'inline-block',
-      cursor: 'pointer',
-      padding: '0 10px',
-      borderRadius: '3px',
-      boxShadow: '0 1px 3px rgba(170, 170, 170, 0.1)',
-      transition: 'all .4s ease',
-      '&:hover': {
-        boxShadow: '0 1px 3px rgba(170, 170, 170, 0.5)'
-      }
-    };
-  }
+  ajTag: ({
+    backgroundColor
+  }) => ({
+    backgroundColor,
+    display: 'inline-block',
+    cursor: 'pointer',
+    padding: '0 10px',
+    borderRadius: '3px',
+    boxShadow: '0 1px 3px rgba(170, 170, 170, 0.1)',
+    transition: 'all .4s ease',
+    '&:hover': {
+      boxShadow: '0 1px 3px rgba(170, 170, 170, 0.5)'
+    }
+  })
 });
 ;// ./components/src/AJTag/AJTag.js
 /**
@@ -2274,14 +2140,15 @@ AJSwitchIcon.propTypes = {
 
 
 
-var AJTag_useStyles = (0,external_react_jss_.createUseStyles)(AJTag_styles);
-var AJTag = function AJTag(_ref) {
-  var content = _ref.content,
-    color = _ref.color,
-    className = _ref.className;
-  var backgroundColor = color !== null && color !== void 0 ? color : '';
-  var classes = AJTag_useStyles({
-    backgroundColor: backgroundColor
+const AJTag_useStyles = (0,external_react_jss_.createUseStyles)(AJTag_styles);
+const AJTag = ({
+  content,
+  color,
+  className
+}) => {
+  const backgroundColor = color ?? '';
+  const classes = AJTag_useStyles({
+    backgroundColor
   });
   return /*#__PURE__*/external_react_default().createElement("div", {
     className: classnames_default()(classes.ajTag, 'aj-tag', className)
@@ -2304,21 +2171,20 @@ AJTag.propTypes = {
  */
 
 /* harmony default export */ const AJTagImage_styles = ({
-  ajTagImage: function ajTagImage(_ref) {
-    var backgroundColor = _ref.backgroundColor;
-    return {
-      backgroundColor: backgroundColor,
-      display: 'flex',
-      cursor: 'pointer',
-      padding: '0 10px',
-      borderRadius: '3px',
-      boxShadow: '0 1px 3px rgba(170, 170, 170, 0.1)',
-      transition: 'all .4s ease',
-      '&:hover': {
-        boxShadow: '0 1px 3px rgba(170, 170, 170, 0.5)'
-      }
-    };
-  },
+  ajTagImage: ({
+    backgroundColor
+  }) => ({
+    backgroundColor,
+    display: 'flex',
+    cursor: 'pointer',
+    padding: '0 10px',
+    borderRadius: '3px',
+    boxShadow: '0 1px 3px rgba(170, 170, 170, 0.1)',
+    transition: 'all .4s ease',
+    '&:hover': {
+      boxShadow: '0 1px 3px rgba(170, 170, 170, 0.5)'
+    }
+  }),
   picture: {
     height: '40px',
     maxWidth: '45px',
@@ -2340,15 +2206,16 @@ AJTag.propTypes = {
 
 
 
-var AJTagImage_useStyles = (0,external_react_jss_.createUseStyles)(AJTagImage_styles);
-var AJTagImage = function AJTagImage(_ref) {
-  var content = _ref.content,
-    picture = _ref.picture,
-    color = _ref.color,
-    className = _ref.className;
-  var backgroundColor = color !== null && color !== void 0 ? color : 'rgba(204, 204, 204, 0.6)';
-  var classes = AJTagImage_useStyles({
-    backgroundColor: backgroundColor
+const AJTagImage_useStyles = (0,external_react_jss_.createUseStyles)(AJTagImage_styles);
+const AJTagImage = ({
+  content,
+  picture,
+  color,
+  className
+}) => {
+  const backgroundColor = color ?? 'rgba(204, 204, 204, 0.6)';
+  const classes = AJTagImage_useStyles({
+    backgroundColor
   });
   return /*#__PURE__*/external_react_default().createElement("div", {
     className: classnames_default()(classes.ajTagImage, 'aj-tag-image', className)
@@ -2371,9 +2238,6 @@ AJTagImage.propTypes = {
 
 /* harmony default export */ const src_AJTagImage = (AJTagImage_AJTagImage);
 ;// ./components/src/AJTextButton/styles.js
-
-function styles_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function styles_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? styles_ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : styles_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 /**
  * Stylesheet for the AJTextButton component using JSS.
  * Author: Andrew Jarombek
@@ -2385,10 +2249,11 @@ function styles_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { v
   ajTextButton: {
     padding: '10px',
     transition: 'background-color 0.25s ease',
-    '& button': styles_objectSpread(styles_objectSpread({}, globalStyles.robotoRegular), {}, {
+    '& button': {
+      ...globalStyles.robotoRegular,
       display: 'block',
       backgroundColor: 'transparent'
-    })
+    }
   },
   ajTextButtonEnabled: {
     '&:active': {
@@ -2420,7 +2285,7 @@ function styles_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { v
 
 
 
-var AJTextButton_useStyles = (0,external_react_jss_.createUseStyles)(AJTextButton_styles);
+const AJTextButton_useStyles = (0,external_react_jss_.createUseStyles)(AJTextButton_styles);
 
 /**
  * Component for a button that displays text.
@@ -2432,15 +2297,15 @@ var AJTextButton_useStyles = (0,external_react_jss_.createUseStyles)(AJTextButto
  * @return {*} React elements representing a text button.
  */
 // eslint-disable-next-line react/display-name
-var AJTextButton = /*#__PURE__*/(0,external_react_.forwardRef)(function (_ref, ref) {
-  var children = _ref.children,
-    onClick = _ref.onClick,
-    _ref$disabled = _ref.disabled,
-    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
-    className = _ref.className;
-  var classes = AJTextButton_useStyles();
-  var enabledClasses = ['aj-text-button', classes.ajTextButton, classes.ajTextButtonEnabled];
-  var disabledClasses = ['aj-text-button', classes.ajTextButton, classes.ajTextButtonDisabled];
+const AJTextButton = /*#__PURE__*/(0,external_react_.forwardRef)(({
+  children,
+  onClick,
+  disabled = false,
+  className
+}, ref) => {
+  const classes = AJTextButton_useStyles();
+  const enabledClasses = ['aj-text-button', classes.ajTextButton, classes.ajTextButtonEnabled];
+  const disabledClasses = ['aj-text-button', classes.ajTextButton, classes.ajTextButtonDisabled];
   return /*#__PURE__*/external_react_default().createElement(AJBaseButton_AJBaseButton, {
     onClick: onClick,
     disabled: disabled,
@@ -2461,9 +2326,6 @@ AJTextButton.propTypes = {
 
 /* harmony default export */ const src_AJTextButton = (AJTextButton_AJTextButton);
 ;// ./components/src/AJTextCard/styles.js
-
-function AJTextCard_styles_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function AJTextCard_styles_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? AJTextCard_styles_ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : AJTextCard_styles_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 /**
  * Stylesheet for the AJTextCard component using JSS.
  * Author: Andrew Jarombek
@@ -2472,7 +2334,8 @@ function AJTextCard_styles_objectSpread(e) { for (var r = 1; r < arguments.lengt
 
 
 /* harmony default export */ const AJTextCard_styles = ({
-  ajTextCard: AJTextCard_styles_objectSpread(AJTextCard_styles_objectSpread({}, globalStyles.robotoThin), {}, {
+  ajTextCard: {
+    ...globalStyles.robotoThin,
     display: 'inline-block',
     width: 'auto',
     height: '500px',
@@ -2482,7 +2345,7 @@ function AJTextCard_styles_objectSpread(e) { for (var r = 1; r < arguments.lengt
     '&:hover': {
       boxShadow: '0 1px 3px rgba(170, 170, 170, 0.8)'
     }
-  })
+  }
 });
 ;// ./components/src/AJTextCard/AJTextCard.js
 /**
@@ -2497,7 +2360,7 @@ function AJTextCard_styles_objectSpread(e) { for (var r = 1; r < arguments.lengt
 
 
 
-var AJTextCard_useStyles = (0,external_react_jss_.createUseStyles)(AJTextCard_styles);
+const AJTextCard_useStyles = (0,external_react_jss_.createUseStyles)(AJTextCard_styles);
 
 /**
  * Component representing a card that displays text and has an action button.
@@ -2511,16 +2374,16 @@ var AJTextCard_useStyles = (0,external_react_jss_.createUseStyles)(AJTextCard_st
  * @param className Custom class attribute(s) attached to the component.
  * @return {*} React elements that make up a text card.
  */
-var AJTextCard = function AJTextCard(_ref) {
-  var title = _ref.title,
-    subtitle = _ref.subtitle,
-    content = _ref.content,
-    action = _ref.action,
-    actionText = _ref.actionText,
-    _ref$actionDisabled = _ref.actionDisabled,
-    actionDisabled = _ref$actionDisabled === void 0 ? false : _ref$actionDisabled,
-    className = _ref.className;
-  var classes = AJTextCard_useStyles();
+const AJTextCard = ({
+  title,
+  subtitle,
+  content,
+  action,
+  actionText,
+  actionDisabled = false,
+  className
+}) => {
+  const classes = AJTextCard_useStyles();
   return /*#__PURE__*/external_react_default().createElement("div", {
     className: classnames_default()(classes.ajTextCard, 'aj-text-card', className)
   }, /*#__PURE__*/external_react_default().createElement("div", {

@@ -4,6 +4,7 @@
  * @since 8/2/2018
  */
 
+@use "sass:color";
 @import "./styles/variables";
 @import "./styles/mixins/sylexiads";
 @import "./styles/mixins/fantasque";
@@ -138,7 +139,7 @@ $inline-gray: rgba(204, 204, 204, 0.25);
   code.jarombek-inline-code {
     @include fantasque-bold;
     font-size: 20px;
-    color: darken($color-secondary, 40%);
+    color: color.adjust($color-secondary, $lightness: -40%);
     border-radius: 3px;
 
     padding: 5px 4px 5px 4px;

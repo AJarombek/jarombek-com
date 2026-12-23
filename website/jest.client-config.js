@@ -19,7 +19,7 @@ module.exports = {
         "^d3-scale$": "victory-vendor/d3-scale"
     },
     transform: {
-        "^.+\\.js$": "babel-jest"
+        "^.+\\.js$": require.resolve("babel-jest")
     },
     collectCoverage: true,
     collectCoverageFrom: ["src/client/**/*.js"],
