@@ -11,6 +11,23 @@ import StatisticsTable from './StatisticsTable';
 import StatisticsRankGraph from './StatisticsRankGraph';
 import StatisticsRankTable from './StatisticsRankTable';
 import { LINES_WRITTEN_TICKS, linesWrittenScale } from './linesWrittenScale';
+import { statisticsYears } from './statisticsYears';
+
+/**
+ * @param {{name: string, lines: number[]}[]} languages
+ * @return {Object[]} The lines written in each language, for each year.
+ */
+const toChartData = (languages) =>
+  statisticsYears().map((year, index) => {
+    const yearData = { year };
+
+    languages.forEach(({ name, lines }) => {
+      // The chart's scale starts at one
+      yearData[name] = lines[index] === 0 ? 1 : lines[index];
+    });
+
+    return yearData;
+  });
 
 /**
  * @return {JSX.Element}
@@ -35,40 +52,11 @@ const Statistics = () => {
     fetchStatistics();
   }, []);
 
-  const chartData = useMemo(() => {
-    const arrayLength = new Date().getFullYear() - 2013;
-    return [...Array(arrayLength).keys()].map((value, index) => {
-      const yearData = {
-        year: value + 2014,
-      };
-
-      stats?.forEach((item) => {
-        const v = item.lines[index];
-        yearData[item.name] = v === 0 ? 1 : v;
-      });
-
-      return yearData;
-    });
-  }, [stats]);
+  const chartData = useMemo(() => toChartData(stats), [stats]);
 
   const topFiveData = useMemo(() => {
-    const arrayLength = new Date().getFullYear() - 2013;
     const totalLines = ({ lines }) => lines.reduce((total, yearLines) => total + (yearLines ?? 0), 0);
-    const topFive = [...stats].sort((a, b) => totalLines(b) - totalLines(a)).slice(0, 5);
-    const languages = new Set(topFive.map(({ name }) => name));
-    return [...Array(arrayLength).keys()].map((value, index) => {
-      const yearData = {
-        year: value + 2014,
-      };
-
-      stats?.forEach((item) => {
-        const v = item.lines[index];
-        // The chart's scale starts at one
-        if (languages.has(item.name)) yearData[item.name] = v === 0 ? 1 : v;
-      });
-
-      return yearData;
-    });
+    return toChartData([...stats].sort((a, b) => totalLines(b) - totalLines(a)).slice(0, 5));
   }, [stats]);
 
   return (

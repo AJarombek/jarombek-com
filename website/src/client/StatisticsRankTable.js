@@ -7,6 +7,7 @@
 import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import Table from './Table';
+import { statisticsYears } from './statisticsYears';
 
 /**
  * @param {{name: string, rank: number[]}[]} data
@@ -15,10 +16,9 @@ import Table from './Table';
  */
 const StatisticsRankTable = ({ data = [] }) => {
   const columns = useMemo(() => {
-    const arrayLength = new Date().getFullYear() - 2013;
-    const yearHeaders = [...Array(arrayLength).keys()].map((value) => ({
-      Header: `${value + 2014}`,
-      accessor: `${value + 2014}`,
+    const yearHeaders = statisticsYears().map((year) => ({
+      Header: `${year}`,
+      accessor: `${year}`,
     }));
 
     return [
@@ -35,7 +35,6 @@ const StatisticsRankTable = ({ data = [] }) => {
   }, []);
 
   const finalData = useMemo(() => {
-    const yearArray = [...Array(new Date().getFullYear() - 2013).keys()];
     return data
       .map((value) => {
         const yearData = {
@@ -46,8 +45,8 @@ const StatisticsRankTable = ({ data = [] }) => {
           ).toFixed(1),
         };
 
-        yearArray.forEach((year, index) => {
-          yearData[`${year + 2014}`] = value.rank[index];
+        statisticsYears().forEach((year, index) => {
+          yearData[year] = value.rank[index];
         });
 
         return yearData;
