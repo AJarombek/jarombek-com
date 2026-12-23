@@ -13,6 +13,7 @@
     "tokenize": "src/index.js"
   },
   "scripts": {
+    "test": "node --test",
     "lint": "eslint src",
     "prettier:check": "prettier src --check",
     "prettier:write": "prettier src --write"

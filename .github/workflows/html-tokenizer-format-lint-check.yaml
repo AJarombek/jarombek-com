@@ -39,3 +39,7 @@ jobs:
       - name: Format JavaScript Code
         working-directory: tokenizer
         run: yarn prettier:check
+
+      - name: Run Unit Tests
+        working-directory: tokenizer
+        run: yarn test
