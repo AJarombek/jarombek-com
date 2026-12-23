@@ -5,6 +5,7 @@
   "scripts": {
     "test": "jest --config jest.client-config.js",
     "test:scripts": "node --test 'scripts/*.test.js'",
+    "test:smoke": "node --test scripts/smokeTest.js",
     "test:update": "jest --updateSnapshot --config jest.client-config.js",
     "cy:open": "cypress open",
     "cy:run": "cypress run",

@@ -46,6 +46,15 @@ nvm use 24
 yarn cy:open
 ```
 
+**Run the Smoke Test**
+
+Checks that [jarombek.com](https://jarombek.com) works.  It also runs after each deploy and once a day in GitHub Actions.
+
+```bash
+nvm use 24
+yarn test:smoke
+```
+
 **Run GitHub Actions Locally**
 
 ```bash
