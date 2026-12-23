@@ -77,3 +77,13 @@ resource "aws_route53_record" "jarombek_google_dkim" {
   ttl     = 300
   records = ["v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3ALdvMSTYa9GjHcXCCPD5l/6djnYk/kq3e5Nf1CsGYYzazaZ3Gtsrbfy8FEvSYU86ott57FYkGrk0qFB9uZFXoRpd0+7qUkLHrUXfTiG+Vh9ZUby8zKF4/eJUsP6VFHE1NmhkugjVMMA0RlvSTepDe/lCKRiJaXvedPjJ7H/R3E/rsiVmhzG6JZlNHCrVqR26\"\"llv4PM7ud6dZovOT78AjW5Znl+h/PnYINrd///6gc2s5kpYajGaTG2rIsy8BxT/hdoTiULapJfU5cvgbVJTsSyMrNsuH/dRPfQ6hKXYnqWPpkx+jsIeaHk9GsxFTThE+XCCzyO53rUNHvKkbL18gQIDAQAB"]
 }
+
+# Mail providers send daily reports about email that claims to be from jarombek.com.  Once they show that all real email
+# passes, change the policy to quarantine and then reject.
+resource "aws_route53_record" "jarombek_dmarc" {
+  name    = "_dmarc.jarombek.com."
+  type    = "TXT"
+  zone_id = aws_route53_zone.jarombek.zone_id
+  ttl     = 300
+  records = ["v=DMARC1; p=none; rua=mailto:dmarc@jarombek.com"]
+}
