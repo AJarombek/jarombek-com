@@ -25,38 +25,11 @@
   @include longway;
 }
 
-.jarbek-button-long {
-  height: 50px;
-  width: 450px;
-  border: 1.5px solid;
-  font-size: 24px;
-}
-
-.jarbek-button-xl {
-  height: 70px;
-  width: 240px;
-  border: 1.5px solid;
-  font-size: 28px;
-}
-
 .jarbek-button-large {
   height: 50px;
   width: 180px;
   border: 1.5px solid;
   font-size: 24px;
-}
-
-.jarbek-button-medium {
-  height: 40px;
-  width: 150px;
-  border: 1.5px solid;
-  font-size: 18px;
-
-  @media screen and (max-width: $width-mobile-small) {
-    font-size: 14px;
-    height: 35px;
-    width: 120px;
-  }
 }
 
 .jarbek-button-small {
@@ -88,20 +61,14 @@
       background: $color;
       box-shadow: 0 1px 5px #aaa;
     }
-  }
-}
 
-@mixin jarbek-button-dark-styles($color-style, $color, $text-color, $text-hover-color) {
-  .jarbek-button.#{$color-style} {
     @media (prefers-color-scheme: dark) {
-      color: $text-color;
-    }
+      background: transparent;
+      color: white;
 
-    &:hover {
-      @media (prefers-color-scheme: dark) {
-        background: $color;
+      &:hover {
+        background: transparent;
         box-shadow: 0 1px 5px #333;
-        color: $text-hover-color;
       }
     }
   }
@@ -111,26 +78,12 @@
 @include jarbek-button-styles("active-color-primary", color.adjust($color-primary, $lightness: -20%));
 @include jarbek-button-styles("active-color-secondary", color.adjust($color-secondary, $lightness: -20%));
 
-@include jarbek-button-dark-styles("active-dark-color-default", transparent, white, white);
-@include jarbek-button-dark-styles("active-dark-color-primary", color.adjust($color-primary, $lightness: -20%), white, black);
-@include jarbek-button-dark-styles("active-dark-color-secondary", color.adjust($color-secondary, $lightness: -20%), white, black);
-
 .passive-color-default {
   background: transparent;
 }
 
-.passive-color-white {
-  background: white;
-}
-
 .passive-color-primary {
   background: color.adjust($color-primary, $lightness: -20%);
-}
-
-.passive-dark-color-default {
-  @media (prefers-color-scheme: dark) {
-    background: transparent;
-  }
 }
 
 .border-color-default {

@@ -11,8 +11,6 @@ import classnames from 'classnames';
 /**
  * @param {string} passiveColor
  * @param {string} activeColor
- * @param {string} passiveDarkColor
- * @param {string} activeDarkColor
  * @param {string} borderColor
  * @param {string} size
  * @param {string} font
@@ -25,8 +23,6 @@ import classnames from 'classnames';
 const Button = ({
   passiveColor = 'default',
   activeColor = 'default',
-  passiveDarkColor = 'default',
-  activeDarkColor = 'default',
   borderColor,
   size = 'large',
   font = 'sylexiad',
@@ -45,9 +41,7 @@ const Button = ({
         className={classnames(
           'jarbek-button',
           `passive-color-${passiveColor}`,
-          `passive-dark-color-${passiveDarkColor}`,
           `active-color-${activeColor}`,
-          `active-dark-color-${activeDarkColor}`,
           `border-color-${borderColor}`,
           `jarbek-button-${size}`,
           `jarbek-button-font-${font}`,
