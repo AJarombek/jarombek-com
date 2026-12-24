@@ -233,7 +233,8 @@ $tech-height: 50px;
 }
 
 @supports not (grid-area: auto) {
-  .jarbek-resume-prev {
+  .jarbek-resume-prev,
+  .jarbek-resume-next {
     display: table-cell;
     vertical-align: middle;
     height: 100%;
@@ -241,9 +242,8 @@ $tech-height: 50px;
   }
 }
 
-.jarbek-resume-prev img {
-  transform: rotate(90deg);
-
+.jarbek-resume-prev img,
+.jarbek-resume-next img {
   @media (prefers-color-scheme: dark) {
     // Change the image color to white when the user prefers a dark color scheme
     // https://angel-rs.github.io/css-color-filter-generator/
@@ -262,6 +262,14 @@ $tech-height: 50px;
   @media screen and (max-width: $width-mobile-small) {
     height: 45px;
   }
+}
+
+.jarbek-resume-prev img {
+  transform: rotate(90deg);
+}
+
+.jarbek-resume-next img {
+  transform: rotate(-90deg);
 }
 
 .jarbek-resume-content {
@@ -438,38 +446,6 @@ $tech-height: 50px;
   .jarbek-resume-next {
     justify-self: end;
     align-self: center;
-  }
-}
-
-@supports not (grid-area: auto) {
-  .jarbek-resume-next {
-    display: table-cell;
-    vertical-align: middle;
-    height: 100%;
-    width: 5vw;
-  }
-}
-
-.jarbek-resume-next img {
-  transform: rotate(-90deg);
-
-  @media (prefers-color-scheme: dark) {
-    // Change the image color to white when the user prefers a dark color scheme
-    // https://angel-rs.github.io/css-color-filter-generator/
-    filter: brightness(0) saturate(100%) invert(100%) sepia(1%) saturate(2%)
-    hue-rotate(256deg) brightness(113%) contrast(101%) !important;
-  }
-
-  @media screen and (min-width: $width-large-desktop) {
-    height: 60px;
-  }
-
-  @media screen and (max-width: $width-mobile) and (min-width: $width-mobile-small + 1) {
-    height: 50px;
-  }
-
-  @media screen and (max-width: $width-mobile-small) {
-    height: 45px;
   }
 }
 
