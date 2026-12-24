@@ -9,7 +9,7 @@ provider "aws" {
 }
 
 terraform {
-  required_version = "~> 1.14.5"
+  required_version = "~> 1.17.3"
 
   required_providers {
     aws = {
@@ -1528,7 +1528,7 @@ resource "aws_s3_object" "posts-11-1-21-saintsxctf-register-png" {
   bucket       = aws_s3_bucket.asset-jarombek.id
   key          = "posts/11-1-21-saintsxctf-register.png"
   source       = "asset/posts/11-1-21-saintsxctf-register.png"
-  etag         = filemd5("${path.cwd}/asset/posts/11-1-21-saintsxctf-home.png")
+  etag         = filemd5("${path.cwd}/asset/posts/11-1-21-saintsxctf-register.png")
   content_type = "image/png"
 }
 
