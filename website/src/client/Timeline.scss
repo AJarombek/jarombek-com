@@ -156,10 +156,6 @@ $timeline-offset-mobile-s: -25px;
   animation: activate 0.5s;
 }
 
-.jarbek-timeline-line-inactive {
-  animation: deactivate 1s;
-}
-
 .jarbek-timeline-label {
   @include longway;
   grid-area: label;
