@@ -7,7 +7,7 @@
 import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import Table from './Table';
-import { statisticsYears } from './statisticsYears';
+import { statisticsYears, yearColumns } from './statisticsYears';
 
 /**
  * @param {{name: string, lines: number[]}[]} data
@@ -15,24 +15,20 @@ import { statisticsYears } from './statisticsYears';
  * @constructor
  */
 const StatisticsTable = ({ data = [] }) => {
-  const columns = useMemo(() => {
-    const yearHeaders = statisticsYears().map((year) => ({
-      Header: `${year}`,
-      accessor: `${year}`,
-    }));
-
-    return [
+  const columns = useMemo(
+    () => [
       {
         Header: 'Language',
         accessor: 'language',
       },
-      ...yearHeaders,
+      ...yearColumns(),
       {
         Header: 'Total',
         accessor: 'total',
       },
-    ];
-  }, []);
+    ],
+    [],
+  );
 
   const finalData = useMemo(() => {
     return data

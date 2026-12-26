@@ -9,15 +9,12 @@ import PropTypes from 'prop-types';
 import moment from 'moment';
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import LineChartLabel from './LineChartLabel';
+import { LINES_WRITTEN_TICKS, linesWrittenScale } from './linesWrittenScale';
 
 /**
  * @param {{name: string, color: string}[]} data
  * @param {any[]} chartData
  * @param {string} lastUpdated
- * @param {string|function} scale
- * @param {number[]} ticks
- * @param {number} start
- * @param {number} end
  * @param {string} title
  * @param {boolean} legend
  * @param {boolean} filterLabels
@@ -29,10 +26,6 @@ const StatisticsGraph = ({
   data = [],
   chartData = [],
   lastUpdated,
-  scale = 'auto',
-  ticks,
-  start,
-  end,
   title,
   legend = true,
   filterLabels = true,
@@ -51,10 +44,10 @@ const StatisticsGraph = ({
             <CartesianGrid strokeDasgarray="3 3" />
             <XAxis dataKey="year" />
             <YAxis
-              domain={[start, end]}
-              scale={scale}
-              ticks={ticks}
-              interval={ticks ? 0 : undefined}
+              domain={[1, 100_000]}
+              scale={linesWrittenScale}
+              ticks={LINES_WRITTEN_TICKS}
+              interval={0}
               allowDataOverflow={false}
             />
             <Tooltip
@@ -86,10 +79,6 @@ StatisticsGraph.propTypes = {
   data: PropTypes.array.isRequired,
   chartData: PropTypes.array.isRequired,
   lastUpdated: PropTypes.string,
-  scale: PropTypes.oneOfType([PropTypes.string, PropTypes.func]),
-  ticks: PropTypes.arrayOf(PropTypes.number),
-  start: PropTypes.number.isRequired,
-  end: PropTypes.number.isRequired,
   title: PropTypes.string.isRequired,
   legend: PropTypes.bool,
   filterLabels: PropTypes.bool,
