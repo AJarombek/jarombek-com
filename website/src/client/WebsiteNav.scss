@@ -75,7 +75,7 @@
     }
   }
 
-  @each $nav in 'left', 'right', 'middle' {
+  @each $nav in 'left', 'middle' {
     .jarombek-nav-#{$nav} {
       text-decoration: none;
       align-self: center;
@@ -202,38 +202,6 @@
       display: -ms-flexbox;
       justify-content: center;
       align-items: center;
-    }
-  }
-
-  .jarombek-nav-right {
-    @supports not (grid-area: auto) {
-      display: table-cell;
-      vertical-align: middle;
-      height: 100%;
-      width: 20%;
-
-      @media screen and (max-width: $width-small-desktop) and (min-width: $width-mobile + 1) {
-        width: 30%;
-      }
-
-      @media screen and (max-width: $width-mobile) {
-        width: 40%;
-      }
-
-      button {
-        display: block;
-        margin: 0 auto;
-      }
-    }
-
-    // IE 9-11
-    @media screen and (min-width: 0\0) {
-      -ms-grid-column: 3;
-      -ms-grid-row: 1;
-
-      display: -ms-flexbox;
-      align-items: center;
-      justify-content: center;
     }
   }
 }

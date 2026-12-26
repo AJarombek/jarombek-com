@@ -118,18 +118,6 @@ body {
   }
 }
 
-.jarbek-home-finance-button {
-  margin-left: 25px;
-
-  @media screen and (max-width: $width-mobile) {
-    margin-left: 15px;
-  }
-
-  @media screen and (max-width: $width-mobile-small) {
-    margin: 0;
-  }
-}
-
 .jarbek-home-engineering-button div {
   width: 100%;
   display: inline-flex;
