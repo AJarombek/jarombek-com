@@ -10,6 +10,20 @@ import SubTitle from './SubTitle';
 import Note from './Note';
 import InlineImage from './InlineImage';
 
+// The React components that blog posts use, by the tag name in a post's JSON.  Other tags are HTML elements.
+const COMPONENTS = new Map([
+  ['codesnippet', CodeSnippet],
+  ['definition', Definition],
+  ['comparisontable', ComparisonTable],
+  ['comparisontableentry', ComparisonTableEntry],
+  ['sectiontitle', SectionTitle],
+  ['subtitle', SubTitle],
+  ['mathnotation', MathNotation],
+  ['note', Note],
+  ['updateinfo', UpdateInfo],
+  ['inlineimage', InlineImage],
+]);
+
 /**
  * Class to convert blog posts from JSON to JSX
  * @author Andrew Jarombek
@@ -78,9 +92,8 @@ class JSXConverter {
           return value;
         }
 
-        // If the element a React component, replace the string with the
-        // Component reference.
-        Tag = JSXConverter.convertStringToComponent(Tag);
+        // If the element is a React component, replace the string with the component.
+        Tag = COMPONENTS.get(Tag) ?? Tag;
 
         // If the tag is img there is no closing tag and we have to treat it differently.
         if (Tag === 'img') {
@@ -97,38 +110,6 @@ class JSXConverter {
       });
     } else {
       return null;
-    }
-  }
-
-  /**
-   * If the string representing an HTML element tag is a React Component element, return
-   * the React Component reference.  Otherwise simply return the argument string.
-   * @param {string} tag - a string representing an HTML element tag
-   * @return {*} - either a string tag or a React Component reference
-   */
-  static convertStringToComponent(tag) {
-    if (tag === 'codesnippet') {
-      return CodeSnippet;
-    } else if (tag === 'definition') {
-      return Definition;
-    } else if (tag === 'comparisontable') {
-      return ComparisonTable;
-    } else if (tag === 'comparisontableentry') {
-      return ComparisonTableEntry;
-    } else if (tag === 'sectiontitle') {
-      return SectionTitle;
-    } else if (tag === 'subtitle') {
-      return SubTitle;
-    } else if (tag === 'mathnotation') {
-      return MathNotation;
-    } else if (tag === 'note') {
-      return Note;
-    } else if (tag === 'updateinfo') {
-      return UpdateInfo;
-    } else if (tag === 'inlineimage') {
-      return InlineImage;
-    } else {
-      return tag;
     }
   }
 }
