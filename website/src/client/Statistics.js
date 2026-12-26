@@ -10,7 +10,6 @@ import StatisticsGraph from './StatisticsGraph';
 import StatisticsTable from './StatisticsTable';
 import StatisticsRankGraph from './StatisticsRankGraph';
 import StatisticsRankTable from './StatisticsRankTable';
-import { LINES_WRITTEN_TICKS, linesWrittenScale } from './linesWrittenScale';
 import { statisticsYears } from './statisticsYears';
 
 /**
@@ -66,10 +65,6 @@ const Statistics = () => {
           data={stats}
           chartData={chartData}
           lastUpdated={lastUpdated}
-          scale={linesWrittenScale}
-          ticks={LINES_WRITTEN_TICKS}
-          start={1}
-          end={100_000}
           title="Programming Language Lines Written"
         />
         <StatisticsTable data={stats} />
@@ -79,10 +74,6 @@ const Statistics = () => {
           data={stats}
           chartData={topFiveData}
           lastUpdated={lastUpdated}
-          scale={linesWrittenScale}
-          ticks={LINES_WRITTEN_TICKS}
-          start={1}
-          end={100_000}
           title="Top Five Languages"
           legend={false}
           filterLabels={false}
