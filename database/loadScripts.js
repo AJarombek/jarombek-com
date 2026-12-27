@@ -4,9 +4,9 @@
 
 // Language Statistics
 load('./stats/Bash.js');
+load('./stats/C.js');
 load('./stats/C#.js');
 load('./stats/C++.js');
-load('./stats/C.js');
 load('./stats/CMake.js');
 load('./stats/CSS.js');
 load('./stats/Dockerfile.js');
@@ -25,11 +25,13 @@ load('./stats/PHP.js');
 load('./stats/PLSQL.js');
 load('./stats/Python.js');
 load('./stats/reStructuredText.js');
+load('./stats/Ruby.js');
 load('./stats/Rust.js');
 load('./stats/Sass.js');
 load('./stats/Scala.js');
 load('./stats/SPL.js');
 load('./stats/SQL.js');
+load('./stats/Svelte.js');
 load('./stats/Swift.js');
 load('./stats/TOML.js');
 load('./stats/TypeScript.js');
