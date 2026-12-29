@@ -8,520 +8,116 @@
 @import "./styles/variables";
 @import "styles/mixins/sylexiads";
 
-$neo4j-green: rgba(98, 179, 69, 0.6);
-$nodejs-green: rgba(141, 201, 76, 0.6);
-$mongodb-green: rgba(98, 172, 82, 0.6);
-$vim-green: rgba(69, 153, 53, 0.6);
-$bash-green: rgba(162, 253, 146, 0.6);
-$cloudformation-green: rgba(117, 157, 59, 0.6);
-$cloudwatch-green: rgba(112, 150, 63, 0.6);
-$aws-iam-green: rgba(117, 156, 62, 0.6);
-$android-green: rgba(46, 223, 132, 0.6);
-$selenium-green: rgba(0, 180, 0, 0.6);
-$nginx-green: rgba(67, 160, 71, 0.6);
-$uwsgi-green: rgba(181, 204, 95, 0.6);
-$flux-green: rgba(89, 195, 95, 0.6);
-$splunk-green: rgba(101, 166, 30, 0.6);
-$bazel-green: rgba(117, 210, 117, 0.6);
-$javascript-yellow: rgba(240, 219, 79, 0.6);
-$jss-yellow: rgba(240, 219, 79, 0.6);
-$ecmascript6-yellow: rgba(247, 223, 30, 0.6);
-$babel-yellow: rgba(249, 220, 74, 0.6);
-$python-yellow: rgba(249, 239, 180, 0.6);
-$travisci-yellow: rgba(242, 238, 174, 0.6);
-$apigateway-yellow: rgba(217, 167, 64, 0.6);
-$sql-blue: rgba(33, 115, 199, 0.6);
-$java-blue: rgba(219, 231, 243, 0.6);
-$java8-blue: rgba(244, 247, 249, 0.6);
-$c-blue: rgba(168, 185, 204, 0.6);
-$typescript-blue: rgba(37, 122, 204, 0.6);
-$css-blue: rgba(38, 77, 228, 0.6);
-$assembly-blue: rgba(37, 52, 76, 0.6);
-$webpack-blue: rgba(157, 186, 232, 0.6);
-$react-blue: rgba(97, 218, 250, 0.6);
-$groovy-blue: rgba(98, 152, 170, 0.6);
-$cpp-blue: rgba(26, 92, 151, 0.6);
-$powershell-blue: rgba(89, 150, 240, 0.6);
-$docker-blue: rgba(44, 128, 193, 0.6);
-$k8s-blue: rgba(50, 109, 230, 0.6);
-$eks-blue: rgba(52, 123, 246, 0.6);
-$aws-rds-blue: rgba(45, 114, 184, 0.6);
-$elasticsearch-blue: rgba(63, 165, 222, 0.6);
-$numpy-blue: rgba(102, 132, 224, 0.6);
-$pandas-blue: rgba(15, 3, 84, 0.6);
-$r-blue: rgba(31, 100, 182, 0.6);
-$packer-blue: rgba(27, 174, 254, 0.6);
-$jquery-blue: rgba(8, 104, 171, 0.6);
-$go-blue: rgba(90, 202, 226, 0.6);
-$dynamodb-blue: rgba(27, 115, 187, 0.6);
-$less-blue: rgba(33, 70, 116, 0.6);
-$airflow-blue: rgba(6, 198, 211, 0.6);
-$swiftui-blue: rgba(77, 196, 255, 0.6);
-$github-actions-blue: rgba(33, 136, 255, 0.6);
-$elk-aqua: rgba(83, 191, 176, 0.6);
-$puppeteer-aqua: rgba(13, 204, 152, 0.6);
-$php-purple: rgba(118, 122, 179, 0.6);
-$jwt-purple: rgba(216, 85, 249, 0.6);
-$bootstrap-purple: rgba(85, 39, 76, 0.6);
-$terraform-purple: rgba(91, 76, 230, 0.6);
-$csharp-purple: rgba(120, 62, 129, 0.6);
-$webassembly-purple: rgba(92, 99, 232, 0.6);
-$dotnetcore-purple: rgba(92, 42, 146, 0.6);
-$redux-purple: rgba(118, 74, 189, 0.6);
-$eslint-purple: rgba(128, 128, 242, 0.6);
-$please-build-purple: rgba(191, 151, 255, 0.6);
-$goland-purple: rgba(165, 85, 252, 0.6);
-$sass-pink: rgba(213, 130, 172, 0.6);
-$graphql-pink: rgba(229, 53, 171, 0.6);
-$kibana-pink: rgba(237, 80, 152, 0.6);
-$prettier-pink: rgba(207, 161, 206, 0.6);
-$swift-red: rgba(236, 69, 72, 0.6);
-$mongoose-red: rgba(157, 56, 56, 0.6);
-$gulp-red: rgba(212, 74, 71, 0.6);
-$angular-red: rgba(222, 52, 50, 0.6);
-$oracle-red: rgba(237, 56, 51, 0.6);
-$unicode-red: rgba(255, 229, 229, 0.6);
-$aws-cloudfront-red: rgba(224, 82, 67, 0.6);
-$aws-s3-red: rgba(224, 82, 67, 0.6);
-$aws-sm-red: rgba(214, 50, 46, 0.6);
-$efs-red: rgba(214, 50, 46, 0.6);
-$sql-server-red: rgba(187, 75, 77, 0.6);
-$jest-red: rgba(153, 66, 91, 0.6);
-$enzyme-red: rgba(254, 89, 94, 0.6);
-$npm-red: rgba(204, 53, 51, 0.6);
-$databricks-red: rgba(255, 53, 32, 0.6);
-$html-orange: rgba(239, 101, 55, 0.6);
-$rabbitmq-orange: rgba(239, 100, 55, 0.6);
-$yaml-orange: rgba(239, 145, 62, 0.6);
-$aws-orange: rgba(244, 154, 62, 0.6);
-$ec2-orange: rgba(242, 133, 59, 0.6);
-$awslambda-orange: rgba(241, 124, 58, 0.6);
-$aws-vpc-endpoint-orange: rgba(241, 124, 58, 0.6);
-$d3-orange: rgba(231, 147, 86, 0.6);
-$svg-orange: rgba(238, 174, 90, 0.6);
-$mysql-orange: rgba(244, 158, 67, 0.6);
-$apache-spark-orange: rgba(227, 89, 21, 0.6);
-$jenkins-lightskin: rgba(240, 214, 183, 0.6);
-$express-gray: rgba(224, 226, 228, 0.6);
-$json-gray: rgba(121, 119, 119, 0.6);
-$batch-gray: rgba(206, 215, 220, 0.6);
-$haskell-gray: rgba(153, 153, 153, 0.6);
-$ios-gray: rgba(111, 115, 117, 0.6);
-$cypress-gray: rgba(92, 92, 94, 0.6);
-$ansible-black: rgba(27, 26, 25, 0.6);
-$flask-black: rgba(37, 37, 37, 0.6);
-$default: rgba(204, 204, 204, 0.6);
-
-.jarombek-tag-color-neo4j {
-  background-color: $neo4j-green;
-}
-
-.jarombek-tag-color-nodejs {
-  background-color: $nodejs-green;
-}
-
-.jarombek-tag-color-mongodb {
-  background-color: color.adjust($mongodb-green, $lightness: 10%);
-}
-
-.jarombek-tag-color-vim {
-  background-color: color.adjust($vim-green, $lightness: 10%);
-}
-
-.jarombek-tag-color-bash {
-  background-color: color.adjust($bash-green, $lightness: 10%);
-}
-
-.jarombek-tag-color-cloudformation {
-  background-color: color.adjust($cloudformation-green, $lightness: 10%);
-}
-
-.jarombek-tag-color-cloudwatch {
-  background-color: color.adjust($cloudwatch-green, $lightness: 10%);
-}
-
-.jarombek-tag-color-awsiam {
-  background-color: color.adjust($aws-iam-green, $lightness: 10%);
-}
-
-.jarombek-tag-color-android {
-  background-color: color.adjust($android-green, $lightness: 10%);
-}
-
-.jarombek-tag-color-selenium {
-  background-color: color.adjust($selenium-green, $lightness: 10%);
-}
-
-.jarombek-tag-color-nginx {
-  background-color: color.adjust($nginx-green, $lightness: 10%);
-}
-
-.jarombek-tag-color-uwsgi {
-  background-color: color.adjust($uwsgi-green, $lightness: 10%);
-}
-
-.jarombek-tag-color-flux {
-  background-color: color.adjust($flux-green, $lightness: 10%);
-}
-
-.jarombek-tag-color-splunk {
-  background-color: color.adjust($splunk-green, $lightness: 10%);
-}
-
-.jarombek-tag-color-bazel {
-  background-color: color.adjust($bazel-green, $lightness: 10%);
-}
-
-.jarombek-tag-color-javascript {
-  background-color: $javascript-yellow;
-}
-
-.jarombek-tag-color-jss {
-  background-color: $jss-yellow;
-}
-
-.jarombek-tag-color-ecmascript6 {
-  background-color: $ecmascript6-yellow;
-}
-
-.jarombek-tag-color-babel {
-  background-color: color.adjust($babel-yellow, $lightness: 10%);
-}
-
-.jarombek-tag-color-python {
-  background-color: $python-yellow;
-}
-
-.jarombek-tag-color-travisci {
-  background-color: $travisci-yellow;
-}
-
-.jarombek-tag-color-apigateway {
-  background-color: color.adjust($apigateway-yellow, $lightness: 10%);
-}
-
-.jarombek-tag-color-sql {
-  background-color: $sql-blue;
-}
-
-.jarombek-tag-color-webpack {
-  background-color: $webpack-blue;
-}
-
-.jarombek-tag-color-java {
-  background-color: $java-blue;
-}
-
-.jarombek-tag-color-java8 {
-  background-color: $java8-blue;
-}
-
-.jarombek-tag-color-c {
-  background-color: color.adjust($c-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-typescript {
-  background-color: color.adjust($typescript-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-css {
-  background-color: color.adjust($css-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-assembly {
-  background-color: color.adjust($assembly-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-react {
-  background-color: $react-blue;
-}
-
-.jarombek-tag-color-groovy {
-  background-color: color.adjust($groovy-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-cpp {
-  background-color: color.adjust($cpp-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-powershell {
-  background-color: color.adjust($powershell-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-docker {
-  background-color: color.adjust($docker-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-k8s {
-  background-color: color.adjust($k8s-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-eks {
-  background-color: color.adjust($eks-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-awsrds {
-  background-color: color.adjust($aws-rds-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-elasticsearch {
-  background-color: color.adjust($elasticsearch-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-numpy {
-  background-color: $numpy-blue;
-}
-
-.jarombek-tag-color-pandas {
-  background-color: color.adjust($pandas-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-r {
-  background-color: color.adjust($r-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-packer {
-  background-color: color.adjust($packer-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-jquery {
-  background-color: color.adjust($jquery-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-go {
-  background-color: color.adjust($go-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-dynamodb {
-  background-color: color.adjust($dynamodb-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-less {
-  background-color: color.adjust($less-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-airflow {
-  background-color: color.adjust($airflow-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-swiftui {
-  background-color: color.adjust($swiftui-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-github-actions {
-  background-color: color.adjust($github-actions-blue, $lightness: 10%);
-}
-
-.jarombek-tag-color-elk {
-  background-color: color.adjust($elk-aqua, $lightness: 10%);
-}
-
-.jarombek-tag-color-puppeteer {
-  background-color: color.adjust($puppeteer-aqua, $lightness: 10%);
-}
-
-.jarombek-tag-color-swift {
-  background-color: color.adjust($swift-red, $lightness: 10%);
-}
-
-.jarombek-tag-color-mongoose {
-  background-color: color.adjust($mongoose-red, $lightness: 10%);
-}
-
-.jarombek-tag-color-gulp {
-  background-color: color.adjust($gulp-red, $lightness: 10%);
-}
-
-.jarombek-tag-color-angular {
-  background-color: color.adjust($angular-red, $lightness: 10%);
-}
-
-.jarombek-tag-color-oracle {
-  background-color: color.adjust($oracle-red, $lightness: 10%);
-}
-
-.jarombek-tag-color-unicode {
-  background-color: $unicode-red;
-}
-
-.jarombek-tag-color-awscloudfront {
-  background-color: $aws-cloudfront-red;
-}
-
-.jarombek-tag-color-awss3 {
-  background-color: $aws-s3-red;
-}
-
-.jarombek-tag-color-awssm {
-  background-color: $aws-sm-red;
-}
-
-.jarombek-tag-color-efs {
-  background-color: $efs-red;
-}
-
-.jarombek-tag-color-sqlserver {
-  background-color: color.adjust($sql-server-red, $lightness: 10%);
-}
-
-.jarombek-tag-color-jest {
-  background-color: $jest-red;
-}
-
-.jarombek-tag-color-enzyme {
-  background-color: color.adjust($enzyme-red, $lightness: 10%);
-}
-
-.jarombek-tag-color-npm {
-  background-color: color.adjust($npm-red, $lightness: 10%);
-}
-
-.jarombek-tag-color-databricks {
-  background-color: color.adjust($databricks-red, $lightness: 10%);
-}
-
-.jarombek-tag-color-html {
-  background-color: color.adjust($html-orange, $lightness: 10%);
-}
-
-.jarombek-tag-color-rabbitmq {
-  background-color: color.adjust($rabbitmq-orange, $lightness: 10%);
-}
-
-.jarombek-tag-color-yaml {
-  background-color: color.adjust($yaml-orange, $lightness: 10%);
-}
-
-.jarombek-tag-color-aws {
-  background-color: color.adjust($aws-orange, $lightness: 10%);
-}
-
-.jarombek-tag-color-ec2 {
-  background-color: color.adjust($ec2-orange, $lightness: 10%);
-}
-
-.jarombek-tag-color-awslambda {
-  background-color: color.adjust($awslambda-orange, $lightness: 10%);
-}
-
-.jarombek-tag-color-awsvpcendpoint {
-  background-color: color.adjust($aws-vpc-endpoint-orange, $lightness: 10%);
-}
-
-.jarombek-tag-color-d3 {
-  background-color: color.adjust($d3-orange, $lightness: 10%);
-}
-
-.jarombek-tag-color-svg {
-  background-color: color.adjust($svg-orange, $lightness: 10%);
-}
-
-.jarombek-tag-color-mysql {
-  background-color: color.adjust($mysql-orange, $lightness: 10%);
-}
-
-.jarombek-tag-color-apache-spark {
-  background-color: color.adjust($apache-spark-orange, $lightness: 10%);
-}
-
-.jarombek-tag-color-jenkins {
-  background-color: $jenkins-lightskin;
-}
-
-.jarombek-tag-color-php {
-  background-color: color.adjust($php-purple, $lightness: 10%);
-}
-
-.jarombek-tag-color-jwt {
-  background-color: color.adjust($jwt-purple, $lightness: 10%);
-}
-
-.jarombek-tag-color-bootstrap {
-  background-color: color.adjust($bootstrap-purple, $lightness: 10%);
-}
-
-.jarombek-tag-color-terraform {
-  background-color: color.adjust($terraform-purple, $lightness: 10%);
-}
-
-.jarombek-tag-color-csharp {
-  background-color: color.adjust($csharp-purple, $lightness: 10%);
-}
-
-.jarombek-tag-color-webassembly {
-  background-color: color.adjust($webassembly-purple, $lightness: 10%);
-}
-
-.jarombek-tag-color-dotnetcore {
-  background-color: color.adjust($dotnetcore-purple, $lightness: 10%);
-}
-
-.jarombek-tag-color-redux {
-  background-color: color.adjust($redux-purple, $lightness: 10%);
-}
-
-.jarombek-tag-color-eslint {
-  background-color: color.adjust($eslint-purple, $lightness: 10%);
-}
-
-.jarombek-tag-color-please-build {
-  background-color: color.adjust($please-build-purple, $lightness: 10%);
-}
-
-.jarombek-tag-color-goland {
-  background-color: color.adjust($goland-purple, $lightness: 10%);
-}
-
-.jarombek-tag-color-sass {
-  background-color: color.adjust($sass-pink, $lightness: 10%);
-}
-
-.jarombek-tag-color-graphql {
-  background-color: color.adjust($graphql-pink, $lightness: 10%);
-}
-
-.jarombek-tag-color-kibana {
-  background-color: color.adjust($kibana-pink, $lightness: 10%);
-}
-
-.jarombek-tag-color-prettier {
-  background-color: color.adjust($prettier-pink, $lightness: 10%);
-}
-
-.jarombek-tag-color-express {
-  background-color: $express-gray;
-}
-
-.jarombek-tag-color-json {
-  background-color: color.adjust($json-gray, $lightness: 10%);
-}
-
-.jarombek-tag-color-batch {
-  background-color: color.adjust($batch-gray, $lightness: 10%);
-}
-
-.jarombek-tag-color-haskell {
-  background-color: $haskell-gray;
-}
-
-.jarombek-tag-color-ios {
-  background-color: color.adjust($ios-gray, $lightness: 10%);
-}
-
-.jarombek-tag-color-cypress {
-  background-color: color.adjust($cypress-gray, $lightness: 10%);
-}
-
-.jarombek-tag-color-ansible {
-  background-color: color.adjust($ansible-black, $lightness: 10%);
-}
-
-.jarombek-tag-color-flask {
-  background-color: color.adjust($flask-black, $lightness: 10%);
-}
-
-.jarombek-tag-color-default {
-  background-color: $default;
+$tag-colors: (
+  "neo4j": rgba(98, 179, 69, 0.6),
+  "nodejs": rgba(141, 201, 76, 0.6),
+  "mongodb": color.adjust(rgba(98, 172, 82, 0.6), $lightness: 10%),
+  "vim": color.adjust(rgba(69, 153, 53, 0.6), $lightness: 10%),
+  "bash": color.adjust(rgba(162, 253, 146, 0.6), $lightness: 10%),
+  "cloudformation": color.adjust(rgba(117, 157, 59, 0.6), $lightness: 10%),
+  "cloudwatch": color.adjust(rgba(112, 150, 63, 0.6), $lightness: 10%),
+  "awsiam": color.adjust(rgba(117, 156, 62, 0.6), $lightness: 10%),
+  "android": color.adjust(rgba(46, 223, 132, 0.6), $lightness: 10%),
+  "selenium": color.adjust(rgba(0, 180, 0, 0.6), $lightness: 10%),
+  "nginx": color.adjust(rgba(67, 160, 71, 0.6), $lightness: 10%),
+  "uwsgi": color.adjust(rgba(181, 204, 95, 0.6), $lightness: 10%),
+  "flux": color.adjust(rgba(89, 195, 95, 0.6), $lightness: 10%),
+  "splunk": color.adjust(rgba(101, 166, 30, 0.6), $lightness: 10%),
+  "bazel": color.adjust(rgba(117, 210, 117, 0.6), $lightness: 10%),
+  "javascript": rgba(240, 219, 79, 0.6),
+  "jss": rgba(240, 219, 79, 0.6),
+  "ecmascript6": rgba(247, 223, 30, 0.6),
+  "babel": color.adjust(rgba(249, 220, 74, 0.6), $lightness: 10%),
+  "python": rgba(249, 239, 180, 0.6),
+  "travisci": rgba(242, 238, 174, 0.6),
+  "apigateway": color.adjust(rgba(217, 167, 64, 0.6), $lightness: 10%),
+  "sql": rgba(33, 115, 199, 0.6),
+  "webpack": rgba(157, 186, 232, 0.6),
+  "java": rgba(219, 231, 243, 0.6),
+  "java8": rgba(244, 247, 249, 0.6),
+  "c": color.adjust(rgba(168, 185, 204, 0.6), $lightness: 10%),
+  "typescript": color.adjust(rgba(37, 122, 204, 0.6), $lightness: 10%),
+  "css": color.adjust(rgba(38, 77, 228, 0.6), $lightness: 10%),
+  "assembly": color.adjust(rgba(37, 52, 76, 0.6), $lightness: 10%),
+  "react": rgba(97, 218, 250, 0.6),
+  "groovy": color.adjust(rgba(98, 152, 170, 0.6), $lightness: 10%),
+  "cpp": color.adjust(rgba(26, 92, 151, 0.6), $lightness: 10%),
+  "powershell": color.adjust(rgba(89, 150, 240, 0.6), $lightness: 10%),
+  "docker": color.adjust(rgba(44, 128, 193, 0.6), $lightness: 10%),
+  "k8s": color.adjust(rgba(50, 109, 230, 0.6), $lightness: 10%),
+  "eks": color.adjust(rgba(52, 123, 246, 0.6), $lightness: 10%),
+  "awsrds": color.adjust(rgba(45, 114, 184, 0.6), $lightness: 10%),
+  "elasticsearch": color.adjust(rgba(63, 165, 222, 0.6), $lightness: 10%),
+  "numpy": rgba(102, 132, 224, 0.6),
+  "pandas": color.adjust(rgba(15, 3, 84, 0.6), $lightness: 10%),
+  "r": color.adjust(rgba(31, 100, 182, 0.6), $lightness: 10%),
+  "packer": color.adjust(rgba(27, 174, 254, 0.6), $lightness: 10%),
+  "jquery": color.adjust(rgba(8, 104, 171, 0.6), $lightness: 10%),
+  "go": color.adjust(rgba(90, 202, 226, 0.6), $lightness: 10%),
+  "dynamodb": color.adjust(rgba(27, 115, 187, 0.6), $lightness: 10%),
+  "less": color.adjust(rgba(33, 70, 116, 0.6), $lightness: 10%),
+  "airflow": color.adjust(rgba(6, 198, 211, 0.6), $lightness: 10%),
+  "swiftui": color.adjust(rgba(77, 196, 255, 0.6), $lightness: 10%),
+  "github-actions": color.adjust(rgba(33, 136, 255, 0.6), $lightness: 10%),
+  "elk": color.adjust(rgba(83, 191, 176, 0.6), $lightness: 10%),
+  "puppeteer": color.adjust(rgba(13, 204, 152, 0.6), $lightness: 10%),
+  "swift": color.adjust(rgba(236, 69, 72, 0.6), $lightness: 10%),
+  "mongoose": color.adjust(rgba(157, 56, 56, 0.6), $lightness: 10%),
+  "gulp": color.adjust(rgba(212, 74, 71, 0.6), $lightness: 10%),
+  "angular": color.adjust(rgba(222, 52, 50, 0.6), $lightness: 10%),
+  "oracle": color.adjust(rgba(237, 56, 51, 0.6), $lightness: 10%),
+  "unicode": rgba(255, 229, 229, 0.6),
+  "awscloudfront": rgba(224, 82, 67, 0.6),
+  "awss3": rgba(224, 82, 67, 0.6),
+  "awssm": rgba(214, 50, 46, 0.6),
+  "efs": rgba(214, 50, 46, 0.6),
+  "sqlserver": color.adjust(rgba(187, 75, 77, 0.6), $lightness: 10%),
+  "jest": rgba(153, 66, 91, 0.6),
+  "enzyme": color.adjust(rgba(254, 89, 94, 0.6), $lightness: 10%),
+  "npm": color.adjust(rgba(204, 53, 51, 0.6), $lightness: 10%),
+  "databricks": color.adjust(rgba(255, 53, 32, 0.6), $lightness: 10%),
+  "html": color.adjust(rgba(239, 101, 55, 0.6), $lightness: 10%),
+  "rabbitmq": color.adjust(rgba(239, 100, 55, 0.6), $lightness: 10%),
+  "yaml": color.adjust(rgba(239, 145, 62, 0.6), $lightness: 10%),
+  "aws": color.adjust(rgba(244, 154, 62, 0.6), $lightness: 10%),
+  "ec2": color.adjust(rgba(242, 133, 59, 0.6), $lightness: 10%),
+  "awslambda": color.adjust(rgba(241, 124, 58, 0.6), $lightness: 10%),
+  "awsvpcendpoint": color.adjust(rgba(241, 124, 58, 0.6), $lightness: 10%),
+  "d3": color.adjust(rgba(231, 147, 86, 0.6), $lightness: 10%),
+  "svg": color.adjust(rgba(238, 174, 90, 0.6), $lightness: 10%),
+  "mysql": color.adjust(rgba(244, 158, 67, 0.6), $lightness: 10%),
+  "apache-spark": color.adjust(rgba(227, 89, 21, 0.6), $lightness: 10%),
+  "jenkins": rgba(240, 214, 183, 0.6),
+  "php": color.adjust(rgba(118, 122, 179, 0.6), $lightness: 10%),
+  "jwt": color.adjust(rgba(216, 85, 249, 0.6), $lightness: 10%),
+  "bootstrap": color.adjust(rgba(85, 39, 76, 0.6), $lightness: 10%),
+  "terraform": color.adjust(rgba(91, 76, 230, 0.6), $lightness: 10%),
+  "csharp": color.adjust(rgba(120, 62, 129, 0.6), $lightness: 10%),
+  "webassembly": color.adjust(rgba(92, 99, 232, 0.6), $lightness: 10%),
+  "dotnetcore": color.adjust(rgba(92, 42, 146, 0.6), $lightness: 10%),
+  "redux": color.adjust(rgba(118, 74, 189, 0.6), $lightness: 10%),
+  "eslint": color.adjust(rgba(128, 128, 242, 0.6), $lightness: 10%),
+  "please-build": color.adjust(rgba(191, 151, 255, 0.6), $lightness: 10%),
+  "goland": color.adjust(rgba(165, 85, 252, 0.6), $lightness: 10%),
+  "sass": color.adjust(rgba(213, 130, 172, 0.6), $lightness: 10%),
+  "graphql": color.adjust(rgba(229, 53, 171, 0.6), $lightness: 10%),
+  "kibana": color.adjust(rgba(237, 80, 152, 0.6), $lightness: 10%),
+  "prettier": color.adjust(rgba(207, 161, 206, 0.6), $lightness: 10%),
+  "express": rgba(224, 226, 228, 0.6),
+  "json": color.adjust(rgba(121, 119, 119, 0.6), $lightness: 10%),
+  "batch": color.adjust(rgba(206, 215, 220, 0.6), $lightness: 10%),
+  "haskell": rgba(153, 153, 153, 0.6),
+  "ios": color.adjust(rgba(111, 115, 117, 0.6), $lightness: 10%),
+  "cypress": color.adjust(rgba(92, 92, 94, 0.6), $lightness: 10%),
+  "ansible": color.adjust(rgba(27, 26, 25, 0.6), $lightness: 10%),
+  "flask": color.adjust(rgba(37, 37, 37, 0.6), $lightness: 10%),
+  "default": rgba(204, 204, 204, 0.6),
+);
+
+@each $name, $background in $tag-colors {
+  .jarombek-tag-color-#{$name} {
+    background-color: $background;
+  }
 }
 
 .jarombek-tag {
