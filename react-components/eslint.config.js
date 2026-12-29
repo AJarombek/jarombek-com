@@ -4,6 +4,7 @@
  * @since 11/15/2019
  */
 
+const { fixupConfigRules } = require('@eslint/compat');
 const babelParser = require('@babel/eslint-parser');
 const js = require('@eslint/js');
 const globals = require('globals');
@@ -13,7 +14,8 @@ const reactHooks = require('eslint-plugin-react-hooks');
 
 module.exports = [
   js.configs.recommended,
-  react.configs.flat.recommended,
+  // eslint-plugin-react 7 still calls context methods that ESLint 10 removed, which @eslint/compat adds back.
+  ...fixupConfigRules(react.configs.flat.recommended),
   prettier,
   {
     languageOptions: {
