@@ -11,7 +11,7 @@ import { createGlobalStyle } from 'styled-components';
 
 import Home from './Home';
 import Blog from './Blog';
-import gs from './globalStyles';
+import fontStyles from './globalStyles';
 import BlogList from './BlogList';
 import Resume from './Resume';
 import Statistics from './Statistics';
@@ -20,13 +20,9 @@ import Statistics from './Statistics';
 const stylesheets = require.context('./', true, /\.scss$/);
 stylesheets.keys().forEach(stylesheets);
 
-let globalStyles = '';
-
-if (process.env.NODE_ENV === 'development') {
-  globalStyles = gs.dev;
-} else {
-  globalStyles = gs.prod;
-}
+const globalStyles = fontStyles(
+  process.env.NODE_ENV === 'development' ? 'http://localhost:8080/client/assets' : 'https://asset.jarombek.com/fonts',
+);
 
 window.React = React;
 
