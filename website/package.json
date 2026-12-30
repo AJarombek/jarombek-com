@@ -85,7 +85,7 @@
     "**/jest-environment-jsdom/jsdom": "^31.3.0",
     "**/renderkid/css-select": "^7.0.0",
     "**/renderkid/htmlparser2": "^12.0.0",
-    "**/test-exclude/minimatch": "^11.0.22",
+    "**/test-exclude/minimatch": "^11.0.25",
     "glob": "^15.0.10",
     "react-katex/katex": "^0.19.1"
   }
