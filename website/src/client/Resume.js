@@ -33,6 +33,12 @@ const Resume = () => {
     }
   }, [searchParams, position]);
 
+  const slideClass = (prefix, page) => {
+    if (page === position) return `${prefix}-active-${prevPosition <= position ? 'right' : 'left'}`;
+    if (page === prevPosition) return `${prefix}-just-viewed-${position > prevPosition ? 'left' : 'right'}`;
+    return `${prefix}-inactive`;
+  };
+
   return (
     <WebsiteTemplate>
       <div className="jarbek-resume">
@@ -41,25 +47,7 @@ const Resume = () => {
         </div>
         <div className="jarbek-resume-title">
           {resumeSections.map((item, index) => (
-            <div
-              key={`jarbek-resume-title-${index}`}
-              className={`${
-                position === index + 1
-                  ? prevPosition <= position
-                    ? 'jarbek-resume-title-active-right'
-                    : 'jarbek-resume-title-active-left'
-                  : ''
-              }
-                 ${
-                   position !== index + 1
-                     ? index + 1 === prevPosition
-                       ? position > prevPosition
-                         ? 'jarbek-resume-title-just-viewed-left'
-                         : 'jarbek-resume-title-just-viewed-right'
-                       : 'jarbek-resume-title-inactive'
-                     : ''
-                 }`}
-            >
+            <div key={`jarbek-resume-title-${index}`} className={slideClass('jarbek-resume-title', index + 1)}>
               <h5>{item.title}</h5>
             </div>
           ))}
@@ -71,25 +59,7 @@ const Resume = () => {
         )}
         <div className="jarbek-resume-content">
           {resumeSections.map((item, index) => (
-            <div
-              key={`jarbek-resume-content-${index + 1}`}
-              className={`${
-                position === index + 1
-                  ? prevPosition <= position
-                    ? 'jarbek-resume-content-active-right'
-                    : 'jarbek-resume-content-active-left'
-                  : ''
-              }
-                 ${
-                   position !== index + 1
-                     ? index + 1 === prevPosition
-                       ? position > prevPosition
-                         ? 'jarbek-resume-content-just-viewed-left'
-                         : 'jarbek-resume-content-just-viewed-right'
-                       : 'jarbek-resume-content-inactive'
-                     : ''
-                 }`}
-            >
+            <div key={`jarbek-resume-content-${index + 1}`} className={slideClass('jarbek-resume-content', index + 1)}>
               {item.content}
             </div>
           ))}
@@ -101,25 +71,7 @@ const Resume = () => {
         ) : null}
         <div className="jarbek-resume-tech">
           {resumeSections.map((item, index) => (
-            <div
-              key={`jarbek-resume-tech-${index + 1}`}
-              className={`${
-                position === index + 1
-                  ? prevPosition <= position
-                    ? 'jarbek-resume-tech-active-right'
-                    : 'jarbek-resume-tech-active-left'
-                  : ''
-              }
-                 ${
-                   position !== index + 1
-                     ? index + 1 === prevPosition
-                       ? position > prevPosition
-                         ? 'jarbek-resume-tech-just-viewed-left'
-                         : 'jarbek-resume-tech-just-viewed-right'
-                       : 'jarbek-resume-tech-inactive'
-                     : ''
-                 }`}
-            >
+            <div key={`jarbek-resume-tech-${index + 1}`} className={slideClass('jarbek-resume-tech', index + 1)}>
               {item.languages.length ? (
                 <p className="jarbek-resume-tech-languages">
                   <strong>Languages: </strong>
